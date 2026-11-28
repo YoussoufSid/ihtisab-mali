@@ -1,0 +1,30 @@
+تطبيق متابعة أعمال الاحتساب — طريقة الربط بقاعدة البيانات (مرة واحدة)
+
+1) أنشئ مشروعاً في Firebase:
+   console.firebase.google.com ← Add project (أو استعمل مشروعاً موجوداً).
+
+2) فعّل الدخول بحساب Google:
+   Build ← Authentication ← Get started ← Sign-in method ← Google ← Enable.
+
+3) أنشئ قاعدة البيانات:
+   Build ← Firestore Database ← Create database ← اختر أقرب موقع ← Production mode.
+
+4) ضع قواعد الحماية:
+   Firestore ← Rules ← الصق محتوى ملف firestore.rules ← Publish.
+   وعدّل فيه قائمة عناوين Gmail المأذون لها (أنت والأخ محمد ومن تريد).
+
+5) انسخ إعدادات المشروع:
+   Project settings (رمز الترس) ← Your apps ← أيقونة الويب </> ← سجّل التطبيق
+   ← انسخ القيم (apiKey, authDomain, projectId...) إلى ملف config.js بدل القيم المؤقتة.
+
+6) ارفع الملفات كلها إلى GitHub Pages أو Netlify.
+
+7) أضف رابط الموقع إلى النطاقات المأذونة:
+   Authentication ← Settings ← Authorized domains ← Add domain
+   (مثال: youssoufsid.github.io أو اسم-الموقع.netlify.app).
+
+8) افتح الرابط في الحاسوب والهاتف، وادخل بحساب Google، ثم ثبّت التطبيق:
+   الهاتف: القائمة ← إضافة إلى الشاشة الرئيسية.
+   الحاسوب: أيقونة التثبيت في شريط العنوان.
+
+بعدها: كل ما يُسجَّل في جهاز يظهر فوراً في كل الأجهزة، ويعمل التطبيق دون إنترنت ثم يزامن عند عودة الاتصال.

@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ضع هنا عناوين Gmail المأذون لها بالقراءة والكتابة
+    function allowed() {
+      return request.auth != null && request.auth.token.email in [
+        'sidibey487@gmail.com',
+        'ihtisabmali@gmail.com'
+      ];
+    }
+    match /entries/{id} {
+      allow read, write: if allowed();
+    }
+  }
+}
