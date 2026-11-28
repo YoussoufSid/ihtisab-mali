@@ -237,6 +237,12 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
       <div class="msg" id="uMsg"></div>
     </div>
     <div id="usrTable"></div>
+    <div class="card hide" id="storage" style="margin-top:16px">
+      <h3>المساحة والصور</h3>
+      <div id="stInfo"></div>
+      <div class="filters" style="margin-top:10px"><select id="zm"></select><button class="b" id="zBtn">تنزيل صور الشهر (ملف مضغوط)</button></div>
+      <div class="msg" id="zMsg"></div>
+    </div>
     <table style="margin-top:16px"><tr><th>الدور</th><th>الصلاحيات</th></tr>
       <tr><td>مشرف</td><td>كل شيء، ومنه إضافة المستخدمين وتغيير أدوارهم وحذفهم، واستيراد البيانات.</td></tr>
       <tr><td>رائد</td><td>تسجيل الأنشطة وتعديل وحذف أنشطة الجميع، والمتابعة المالية والتقارير.</td></tr>
@@ -255,7 +261,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 6 — نوفمبر 2026م</p>
+    <p class="note">الإصدار 7 — نوفمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -373,6 +379,8 @@ function applyRole(){
   document.querySelectorAll('.mgr').forEach(x => x.classList.toggle('hide', !isFin()));
   document.querySelectorAll('.adm').forEach(x => x.classList.toggle('hide', !isAdmin()));
   $('#usrForm').classList.toggle('hide', !isAdmin());
+  document.querySelectorAll('#fType option[value=exp], #lt option[value=exp]').forEach(o => { o.hidden = !isFin(); o.disabled = !isFin(); });
+  $('#storage').classList.toggle('hide', !isAdmin());
   if (!isFin() && $('#v-fin').classList.contains('on')) show('dash');
   if (user) $('#who').innerHTML = esc(who(user.email)) + ' · ' + ROLES[myRole()] + '<button id="out">خروج</button>';
   if (user) $('#out').onclick = () => firebase.auth().signOut();
@@ -480,7 +488,7 @@ function userOpts(){
 }
 function logList(){
   const m = $('#lm').value, t = $('#lt').value, u = $('#lu').value, q = $('#lq').value.trim();
-  const l = S.entries.filter(e => (!m || String(e.d).startsWith(m)) && (!t || e.k === t) && (!u || e.by_user === u) && (!q || ((e.t || '') + ' ' + (e.p || '')).includes(q))).sort((a,b) => b.d.localeCompare(a.d));
+  const l = S.entries.filter(e => (isFin() || e.k !== 'exp') && (!m || String(e.d).startsWith(m)) && (!t || e.k === t) && (!u || e.by_user === u) && (!q || ((e.t || '') + ' ' + (e.p || '')).includes(q))).sort((a,b) => b.d.localeCompare(a.d));
   $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(e => { const url = safeUrl(e.u);
     return `<div class="ev"><time>${fmtD(e.d)}<span class="h">${e.d.slice(0,4)}</span></time>
     <div><span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 && isFin() ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(LINES[e.l] || e.l) : ''}</span>` : ''}
@@ -594,7 +602,50 @@ function finDoc(){
 }
 
 // --- users ---
+function storage(){
+  const ph = S.entries.reduce((a, e) => a + (e.ph ? e.ph.length : 0), 0);
+  const bytes = S.entries.reduce((a, e) => a + Object.values(e.pz || {}).reduce((x, y) => x + y, 0), 0) + JSON.stringify(S.entries).length;
+  const mb = bytes / 1048576, pct = mb / 1024 * 100;
+  $('#stInfo').innerHTML = `<p>الصور المحفوظة: <b>${ph}</b> · المستعمل تقريباً: <b>${mb.toFixed(1)} ميغا</b> من 1024 ميغا المجانية (${pct.toFixed(1)}%)</p><div class="bar" style="height:12px"><i class="${pct > 80 ? 'late' : ''}" style="width:${Math.min(100, pct).toFixed(1)}%"></i></div>${pct > 80 ? '<p class="note">اقتربت المساحة من الامتلاء: نزّل صور الأشهر القديمة واحذفها من الأنشطة.</p>' : ''}`;
+  const ms = [...new Set(S.entries.filter(e => e.ph && e.ph.length).map(e => e.d.slice(0,7)))].sort().reverse(), cur = $('#zm').value;
+  $('#zm').innerHTML = ms.length ? ms.map(m => `<option value="${m}">${mName(m)}</option>`).join('') : '<option value="">لا صور بعد</option>';
+  if (ms.includes(cur)) $('#zm').value = cur;
+}
+// minimal ZIP writer (stored, no compression) for photo export
+const CRCT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRCT[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function makeZip(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(h.buffer), name, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name); off += 30 + name.length + data.length;
+  }
+  const csize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type: 'application/zip'});
+}
+const b64bytes = d => { const s = atob(d.split(',')[1]); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+async function exportPhotos(){
+  const m = $('#zm').value, msg = t => { $('#zMsg').textContent = t; $('#zMsg').classList.add('show'); };
+  if (!m || !fs) return msg('لا صور للتنزيل.');
+  const es = S.entries.filter(e => e.d.startsWith(m) && e.ph && e.ph.length), files = [];
+  msg('جارٍ تجهيز الصور…');
+  for (const e of es) { let i = 0; for (const id of e.ph) { const src = await loadPhoto(id); if (!src) continue; i++;
+    const nm = `${e.d}_${tName(e.k)}${e.t ? '_' + e.t : ''}_${i}.jpg`.replace(/[\\/:*?"<>|]/g, '-').slice(0, 120);
+    files.push({name: nm, data: b64bytes(src)}); } }
+  if (!files.length) return msg('تعذّر تحميل الصور.');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(makeZip(files)); a.download = `صور_الاحتساب_${m}.zip`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg(`تم تنزيل ${files.length} صورة.`);
+}
+$('#zBtn').addEventListener('click', exportPhotos);
+
 function users(){
+  storage();
   const us = [...new Set([OWNER, ...Object.keys(USERS), ...S.entries.map(e => e.by_user).filter(Boolean)])];
   const adm = isAdmin() && user;
   $('#usrTable').innerHTML = `<table><tr><th>المستخدم</th><th>الدور</th><th>الأنشطة</th><th>آخر تسجيل</th>${adm ? '<th></th>' : ''}</tr>${us.map(u => { const l = S.entries.filter(e => e.by_user === u), last = l.map(e => e.d).sort().pop();
@@ -660,6 +711,7 @@ async function savePhotos(e){
     try { await fs.collection('media').doc(id).set({eid: e.id, img: p.src, by_user: user.email, d: e.d}); PHCACHE[id] = p.src; ids.push(id); }
     catch(x) { saveState('تعذّر رفع صورة: ' + (x.code || '')); }
   }
+  const pz = {}; ids.forEach(id => { pz[id] = (e.pz && e.pz[id]) || (PHCACHE[id] ? PHCACHE[id].length : 0); }); e.pz = pz;
   e.ph = ids;
 }
 async function showPhotos(eid){
@@ -675,12 +727,12 @@ document.addEventListener('click', ev => {
 });
 
 // --- video: uploaded to the organisation's Google Drive through its Apps Script ---
-const MAXVID = 2, VMAX = 35 * 1024 * 1024;
+const MAXVID = 2, VMAX = 25 * 1024 * 1024;
 let VID = [], VUP = false;
 function drawVid(){
   if (!$('#fVid')) return;
   $('#fVid').innerHTML = VID.map((v, i) => `<div class="ev" style="grid-template-columns:minmax(0,1fr) auto;margin-top:6px"><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name)}</a><button type="button" class="del" data-vdel="${i}">إزالة</button></div>`).join('');
-  if (!VUP) $('#fVidNote').textContent = !fs || !user ? 'الفيديو يحتاج الدخول بحساب Google.' : !SETTINGS.driveUrl ? 'لم يُربط Google Drive بعد؛ يربطه المشرف من تبويب «المستخدمون».' : VID.length >= MAXVID ? 'بلغت الحد الأقصى: فيديوان.' : 'الحد الأقصى لكل فيديو 35 ميغا (نحو 1–3 دقائق).';
+  if (!VUP) $('#fVidNote').textContent = !fs || !user ? 'الفيديو يحتاج الدخول بحساب Google.' : !SETTINGS.driveUrl ? 'لم يُربط Google Drive بعد؛ يربطه المشرف من تبويب «المستخدمون».' : VID.length >= MAXVID ? 'بلغت الحد الأقصى: فيديوان.' : 'الحد الأقصى لكل فيديو 25 ميغا (نحو دقيقة إلى دقيقتين).';
 }
 function uploadVideo(file){
   const note = t => { $('#fVidNote').textContent = t; };
@@ -688,7 +740,7 @@ function uploadVideo(file){
   if (!SETTINGS.driveUrl) return note('لم يُربط Google Drive بعد.');
   if (VID.length >= MAXVID) return note('بلغت الحد الأقصى: فيديوان.');
   if (!/^video\//.test(file.type)) return note('الملف ليس فيديو.');
-  if (file.size > VMAX) return note(`حجم الفيديو ${(file.size/1048576).toFixed(0)} ميغا، والحد 35 ميغا. صوّره أقصر أو بجودة أقل، أو ارفعه إلى YouTube وضع رابطه.`);
+  if (file.size > VMAX) return note(`حجم الفيديو ${(file.size/1048576).toFixed(0)} ميغا، والحد 25 ميغا. صوّره أقصر أو بجودة أقل، أو ارفعه إلى YouTube وضع رابطه.`);
   VUP = true; $('#fSubmit').disabled = true; note('جارٍ تجهيز الفيديو…');
   const fr = new FileReader();
   fr.onerror = () => { VUP = false; $('#fSubmit').disabled = false; note('تعذّرت قراءة الملف.'); };
@@ -772,11 +824,10 @@ $('#f').addEventListener('submit', async ev => {
   if (old && !canEdit(old)) { msg('لا صلاحية لك لتعديل نشاط سجّله غيرك.'); return; }
   if (editing) S.entries = S.entries.map(x => x.id === editing ? e : x); else S.entries.push(e);
   e.vid = VID.slice(); VID = []; drawVid();
-  e.ph = old && old.ph ? old.ph : [];
+  e.ph = old && old.ph ? old.ph : []; e.pz = old && old.pz ? old.pz : {};
   const needPh = PH.some(p => p.isNew) || PHDEL.length;
   editing = null; $('#f').reset(); $('#dupMsg').classList.remove('show');
   if (needPh) { $('#fSubmit').disabled = true; saveState('جارٍ رفع الصور…'); await savePhotos(e); $('#fSubmit').disabled = false; }
-  else e.ph = PH.filter(p => !p.isNew).map(p => p.id);
   PH = []; PHDEL = []; drawPh();
   if (editing === null) S.entries = S.entries.map(x => x.id === e.id ? e : x);
   persist(); renderAll(); show('log');
