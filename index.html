@@ -98,6 +98,14 @@ td.neg{color:var(--red);font-weight:700}
 .hij{color:var(--mute);font-size:14px;margin:-6px 0 12px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
 .hide{display:none!important}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ph figure{position:relative;margin:0;width:84px;height:84px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph button{position:absolute;top:2px;inset-inline-end:2px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:15px;line-height:1}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;z-index:20;place-items:center;padding:16px}
+#viewer.show{display:grid}#viewer img{max-width:100%;max-height:88vh;border-radius:8px}
+#viewer .vb{position:fixed;top:12px;inset-inline-start:12px;background:#fff;color:#1b5e20;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--g);color:#fff}label.b.b2{background:var(--soft);color:var(--g2)}
 </style>
 </head>
 <body>
@@ -117,6 +125,7 @@ td.neg{color:var(--red);font-weight:700}
     <button role="tab" data-v="bak" aria-selected="false">النسخ الاحتياطي</button>
   </nav>
 </header>
+<div id="viewer"><button class="vb" id="vClose">إغلاق</button><img id="vImg" alt="صورة النشاط"></div>
 <main>
   <section class="view on" id="v-dash">
     <div class="hero">
@@ -153,7 +162,13 @@ td.neg{color:var(--red);font-weight:700}
       <label>عدد الحاضرين<input type="number" id="fAtt" min="0" placeholder="اختياري"></label>
       <label class="mgr">التكلفة بالدولار<input type="number" id="fCost" min="0" step="any" placeholder="اتركه فارغاً إن لم يكن هناك صرف"></label>
       <label class="mgr">بند الموازنة<select id="fLine"></select></label>
-      <label class="full">رابط الصور أو التوثيق<input type="url" id="fUrl" placeholder="https://drive.google.com/..." dir="ltr"></label>
+      <div class="full"><span style="font-weight:500;font-size:15px">الصور (حتى 4)</span>
+        <div class="filters" style="margin:6px 0 0">
+          <label class="b b2" style="display:inline-flex;align-items:center;cursor:pointer">📷 التقاط صورة<input type="file" id="fCam" accept="image/*" capture="environment" hidden></label>
+          <label class="b b2" style="display:inline-flex;align-items:center;cursor:pointer">🖼 اختيار من الجهاز<input type="file" id="fPick" accept="image/*" multiple hidden></label>
+        </div>
+        <div class="ph" id="fPh"></div><span class="note" id="fPhNote"></span></div>
+      <label class="full">رابط الفيديو أو التوثيق<input type="url" id="fUrl" placeholder="رابط YouTube أو Facebook أو Google Drive" dir="ltr"></label>
       <label class="full">ملاحظات<textarea id="fNote" placeholder="نتائج، ملاحظات..."></textarea></label>
       <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="b" type="submit" id="fSubmit">حفظ النشاط</button>
@@ -202,7 +217,7 @@ td.neg{color:var(--red);font-weight:700}
       <form id="uf" style="max-width:none">
         <label>البريد (حساب Google)<input type="email" id="uEmail" required dir="ltr" placeholder="name@gmail.com"></label>
         <label>الاسم<input id="uName" required placeholder="الاسم كما يظهر في السجل"></label>
-        <label>الدور<select id="uRole"><option value="volunteer">متطوع</option><option value="manager">إداري</option><option value="admin">مشرف</option></select></label>
+        <label>الدور<select id="uRole"><option value="volunteer">متطوع</option><option value="manager">إداري</option><option value="leader">رائد</option><option value="admin">مشرف</option></select></label>
         <div style="display:flex;align-items:end"><button class="b" type="submit">إضافة</button></div>
       </form>
       <div class="msg" id="uMsg"></div>
@@ -210,7 +225,8 @@ td.neg{color:var(--red);font-weight:700}
     <div id="usrTable"></div>
     <table style="margin-top:16px"><tr><th>الدور</th><th>الصلاحيات</th></tr>
       <tr><td>مشرف</td><td>كل شيء، ومنه إضافة المستخدمين وتغيير أدوارهم وحذفهم، واستيراد البيانات.</td></tr>
-      <tr><td>إداري</td><td>تسجيل الأنشطة وتعديل وحذف أنشطة الجميع، والمتابعة المالية والتقارير.</td></tr>
+      <tr><td>رائد</td><td>تسجيل الأنشطة وتعديل وحذف أنشطة الجميع، والمتابعة المالية والتقارير.</td></tr>
+      <tr><td>إداري</td><td>تسجيل الأنشطة وتعديل وحذف أنشطة الجميع والتقارير، دون المالية.</td></tr>
       <tr><td>متطوع</td><td>تسجيل الأنشطة وتعديل وحذف ما سجّله هو فقط، دون المالية.</td></tr></table>
     <p class="note">المستخدم الجديد يدخل بحساب Google الذي أُضيف به. ومن لم يُضَف تظهر له رسالة فيها بريده ليرسله إلى المشرف.</p>
   </section>
@@ -225,7 +241,7 @@ td.neg{color:var(--red);font-weight:700}
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 4 — نوفمبر 2026م</p>
+    <p class="note">الإصدار 5 — نوفمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -234,8 +250,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const OWNER = 'sidibey487@gmail.com';
-const SEED = {'sidibey487@gmail.com': {name:'يوسف سدبى', role:'admin'}, 'ihtisabmali@gmail.com': {name:'محمد حماي نياغادو', role:'manager'}};
-const ROLES = {admin:'مشرف', manager:'إداري', volunteer:'متطوع'};
+const SEED = {'sidibey487@gmail.com': {name:'يوسف سدبى', role:'admin'}, 'ihtisabmali@gmail.com': {name:'محمد حماي نياغادو', role:'leader'}};
+const ROLES = {admin:'مشرف', leader:'رائد', manager:'إداري', volunteer:'متطوع'};
 let USERS = {};
 const SIGN = '*مسؤول الحسبة – جمهورية مالي*\nمحمد حماي نياغادو';
 const AXES = {aw:'نشر الوعي المجتمعي', tr:'تأهيل الكوادر', ng:'معالجة الظواهر السلبية', md:'الحضور الإعلامي', pr:'العلاقات العامة والشراكات', fx:'المنابر الثابتة والفريق'};
@@ -335,14 +351,15 @@ function saveState(msg){ $('#saveState').textContent = msg; }
 let fs = null, user = null, col = null;
 const myRole = () => !user ? 'admin' : user.email === OWNER ? 'admin' : (USERS[user.email] && USERS[user.email].role) || 'volunteer';
 const isAdmin = () => myRole() === 'admin';
-const isMgr = () => ['admin','manager'].includes(myRole());
+const isMgr = () => ['admin','leader','manager'].includes(myRole());
+const isFin = () => ['admin','leader'].includes(myRole());
 const canEdit = e => isMgr() || (user && e.by_user === user.email);
 const who = em => (USERS[em] && USERS[em].name) || (SEED[em] && SEED[em].name) || (em ? em.split('@')[0] : '—');
 function applyRole(){
-  document.querySelectorAll('.mgr').forEach(x => x.classList.toggle('hide', !isMgr()));
+  document.querySelectorAll('.mgr').forEach(x => x.classList.toggle('hide', !isFin()));
   document.querySelectorAll('.adm').forEach(x => x.classList.toggle('hide', !isAdmin()));
   $('#usrForm').classList.toggle('hide', !isAdmin());
-  if (!isMgr() && $('#v-fin').classList.contains('on')) show('dash');
+  if (!isFin() && $('#v-fin').classList.contains('on')) show('dash');
   if (user) $('#who').innerHTML = esc(who(user.email)) + ' · ' + ROLES[myRole()] + '<button id="out">خروج</button>';
   if (user) $('#out').onclick = () => firebase.auth().signOut();
 }
@@ -368,7 +385,7 @@ function startSync(){
     applyRole();
     fs.collection('users').onSnapshot(snap => {
       USERS = {}; snap.docs.forEach(d => USERS[d.id] = d.data());
-      if (u.email === OWNER && !snap.metadata.fromCache) Object.entries(SEED).forEach(([em, v]) => { if (!USERS[em]) fs.collection('users').doc(em).set(Object.assign({added_by: OWNER, added: firebase.firestore.FieldValue.serverTimestamp()}, v)).catch(() => {}); });
+      if (u.email === OWNER && !snap.metadata.fromCache) Object.entries(SEED).forEach(([em, v]) => { if (!USERS[em]) fs.collection('users').doc(em).set(Object.assign({added_by: OWNER, added: firebase.firestore.FieldValue.serverTimestamp()}, v)).catch(() => {}); else if (em === 'ihtisabmali@gmail.com' && USERS[em].role === 'manager' && !USERS[em].v5) fs.collection('users').doc(em).update({role:'leader', v5:true}).catch(() => {}); });
       applyRole(); renderAll();
     }, () => {});
     col = fs.collection('entries');
@@ -409,7 +426,7 @@ function stats(){
   if (Y().trainees) items.push(['متدربو الدورات', y.filter(e => e.k === 'crs').reduce((a,e) => a + (+e.a || 0), 0) + ' / ' + Y().trainees]);
   const ls = (tg.lec || 0) + (tg.sem || 0); if (ls) items.push(['المحاضرات والندوات', sumOf('lec', y) + sumOf('sem', y) + ' / ' + ls]);
   const bud = Object.values(Y().budget).reduce((a,b) => a + b, 0), sp = costOf(y);
-  items.push(['المصروف من الموازنة ($)', `${Math.round(sp)} / ${bud}`, sp > bud ? 'warn' : '']);
+  if (isFin()) items.push(['المصروف من الموازنة ($)', `${Math.round(sp)} / ${bud}`, sp > bud ? 'warn' : '']);
   $('#stats').innerHTML = items.map(i => `<div class="stat ${i[2]||''}"><small>${i[0]}</small><strong>${i[1]}</strong></div>`).join('');
 }
 function evRow(p){
@@ -451,8 +468,8 @@ function logList(){
   const l = S.entries.filter(e => (!m || String(e.d).startsWith(m)) && (!t || e.k === t) && (!u || e.by_user === u) && (!q || ((e.t || '') + ' ' + (e.p || '')).includes(q))).sort((a,b) => b.d.localeCompare(a.d));
   $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(e => { const url = safeUrl(e.u);
     return `<div class="ev"><time>${fmtD(e.d)}<span class="h">${e.d.slice(0,4)}</span></time>
-    <div><span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(LINES[e.l] || e.l) : ''}</span>` : ''}
-    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط التوثيق</a>` : ''}<br><span class="note">سجّله: ${esc(who(e.by_user))}</span></div></div>
+    <div><span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 && isFin() ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(LINES[e.l] || e.l) : ''}</span>` : ''}
+    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}<br><span class="note">سجّله: ${esc(who(e.by_user))}</span></div></div>
     <div class="act">${canEdit(e) ? `<button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button>` : ''}</div></div>`; }).join('') + '</div>'
     : '<div class="empty">لا أنشطة مسجلة بهذه التصفية.</div>';
 }
@@ -578,6 +595,70 @@ function show(v){
   if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
   window.scrollTo(0, 0);
 }
+// --- photos: compressed JPEG in Firestore collection "media", loaded on demand ---
+const MAXPH = 4, PHCACHE = {};
+let PH = [];   // [{id, src, isNew}]
+let PHDEL = [];
+function compress(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { URL.revokeObjectURL(url);
+      let w = img.naturalWidth, h = img.naturalHeight, m = 1280; const k = Math.min(1, m / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+      let q = 0.72, d = c.toDataURL('image/jpeg', q); while (d.length > 700000 && q > 0.35) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+      res(d); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
+    img.src = url;
+  });
+}
+async function loadPhoto(id){
+  if (PHCACHE[id]) return PHCACHE[id];
+  if (!fs) return '';
+  try { const d = await fs.collection('media').doc(id).get(); PHCACHE[id] = d.exists ? d.data().img : ''; } catch(x) { PHCACHE[id] = ''; }
+  return PHCACHE[id];
+}
+function drawPh(){
+  $('#fPh').innerHTML = PH.map((p, i) => `<figure><img src="${p.src}" alt="صورة ${i+1}" data-view="${i}"><button type="button" data-phdel="${i}" aria-label="إزالة">×</button></figure>`).join('');
+  $('#fPhNote').textContent = !fs ? 'الصور تحتاج الدخول بحساب Google.' : PH.length >= MAXPH ? 'بلغت الحد الأقصى: 4 صور.' : '';
+}
+async function addFiles(files){
+  for (const f of [...files]) { if (PH.length >= MAXPH) break; if (!/^image\//.test(f.type)) continue;
+    try { PH.push({id: '', src: await compress(f), isNew: true}); } catch(x) {} }
+  drawPh();
+}
+function openViewer(src){ if (!src) return; $('#vImg').src = src; $('#viewer').classList.add('show'); }
+$('#vClose').addEventListener('click', () => $('#viewer').classList.remove('show'));
+$('#viewer').addEventListener('click', ev => { if (ev.target.id === 'viewer') $('#viewer').classList.remove('show'); });
+$('#fCam').addEventListener('change', ev => { addFiles(ev.target.files); ev.target.value = ''; });
+$('#fPick').addEventListener('change', ev => { addFiles(ev.target.files); ev.target.value = ''; });
+$('#fPh').addEventListener('click', ev => {
+  const d = ev.target.closest('[data-phdel]'); if (d) { const p = PH.splice(+d.dataset.phdel, 1)[0]; if (p && p.id) PHDEL.push(p.id); drawPh(); return; }
+  const v = ev.target.closest('[data-view]'); if (v) openViewer(PH[+v.dataset.view].src);
+});
+async function savePhotos(e){
+  if (!fs) return;
+  for (const id of PHDEL) { try { await fs.collection('media').doc(id).delete(); } catch(x) {} delete PHCACHE[id]; }
+  const ids = [];
+  for (const p of PH) {
+    if (!p.isNew) { ids.push(p.id); continue; }
+    const id = e.id + '_' + Math.random().toString(36).slice(2,8);
+    try { await fs.collection('media').doc(id).set({eid: e.id, img: p.src, by_user: user.email, d: e.d}); PHCACHE[id] = p.src; ids.push(id); }
+    catch(x) { saveState('تعذّر رفع صورة: ' + (x.code || '')); }
+  }
+  e.ph = ids;
+}
+async function showPhotos(eid){
+  const e = S.entries.find(x => x.id === eid); if (!e || !e.ph) return;
+  const box = document.getElementById('ph-' + eid); if (!box) return;
+  box.innerHTML = '<span class="note">جارٍ التحميل…</span>';
+  const srcs = await Promise.all(e.ph.map(loadPhoto));
+  box.innerHTML = srcs.filter(Boolean).map((s, i) => `<figure><img src="${s}" alt="صورة ${i+1}" data-vsrc="${e.ph[i]}"></figure>`).join('') || '<span class="note">تعذّر تحميل الصور.</span>';
+}
+document.addEventListener('click', ev => {
+  const v = ev.target.closest('[data-vsrc]'); if (v) openViewer(PHCACHE[v.dataset.vsrc]);
+  const s = ev.target.closest('[data-phshow]'); if (s) showPhotos(s.dataset.phshow);
+});
+
 function openForm(e, plan){
   editing = e ? e.id : null; lineTouched = false;
   $('#formTitle').textContent = e ? 'تعديل نشاط' : 'تسجيل نشاط';
@@ -591,6 +672,8 @@ function openForm(e, plan){
   $('#fCost').value = e && +e.c > 0 ? e.c : '';
   $('#fLine').value = e ? (e.l || '') : (DEFLINE[$('#fType').value] || '');
   $('#fUrl').value = e ? (e.u || '') : '';
+  PH = []; PHDEL = []; drawPh();
+  if (e && e.ph && e.ph.length) Promise.all(e.ph.map(async id => ({id, src: await loadPhoto(id), isNew: false}))).then(a => { if (editing === e.id) { PH = a.filter(x => x.src); drawPh(); } });
   $('#fNote').value = e ? (e.note || '') : '';
   $('#f').dataset.pid = e ? (e.pid || '') : plan ? plan.id : '';
   $('#dupMsg').classList.remove('show'); fHij();
@@ -616,7 +699,7 @@ $('#f').addEventListener('submit', async ev => {
   const e = {id: editing || 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), d: $('#fDate').value, k: $('#fType').value, t: $('#fTitle').value.trim(), p: $('#fPlace').value.trim(),
     by: $('#fBy').value.trim(), n: Math.max(1, +$('#fCount').value || 1), a: $('#fAtt').value ? +$('#fAtt').value : '', c, l: $('#fLine').value, u: $('#fUrl').value.trim(),
     note: $('#fNote').value.trim(), pid: $('#f').dataset.pid || '', by_user: old ? (old.by_user || '') : (user ? user.email : '')};
-  if (!isMgr() && !old) { e.c = ''; e.l = ''; } else if (!isMgr() && old) { e.c = old.c || ''; e.l = old.l || ''; }
+  if (!isFin() && !old) { e.c = ''; e.l = ''; } else if (!isFin() && old) { e.c = old.c || ''; e.l = old.l || ''; }
   if (e.c > 0 && !e.l) { msg('اختر بند الموازنة لهذا المصروف حتى يدخل في التقرير المالي.'); $('#fLine').focus(); return; }
   if (e.u && !safeUrl(e.u)) { msg('الرابط يجب أن يبدأ بـ https://'); $('#fUrl').focus(); return; }
   if (e.k === 'exp' && !(e.c > 0)) { msg('المصروف الإداري يحتاج إلى مبلغ.'); $('#fCost').focus(); return; }
@@ -628,18 +711,24 @@ $('#f').addEventListener('submit', async ev => {
   delete $('#dupMsg').dataset.ok;
   if (old && !canEdit(old)) { msg('لا صلاحية لك لتعديل نشاط سجّله غيرك.'); return; }
   if (editing) S.entries = S.entries.map(x => x.id === editing ? e : x); else S.entries.push(e);
+  e.ph = old && old.ph ? old.ph : [];
+  const needPh = PH.some(p => p.isNew) || PHDEL.length;
   editing = null; $('#f').reset(); $('#dupMsg').classList.remove('show');
+  if (needPh) { $('#fSubmit').disabled = true; saveState('جارٍ رفع الصور…'); await savePhotos(e); $('#fSubmit').disabled = false; }
+  else e.ph = PH.filter(p => !p.isNew).map(p => p.id);
+  PH = []; PHDEL = []; drawPh();
+  if (editing === null) S.entries = S.entries.map(x => x.id === e.id ? e : x);
   persist(); renderAll(); show('log');
   fsSave(e);
 });
-$('#fCancel').addEventListener('click', () => { editing = null; $('#f').reset(); delete $('#dupMsg').dataset.ok; $('#dupMsg').classList.remove('show'); show('dash'); });
+$('#fCancel').addEventListener('click', () => { PH = []; PHDEL = []; drawPh(); editing = null; $('#f').reset(); delete $('#dupMsg').dataset.ok; $('#dupMsg').classList.remove('show'); show('dash'); });
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.v) show(b.dataset.v);
   if (b.dataset.pid) openForm(null, ALLPLAN.find(p => p.id === b.dataset.pid));
   if (b.dataset.edit) openForm(S.entries.find(e => e.id === b.dataset.edit));
   if (b.dataset.del) {
-    if (b.dataset.sure) { fsDel(b.dataset.del); S.entries = S.entries.filter(e => e.id !== b.dataset.del); persist(); renderAll(); }
+    if (b.dataset.sure) { const de = S.entries.find(e => e.id === b.dataset.del); if (fs && de && de.ph) de.ph.forEach(id => fs.collection('media').doc(id).delete().catch(() => {})); fsDel(b.dataset.del); S.entries = S.entries.filter(e => e.id !== b.dataset.del); persist(); renderAll(); }
     else { b.dataset.sure = '1'; b.textContent = 'تأكيد الحذف؟'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'حذف'; } }, 4000); }
   }
 });
