@@ -168,7 +168,13 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
           <label class="b b2" style="display:inline-flex;align-items:center;cursor:pointer">🖼 اختيار من الجهاز<input type="file" id="fPick" accept="image/*" multiple hidden></label>
         </div>
         <div class="ph" id="fPh"></div><span class="note" id="fPhNote"></span></div>
-      <label class="full">رابط الفيديو أو التوثيق<input type="url" id="fUrl" placeholder="رابط YouTube أو Facebook أو Google Drive" dir="ltr"></label>
+      <div class="full"><span style="font-weight:500;font-size:15px">الفيديو (حتى 2، يُحفظ في Google Drive)</span>
+        <div class="filters" style="margin:6px 0 0">
+          <label class="b b2">🎥 تصوير فيديو<input type="file" id="vCam" accept="video/*" capture="environment" hidden></label>
+          <label class="b b2">📁 اختيار فيديو<input type="file" id="vPick" accept="video/*" hidden></label>
+        </div>
+        <div id="fVid"></div><span class="note" id="fVidNote"></span></div>
+      <label class="full">رابط آخر للتوثيق (اختياري)<input type="url" id="fUrl" placeholder="رابط YouTube أو Facebook" dir="ltr"></label>
       <label class="full">ملاحظات<textarea id="fNote" placeholder="نتائج، ملاحظات..."></textarea></label>
       <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="b" type="submit" id="fSubmit">حفظ النشاط</button>
@@ -212,6 +218,14 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
 
   <section class="view" id="v-usr">
     <h2>المستخدمون</h2>
+    <div class="card adm" id="setCard" style="margin-bottom:16px">
+      <h3>ربط Google Drive للفيديو</h3>
+      <form id="sf" style="max-width:none">
+        <label class="full">رابط تطبيق الرفع (Apps Script)<input type="url" id="sDrive" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></label>
+        <div><button class="b" type="submit">حفظ الرابط</button></div>
+      </form>
+      <div class="msg" id="sMsg"></div>
+    </div>
     <div class="card" id="usrForm" style="margin-bottom:16px">
       <h3>إضافة مستخدم</h3>
       <form id="uf" style="max-width:none">
@@ -241,7 +255,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 5 — نوفمبر 2026م</p>
+    <p class="note">الإصدار 6 — نوفمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -252,7 +266,7 @@ const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','
 const OWNER = 'sidibey487@gmail.com';
 const SEED = {'sidibey487@gmail.com': {name:'يوسف سدبى', role:'admin'}, 'ihtisabmali@gmail.com': {name:'محمد حماي نياغادو', role:'leader'}};
 const ROLES = {admin:'مشرف', leader:'رائد', manager:'إداري', volunteer:'متطوع'};
-let USERS = {};
+let USERS = {}, SETTINGS = {};
 const SIGN = '*مسؤول الحسبة – جمهورية مالي*\nمحمد حماي نياغادو';
 const AXES = {aw:'نشر الوعي المجتمعي', tr:'تأهيل الكوادر', ng:'معالجة الظواهر السلبية', md:'الحضور الإعلامي', pr:'العلاقات العامة والشراكات', fx:'المنابر الثابتة والفريق'};
 const TYPES = [
@@ -383,6 +397,7 @@ function startSync(){
     $('#login').classList.toggle('show', !u);
     if (!u) { col = null; $('#who').textContent = ''; return; }
     applyRole();
+    fs.collection('settings').doc('main').onSnapshot(d => { SETTINGS = d.exists ? d.data() : {}; if ($('#sDrive') && document.activeElement !== $('#sDrive')) $('#sDrive').value = SETTINGS.driveUrl || ''; drawVid(); }, () => {});
     fs.collection('users').onSnapshot(snap => {
       USERS = {}; snap.docs.forEach(d => USERS[d.id] = d.data());
       if (u.email === OWNER && !snap.metadata.fromCache) Object.entries(SEED).forEach(([em, v]) => { if (!USERS[em]) fs.collection('users').doc(em).set(Object.assign({added_by: OWNER, added: firebase.firestore.FieldValue.serverTimestamp()}, v)).catch(() => {}); else if (em === 'ihtisabmali@gmail.com' && USERS[em].role === 'manager' && !USERS[em].v5) fs.collection('users').doc(em).update({role:'leader', v5:true}).catch(() => {}); });
@@ -469,7 +484,7 @@ function logList(){
   $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(e => { const url = safeUrl(e.u);
     return `<div class="ev"><time>${fmtD(e.d)}<span class="h">${e.d.slice(0,4)}</span></time>
     <div><span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 && isFin() ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(LINES[e.l] || e.l) : ''}</span>` : ''}
-    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}<br><span class="note">سجّله: ${esc(who(e.by_user))}</span></div></div>
+    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${(e.vid || []).map(v => safeUrl(v.url) ? `<br><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name || 'فيديو')}</a>` : '').join('')}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}<br><span class="note">سجّله: ${esc(who(e.by_user))}</span></div></div>
     <div class="act">${canEdit(e) ? `<button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button>` : ''}</div></div>`; }).join('') + '</div>'
     : '<div class="empty">لا أنشطة مسجلة بهذه التصفية.</div>';
 }
@@ -659,6 +674,49 @@ document.addEventListener('click', ev => {
   const s = ev.target.closest('[data-phshow]'); if (s) showPhotos(s.dataset.phshow);
 });
 
+// --- video: uploaded to the organisation's Google Drive through its Apps Script ---
+const MAXVID = 2, VMAX = 35 * 1024 * 1024;
+let VID = [], VUP = false;
+function drawVid(){
+  if (!$('#fVid')) return;
+  $('#fVid').innerHTML = VID.map((v, i) => `<div class="ev" style="grid-template-columns:minmax(0,1fr) auto;margin-top:6px"><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name)}</a><button type="button" class="del" data-vdel="${i}">إزالة</button></div>`).join('');
+  if (!VUP) $('#fVidNote').textContent = !fs || !user ? 'الفيديو يحتاج الدخول بحساب Google.' : !SETTINGS.driveUrl ? 'لم يُربط Google Drive بعد؛ يربطه المشرف من تبويب «المستخدمون».' : VID.length >= MAXVID ? 'بلغت الحد الأقصى: فيديوان.' : 'الحد الأقصى لكل فيديو 35 ميغا (نحو 1–3 دقائق).';
+}
+function uploadVideo(file){
+  const note = t => { $('#fVidNote').textContent = t; };
+  if (!fs || !user) return note('سجّل الدخول أولاً.');
+  if (!SETTINGS.driveUrl) return note('لم يُربط Google Drive بعد.');
+  if (VID.length >= MAXVID) return note('بلغت الحد الأقصى: فيديوان.');
+  if (!/^video\//.test(file.type)) return note('الملف ليس فيديو.');
+  if (file.size > VMAX) return note(`حجم الفيديو ${(file.size/1048576).toFixed(0)} ميغا، والحد 35 ميغا. صوّره أقصر أو بجودة أقل، أو ارفعه إلى YouTube وضع رابطه.`);
+  VUP = true; $('#fSubmit').disabled = true; note('جارٍ تجهيز الفيديو…');
+  const fr = new FileReader();
+  fr.onerror = () => { VUP = false; $('#fSubmit').disabled = false; note('تعذّرت قراءة الملف.'); };
+  fr.onload = async () => {
+    const data = String(fr.result).split(',')[1];
+    let token; try { token = await user.getIdToken(); } catch(x) { VUP = false; $('#fSubmit').disabled = false; return note('تعذّر التحقق من الحساب.'); }
+    const x = new XMLHttpRequest();
+    x.open('POST', SETTINGS.driveUrl); x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+    x.upload.onprogress = ev => { if (ev.lengthComputable) note('جارٍ رفع الفيديو… ' + Math.round(ev.loaded / ev.total * 100) + '%'); };
+    const done = t => { VUP = false; $('#fSubmit').disabled = false; drawVid(); if (t) note(t); };
+    x.onload = () => { let r = null; try { r = JSON.parse(x.responseText); } catch(e) {}
+      if (r && r.ok) { VID.push({id: r.id, url: r.url, name: file.name}); done('تم رفع الفيديو ✓'); }
+      else done('تعذّر الرفع: ' + (r && r.err === 'not-member' ? 'الحساب غير مضاف.' : r && r.err === 'auth' ? 'انتهت الجلسة، أعد الدخول.' : 'تحقق من رابط Apps Script.')); };
+    x.onerror = () => done('انقطع الاتصال أثناء الرفع. أعد المحاولة.');
+    x.send(JSON.stringify({token, data, type: file.type, name: file.name, note: $('#fTitle').value.trim() + ' ' + $('#fDate').value}));
+  };
+  fr.readAsDataURL(file);
+}
+$('#vCam').addEventListener('change', ev => { if (ev.target.files[0]) uploadVideo(ev.target.files[0]); ev.target.value = ''; });
+$('#vPick').addEventListener('change', ev => { if (ev.target.files[0]) uploadVideo(ev.target.files[0]); ev.target.value = ''; });
+$('#fVid').addEventListener('click', ev => { const d = ev.target.closest('[data-vdel]'); if (d) { VID.splice(+d.dataset.vdel, 1); drawVid(); } });
+$('#sf').addEventListener('submit', async ev => {
+  ev.preventDefault(); const m = $('#sMsg'), u = $('#sDrive').value.trim(); const say = t => { m.textContent = t; m.classList.add('show'); };
+  if (u && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)) return say('الرابط يجب أن يكون بالشكل: https://script.google.com/macros/s/.../exec');
+  try { await fs.collection('settings').doc('main').set({driveUrl: u}, {merge: true}); say('حُفظ الرابط ✓ ويمكن الآن رفع الفيديو من كل الأجهزة.'); }
+  catch(x) { say('تعذّر الحفظ: ' + (x.code === 'permission-denied' ? 'انشر القواعد الجديدة في Firebase.' : (x.code || ''))); }
+});
+
 function openForm(e, plan){
   editing = e ? e.id : null; lineTouched = false;
   $('#formTitle').textContent = e ? 'تعديل نشاط' : 'تسجيل نشاط';
@@ -672,6 +730,7 @@ function openForm(e, plan){
   $('#fCost').value = e && +e.c > 0 ? e.c : '';
   $('#fLine').value = e ? (e.l || '') : (DEFLINE[$('#fType').value] || '');
   $('#fUrl').value = e ? (e.u || '') : '';
+  VID = e && e.vid ? e.vid.slice() : []; drawVid();
   PH = []; PHDEL = []; drawPh();
   if (e && e.ph && e.ph.length) Promise.all(e.ph.map(async id => ({id, src: await loadPhoto(id), isNew: false}))).then(a => { if (editing === e.id) { PH = a.filter(x => x.src); drawPh(); } });
   $('#fNote').value = e ? (e.note || '') : '';
@@ -694,6 +753,7 @@ $('#fDate').addEventListener('input', fHij);
 $('#f').addEventListener('submit', async ev => {
   ev.preventDefault();
   const msg = t => { $('#dupMsg').textContent = t; $('#dupMsg').classList.add('show'); };
+  if (VUP) { msg('انتظر حتى يكتمل رفع الفيديو.'); return; }
   const old = editing ? S.entries.find(x => x.id === editing) : null;
   const c = $('#fCost').value === '' ? '' : Math.max(0, +$('#fCost').value);
   const e = {id: editing || 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), d: $('#fDate').value, k: $('#fType').value, t: $('#fTitle').value.trim(), p: $('#fPlace').value.trim(),
@@ -711,6 +771,7 @@ $('#f').addEventListener('submit', async ev => {
   delete $('#dupMsg').dataset.ok;
   if (old && !canEdit(old)) { msg('لا صلاحية لك لتعديل نشاط سجّله غيرك.'); return; }
   if (editing) S.entries = S.entries.map(x => x.id === editing ? e : x); else S.entries.push(e);
+  e.vid = VID.slice(); VID = []; drawVid();
   e.ph = old && old.ph ? old.ph : [];
   const needPh = PH.some(p => p.isNew) || PHDEL.length;
   editing = null; $('#f').reset(); $('#dupMsg').classList.remove('show');
@@ -721,7 +782,7 @@ $('#f').addEventListener('submit', async ev => {
   persist(); renderAll(); show('log');
   fsSave(e);
 });
-$('#fCancel').addEventListener('click', () => { PH = []; PHDEL = []; drawPh(); editing = null; $('#f').reset(); delete $('#dupMsg').dataset.ok; $('#dupMsg').classList.remove('show'); show('dash'); });
+$('#fCancel').addEventListener('click', () => { PH = []; PHDEL = []; drawPh(); VID = []; drawVid(); editing = null; $('#f').reset(); delete $('#dupMsg').dataset.ok; $('#dupMsg').classList.remove('show'); show('dash'); });
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.v) show(b.dataset.v);

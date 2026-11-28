@@ -14,6 +14,10 @@ service cloud.firestore {
       allow read: if member();
       allow write: if admin();
     }
+    match /settings/{doc} {
+      allow read: if member();
+      allow write: if admin();
+    }
     match /media/{id} {
       allow read: if member();
       allow create: if member() && request.resource.data.by_user == me() && request.resource.data.img.size() < 1000000;
