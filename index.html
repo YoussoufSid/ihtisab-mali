@@ -80,7 +80,6 @@ th{background:var(--g);color:#fff;font-weight:600}
 td.n{text-align:center;font-variant-numeric:tabular-nums}
 pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font:15px/1.8 "IBM Plex Sans Arabic",sans-serif;max-height:480px;overflow:auto}
 .empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:12px}
-.save{font-size:13px;color:#d8e8d9;float:inline-end;margin-top:-30px}
 #login{position:fixed;inset:0;background:var(--g);color:#fff;display:none;place-items:center;z-index:9;padding:24px;text-align:center}
 #login.show{display:grid}#login h1{font-size:40px;margin-bottom:6px}#login p{color:#d8e8d9;max-width:420px;margin:6px auto 22px}
 #login button{background:#fff;color:var(--g);font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 26px;min-height:48px;cursor:pointer}
@@ -88,20 +87,32 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 @media(max-width:700px){.hero{grid-template-columns:1fr}.ev{grid-template-columns:70px minmax(0,1fr)}.ev .act{grid-column:1/-1}}
 @media(max-width:600px){table{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;font-size:13px;color:#d8e8d9}
+.topbar select{min-height:34px;padding:2px 10px;font-size:14px;background:#fff;color:#1b5e20;border:0;border-radius:8px;font-weight:600}
+.topbar .save{flex:1 1 auto;text-align:end}
+.ev time .h{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+tr.tot td{font-weight:700;background:var(--soft)}
+td.neg{color:var(--red);font-weight:700}
+.tag.cost{background:light-dark(#fff6dc,#3a2f10);color:light-dark(#6b4e00,#f3d27a)}
+.ev a{color:var(--g2)}
+.hij{color:var(--mute);font-size:14px;margin:-6px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
 </style>
 </head>
 <body>
 <div id="login"><div><h1>متابعة أعمال الاحتساب</h1><p>مؤسسة النصيحة — جمهورية مالي. سجّل الدخول بحساب Google المأذون له لترى البيانات وتحدّثها مباشرة على كل أجهزتك.</p><button id="gBtn">الدخول بحساب Google</button><p id="loginErr" style="margin-top:16px"></p></div></div>
 <header>
   <h1>متابعة أعمال الاحتساب</h1>
-  <p>مؤسسة النصيحة — رُوّاد إفريقيا · جمهورية مالي · خطة 2027م</p>
-  <span class="save" id="saveState"></span><span class="who" id="who"></span>
+  <p>مؤسسة النصيحة — رُوّاد إفريقيا · جمهورية مالي</p>
+  <div class="topbar"><select id="yr" aria-label="الخطة"></select><span class="who" id="who"></span><span class="save" id="saveState"></span></div>
   <nav role="tablist">
     <button role="tab" data-v="dash" aria-selected="true">لوحة المتابعة</button>
     <button role="tab" data-v="plan" aria-selected="false">مواعيد الخطة</button>
     <button role="tab" data-v="add" aria-selected="false">تسجيل نشاط</button>
     <button role="tab" data-v="log" aria-selected="false">السجل</button>
     <button role="tab" data-v="rep" aria-selected="false">التقرير الشهري</button>
+    <button role="tab" data-v="fin" aria-selected="false">المالية</button>
+    <button role="tab" data-v="usr" aria-selected="false">المستخدمون</button>
     <button role="tab" data-v="bak" aria-selected="false">النسخ الاحتياطي</button>
   </nav>
 </header>
@@ -114,16 +125,17 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
     <h2>القادم في الخطة</h2>
     <div class="list" id="next"></div>
     <h2>التقدم حسب المحاور</h2>
-    <p class="note">الخط الرأسي على كل شريط يبيّن المطلوب إنجازه حتى اليوم بحسب سير السنة؛ والشريط الذهبي يعني أن البند متأخر عنه.</p>
+    <p class="note">الخط الرأسي على كل شريط يبيّن المطلوب إنجازه حتى اليوم بحسب سير الخطة؛ والشريط الذهبي يعني أن البند متأخر عنه.</p>
     <div class="axes" id="axes"></div>
   </section>
 
   <section class="view" id="v-plan">
-    <h2>مواعيد الخطة المعتمدة 2027</h2>
+    <h2 id="planH">مواعيد الخطة</h2>
     <div class="filters">
-      <select id="pf"><option value="">كل الأنواع</option><option value="lec">المحاضرات</option><option value="sem">الندوات</option><option value="crs">الدورات</option><option value="wom">الحسبة النسائية</option><option value="camp">الحملات</option></select>
+      <select id="pf"></select>
       <select id="ps"><option value="">كل الحالات</option><option value="done">منفذ</option><option value="late">متأخر</option><option value="todo">قادم</option></select>
     </div>
+    <p class="note">يُعدّ الموعد منفذاً إذا سُجّل من زر «تسجيل التنفيذ»، أو سُجّل نشاط من النوع نفسه في الشهر نفسه.</p>
     <div class="list" id="planList"></div>
   </section>
 
@@ -131,20 +143,23 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
     <h2 id="formTitle">تسجيل نشاط</h2>
     <div class="msg" id="dupMsg"></div>
     <form id="f">
-      <label>التاريخ<input type="date" id="fDate" required></label>
+      <label>التاريخ<input type="date" id="fDate" required><span class="note" id="fHij"></span></label>
       <label>نوع النشاط<select id="fType" required></select></label>
       <label class="full">العنوان أو الموضوع<input id="fTitle" placeholder="مثال: الاحتساب في الإسلام"></label>
       <label>المكان<input id="fPlace" placeholder="المسجد أو الحي أو الإقليم"></label>
       <label>المنفذ<input id="fBy" placeholder="أعضاء الفريق"></label>
       <label>العدد<input type="number" id="fCount" min="1" value="1"></label>
       <label>عدد الحاضرين<input type="number" id="fAtt" min="0" placeholder="اختياري"></label>
-      <label class="full">ملاحظات<textarea id="fNote" placeholder="نتائج، صور، تكلفة..."></textarea></label>
+      <label>التكلفة بالدولار<input type="number" id="fCost" min="0" step="any" placeholder="اتركه فارغاً إن لم يكن هناك صرف"></label>
+      <label>بند الموازنة<select id="fLine"></select></label>
+      <label class="full">رابط الصور أو التوثيق<input type="url" id="fUrl" placeholder="https://drive.google.com/..." dir="ltr"></label>
+      <label class="full">ملاحظات<textarea id="fNote" placeholder="نتائج، ملاحظات..."></textarea></label>
       <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="b" type="submit" id="fSubmit">حفظ النشاط</button>
         <button class="b b2" type="button" id="fCancel">إلغاء</button>
       </div>
     </form>
-    <p class="note">«العدد» للأعمال التي تتكرر في اليوم نفسه، مثل 3 منشورات أو 15 عضواً جديداً. العمل الواحد يُسجَّل مرة واحدة ولو نُشر بصيغ متعددة.</p>
+    <p class="note">«العدد» للأعمال التي تتكرر في اليوم نفسه، مثل 3 منشورات أو 15 عضواً جديداً. العمل الواحد يُسجَّل مرة واحدة ولو نُشر بصيغ متعددة. والمكافآت الشهرية ورصيد الصفحات تُسجَّل بنوع «مصروف إداري».</p>
   </section>
 
   <section class="view" id="v-log">
@@ -152,6 +167,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
     <div class="filters">
       <select id="lm"></select>
       <select id="lt"></select>
+      <select id="lu"></select>
       <input id="lq" placeholder="بحث في العنوان أو المكان">
     </div>
     <div id="logList"></div>
@@ -159,11 +175,31 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 
   <section class="view" id="v-rep">
     <h2>التقرير الشهري</h2>
-    <div class="filters"><select id="rm"></select><button class="b" id="copyRep">نسخ التقرير</button></div>
+    <div class="filters"><select id="rm"></select><button class="b" id="copyRep">نسخ نص الواتساب</button><button class="b b2" id="wordRep">Word</button><button class="b b2" id="pdfRep">PDF / طباعة</button></div>
+    <div class="hij" id="repHij"></div>
     <div id="repTable"></div>
     <h3 style="margin-top:20px">نص جاهز للإرسال</h3>
     <pre id="repText"></pre>
+    <p class="note">التاريخ الهجري بتقويم أم القرى، وقد يختلف يوماً عن رؤية الهلال في مالي.</p>
   </section>
+
+  <section class="view" id="v-fin">
+    <h2>المتابعة المالية</h2>
+    <div class="filters"><select id="fp"></select><button class="b" id="copyFin">نسخ نص الواتساب</button><button class="b b2" id="wordFin">Word</button><button class="b b2" id="pdfFin">PDF / طباعة</button></div>
+    <div id="finWarn"></div>
+    <div class="grid2"><div id="finLines"></div><div id="finQ"></div></div>
+    <h3 style="margin-top:20px">تفاصيل المصروفات</h3>
+    <div id="finList"></div>
+    <h3 style="margin-top:20px">نص جاهز للإرسال</h3>
+    <pre id="finText"></pre>
+  </section>
+
+  <section class="view" id="v-usr">
+    <h2>المستخدمون</h2>
+    <div id="usrTable"></div>
+    <p class="note">المشرف يعدّل ويحذف كل الأنشطة، وكل مستخدم يعدّل ويحذف ما سجّله هو فقط. لإضافة مستخدم جديد يُرسَل بريده إلى المشرف ليُضاف إلى قواعد Firebase.</p>
+  </section>
+
   <section class="view" id="v-bak">
     <h2>النسخ الاحتياطي والنقل بين الأجهزة</h2>
     <p>البيانات تُزامَن مباشرة بين كل الأجهزة بعد الدخول. والتصدير هنا نسخة احتياطية إضافية تحفظها عندك، والاستيراد يرفع ملفاً سابقاً إلى قاعدة البيانات.</p>
@@ -173,30 +209,46 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
     </div>
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
-    <p class="note" id="installNote"></p>
+    <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
+    <p class="note">الإصدار 3 — نوفمبر 2026م</p>
   </section>
 </main>
-
-<script type="application/json" id="state">{"entries":[]}</script>
 <script>
 {
-const SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const YEAR = 2027;
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const ADMINS = ['sidibey487@gmail.com'];
+const PEOPLE = {'sidibey487@gmail.com':'يوسف سدبى (المشرف)', 'ihtisabmali@gmail.com':'محمد حماي نياغادو (الرائد)'};
+const SIGN = '*مسؤول الحسبة – جمهورية مالي*\nمحمد حماي نياغادو';
 const AXES = {aw:'نشر الوعي المجتمعي', tr:'تأهيل الكوادر', ng:'معالجة الظواهر السلبية', md:'الحضور الإعلامي', pr:'العلاقات العامة والشراكات', fx:'المنابر الثابتة والفريق'};
 const TYPES = [
- ['lec','محاضرة',12,'aw'],['sem','ندوة',12,'aw'],['wom','لقاء الحسبة النسائية',4,'aw'],
- ['crs','دورة تدريبية',6,'tr'],['uni','حصة مادة الاحتساب بجامعة التعاون',0,'tr'],['read','كتاب مقروء ملخَّص',12,'tr'],
- ['camp','حملة احتسابية',2,'ng'],['adv','نصيحة مباشرة',24,'ng'],['field','نزول ميداني',4,'ng'],['rep','بلاغ ضد صفحة فاسدة',12,'ng'],
- ['radio','برنامج إذاعي',12,'md'],['leaf','مطوية',12,'md'],['post','منشور إلكتروني',48,'md'],['art','مقال',24,'md'],['media','مادة صوتية أو مرئية',48,'md'],
- ['vis','زيارة أو لقاء بشخصية مؤثرة',12,'pr'],['part','شراكة',2,'pr'],
- ['khut','خطبة جمعة احتسابية',48,'fx'],['less','درس علمي',96,'fx'],['vmeet','لقاء مع المتطوعين',12,'fx'],['admin','اجتماع إداري',12,'fx'],['newm','أعضاء جدد في المجموعات',120,'fx'],['recr','مستقطبون للعمل الاحتسابي',40,'fx']
+ ['lec','محاضرة','aw'],['sem','ندوة','aw'],['wom','لقاء الحسبة النسائية','aw'],
+ ['crs','دورة تدريبية','tr'],['uni','حصة مادة الاحتساب بجامعة التعاون','tr'],['read','كتاب مقروء ملخَّص','tr'],
+ ['camp','حملة احتسابية','ng'],['adv','نصيحة مباشرة','ng'],['field','نزول ميداني','ng'],['rep','بلاغ ضد صفحة فاسدة','ng'],
+ ['radio','برنامج إذاعي','md'],['rebro','إعادة بث خطبة أو محاضرة في إذاعة','md'],['leaf','مطوية','md'],['post','منشور إلكتروني أو بطاقة توعوية','md'],['art','مقال','md'],['media','مادة صوتية أو مرئية','md'],
+ ['vis','زيارة أو لقاء بشخصية مؤثرة','pr'],['off','تواصل مع جهة رسمية أو تطوعية','pr'],['part','شراكة','pr'],
+ ['khut','خطبة جمعة احتسابية','fx'],['less','درس علمي','fx'],['vmeet','لقاء مع المتطوعين','fx'],['admin','اجتماع إداري','fx'],['newm','أعضاء جدد في المجموعات','fx'],['recr','مستقطبون للعمل الاحتسابي','fx'],
+ ['exp','مصروف إداري (مكافأة أو رصيد)','fx']
 ];
-const T = Object.fromEntries(TYPES.map(t => [t[0], {k:t[0], name:t[1], target:t[2], axis:t[3]}]));
+const T = Object.fromEntries(TYPES.map(t => [t[0], {k:t[0], name:t[1], axis:t[2]}]));
+const tName = k => T[k] ? T[k].name : k;
+const LINES = {lead:'مكافأة الرائد', sec:'مكافأة السكرتير', lec:'المحاضرات', sem:'الندوات', wom:'الحسبة النسائية', crsC:'دورات العاصمة', crsR:'دورات الأقاليم', uni:'جامعة التعاون', camp:'الحملات', radio:'البرنامج الإذاعي', leaf:'المطويات', pages:'رصيد الصفحات', other:'أخرى'};
+const DEFLINE = {lec:'lec', sem:'sem', wom:'wom', crs:'crsC', uni:'uni', camp:'camp', radio:'radio', leaf:'leaf'};
 const P = (d,k,t,p) => ({id:k+d, d, k, t, p});
-const PLAN = [
+const M12 = y => Array.from({length:12}, (_, i) => `${y}-${String(i+1).padStart(2,'0')}`);
+const YEARS = {
+ '2026': {label:'خطة ديسمبر 2026م', months:['2026-12'], trainees:0, quarters:null,
+   targets:{sem:2, lec:1, post:4, art:4, media:8, leaf:1, radio:1, rebro:1, vis:2, off:1, read:1},
+   budget:{lead:200, sec:80, lec:60, sem:120, leaf:50, pages:20},
+   plan:[
+    P('2026-12-09','sem','ندوة تبادل الخبرات: الاحتساب، حقيقته وأهميته ووسائله','جالا كوروجي'),
+    P('2026-12-11','sem','ندوة عامة','مسجد حال دي بماكو'),
+    P('2026-12-12','lec','محاضرة توعوية عامة','مسجد فاسو كانو')]},
+ '2027': {label:'خطة 2027م', months:M12(2027), trainees:300, quarters:[2375,1950,2275,2330],
+   targets:{lec:12, sem:12, wom:4, crs:6, read:12, camp:2, adv:24, field:4, rep:12, radio:12, leaf:12, post:48, art:24, media:48, vis:12, part:2, khut:48, less:96, vmeet:12, admin:12, newm:120, recr:40},
+   budget:{lead:2400, sec:960, lec:1200, sem:1200, wom:360, crsC:450, crsR:750, uni:380, camp:150, radio:240, leaf:600, pages:240},
+   plan:[
  P('2027-01-03','lec','الاحتساب مسؤولية شرعية ومنهج في الإصلاح','مسجد تجمع أهل السنة'),
  P('2027-02-07','lec','صراع الهوية بين التوحيد والوثنية في مالي','مسجد حيريماكونو'),
  P('2027-03-07','lec','التحذير من إضاعة صلاة الفجر والجماعة','مسجد كابالا'),
@@ -232,27 +284,46 @@ const PLAN = [
  P('2027-08-31','wom','الحجاب الشرعي','خلال الشهر'),
  P('2027-11-30','wom','المرأة ووسائل التواصل','خلال الشهر'),
  P('2027-03-31','camp','حملة «صلاتي حياتي»','خلال الشهر'),
- P('2027-09-30','camp','حملة «مدينة بلا مخدرات» (2)','خلال الشهر'),
-].sort((a,b) => a.d.localeCompare(b.d));
-
-let S;
-try { S = JSON.parse($('#state').textContent); } catch(e) { S = {entries:[]}; }
-let local = false, artifact = null, editing = null, timer = null;
-try { const l = localStorage.getItem('ihtisab-mali-2027'); if (l) { const o = JSON.parse(l); if (Array.isArray(o.entries)) S = o; } } catch(e) {}
+ P('2027-09-30','camp','حملة «مدينة بلا مخدرات» (2)','خلال الشهر')
+   ]}
+};
+Object.values(YEARS).forEach(y => y.plan.sort((a,b) => a.d.localeCompare(b.d)));
+const ALLPLAN = Object.values(YEARS).flatMap(y => y.plan);
 
 const today = new Date().toISOString().slice(0,10);
-const inYear = e => e.d.startsWith(String(YEAR));
-const sumOf = (k, list = S.entries) => list.filter(e => e.k === k).reduce((a,e) => a + (+e.n || 1), 0);
-const yearFrac = () => { const s = new Date(YEAR,0,1), e = new Date(YEAR+1,0,1), n = new Date(); return Math.max(0, Math.min(1, (n - s) / (e - s))); };
-const fmtD = d => { const [y,m,dd] = d.split('-'); return `${+dd} ${MONTHS[+m-1]}`; };
-const status = p => S.entries.some(e => e.pid === p.id) ? 'done' : (p.d < today ? 'late' : 'todo');
-const ST = {done:'منفذ', late:'متأخر', todo:'قادم'};
+let CUR = YEARS[today.slice(0,4)] ? today.slice(0,4) : (today < Object.keys(YEARS)[0] ? Object.keys(YEARS)[0] : Object.keys(YEARS).pop());
+const Y = () => YEARS[CUR];
+let S = {entries:[]}, editing = null, lineTouched = false, STM = {};
+try { const l = localStorage.getItem('ihtisab-mali-2027'); if (l) { const o = JSON.parse(l); if (Array.isArray(o.entries)) S = o; } } catch(e) {}
 
+const inY = e => Y().months.includes(String(e.d).slice(0,7));
+const sumOf = (k, list) => list.filter(e => e.k === k).reduce((a,e) => a + (+e.n || 1), 0);
+const costOf = list => list.reduce((a,e) => a + (+e.c || 0), 0);
+const money = v => (Math.round(v * 100) / 100).toLocaleString('en-US') + ' $';
+const mStart = m => new Date(+m.slice(0,4), +m.slice(5) - 1, 1);
+const frac = () => { const ms = Y().months, s = mStart(ms[0]), e = new Date(+ms.at(-1).slice(0,4), +ms.at(-1).slice(5), 1); return Math.max(0, Math.min(1, (Date.now() - s) / (e - s))); };
+const fmtD = d => { const [y,m,dd] = d.split('-'); return `${+dd} ${MONTHS[+m-1]}`; };
+const mName = m => MONTHS[+m.slice(5)-1] + ' ' + m.slice(0,4);
+const ST = {done:'منفذ', late:'متأخر', todo:'قادم'};
+let HF = null;
+try { HF = new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn', {day:'numeric', month:'long', year:'numeric'}); if (!/14\d\d/.test(HF.format(new Date()))) HF = null; } catch(e) { HF = null; }
+const hp = d => { const o = {}; HF.formatToParts(new Date(d + 'T12:00:00')).forEach(p => o[p.type] = p.value); return o; };
+const hij = d => { if (!HF || !d) return ''; const o = hp(d); return `${o.day} ${o.month} ${o.year}هـ`; };
+const hijRange = m => { if (!HF) return ''; const last = new Date(+m.slice(0,4), +m.slice(5), 0).getDate(); const a = hp(m + '-01'), b = hp(m + '-' + last);
+  return a.year === b.year ? `${a.day} ${a.month} – ${b.day} ${b.month} ${b.year}هـ` : `${a.day} ${a.month} ${a.year} – ${b.day} ${b.month} ${b.year}هـ`; };
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+
+// --- sync ---
 function saveState(msg){ $('#saveState').textContent = msg; }
 let fs = null, user = null, col = null;
+const isAdmin = () => !user || ADMINS.includes(user.email);
+const canEdit = e => !user || isAdmin() || !e.by_user || e.by_user === user.email;
+const who = em => PEOPLE[em] || (em ? em.split('@')[0] : '—');
 const LIVE = typeof firebase !== 'undefined' && window.FIREBASE_CONFIG && !String(window.FIREBASE_CONFIG.apiKey || '').startsWith('ضع');
-async function fsSave(e){ if (col) { saveState('جارٍ المزامنة…'); try { await col.doc(e.id).set(Object.assign({}, e, {by_user: user.email, updated: firebase.firestore.FieldValue.serverTimestamp()})); } catch(x) { saveState('تعذّرت المزامنة: ' + (x.code || '')); } } }
-async function fsDel(id){ if (col) { try { await col.doc(id).delete(); } catch(x) { saveState('تعذّر الحذف: ' + (x.code || '')); } } }
+async function fsSave(e){ if (!col) return true; saveState('جارٍ المزامنة…');
+  try { await col.doc(e.id).set(Object.assign({}, e, {by_user: e.by_user || user.email, updated: firebase.firestore.FieldValue.serverTimestamp()})); return true; }
+  catch(x) { saveState(x.code === 'permission-denied' ? 'لا صلاحية لهذا التعديل' : 'تعذّرت المزامنة: ' + (x.code || '')); return false; } }
+async function fsDel(id){ if (!col) return; try { await col.doc(id).delete(); } catch(x) { saveState(x.code === 'permission-denied' ? 'لا صلاحية للحذف' : 'تعذّر الحذف: ' + (x.code || '')); } }
 function startSync(){
   firebase.initializeApp(window.FIREBASE_CONFIG);
   fs = firebase.firestore();
@@ -267,7 +338,7 @@ function startSync(){
     user = u;
     $('#login').classList.toggle('show', !u);
     if (!u) { col = null; $('#who').textContent = ''; return; }
-    $('#who').innerHTML = esc(u.email) + '<button id="out">خروج</button>';
+    $('#who').innerHTML = esc(who(u.email)) + '<button id="out">خروج</button>';
     $('#out').onclick = () => auth.signOut();
     col = fs.collection('entries');
     col.onSnapshot({includeMetadataChanges: true}, snap => {
@@ -278,130 +349,260 @@ function startSync(){
     }, x => { saveState('لا صلاحية لهذا الحساب'); $('#loginErr').textContent = 'هذا الحساب غير مأذون له. اطلب من المشرف إضافته.'; auth.signOut(); });
   });
 }
-function persist(){
-  try { localStorage.setItem('ihtisab-mali-2027', JSON.stringify(S)); } catch(e) {}
-  if (!artifact) { saveState('محفوظ في هذا الجهاز'); return; }
-  clearTimeout(timer); saveState('جارٍ الحفظ…');
-  timer = setTimeout(async () => {
-    const json = JSON.stringify(S).replace(/</g, '\\u003c');
-    const html = SRC.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
-    try { await artifact.publish(html); saveState('تم الحفظ'); }
-    catch(e) { saveState(e && /not_/.test(String(e.code || e.message)) ? 'للقراءة فقط' : 'تعذّر الحفظ، أعد المحاولة'); }
-  }, 1200);
+function persist(){ try { localStorage.setItem('ihtisab-mali-2027', JSON.stringify(S)); } catch(e) {} if (!col) saveState('محفوظ في هذا الجهاز'); }
+
+// --- status: linked entry first, then same type + same month ---
+function computeStatus(){
+  STM = {}; const used = new Set();
+  ALLPLAN.forEach(p => { const e = S.entries.find(e => e.pid === p.id); if (e) { STM[p.id] = 'done'; used.add(e.id); } });
+  ALLPLAN.forEach(p => { if (STM[p.id]) return;
+    const e = S.entries.find(e => !used.has(e.id) && !e.pid && e.k === p.k && String(e.d).slice(0,7) === p.d.slice(0,7));
+    if (e) { STM[p.id] = 'done'; used.add(e.id); } else STM[p.id] = p.d < today ? 'late' : 'todo'; });
 }
 
+// --- dashboard ---
 function ring(){
-  const types = TYPES.filter(t => t[2] > 0), y = S.entries.filter(inYear);
-  const pct = types.reduce((a,t) => a + Math.min(1, sumOf(t[0], y) / t[2]), 0) / types.length;
-  const C = 2 * Math.PI * 88, exp = yearFrac();
+  const tg = Y().targets, types = Object.keys(tg), y = S.entries.filter(inY);
+  const pct = types.reduce((a,k) => a + Math.min(1, sumOf(k, y) / tg[k]), 0) / types.length;
+  const C = 2 * Math.PI * 88, exp = frac();
   $('#ring').innerHTML = `<svg viewBox="0 0 220 220" role="img" aria-label="نسبة الإنجاز">
     <circle cx="110" cy="110" r="88" fill="none" stroke="var(--line)" stroke-width="18"/>
     <circle cx="110" cy="110" r="88" fill="none" stroke="var(--g2)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${(pct*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 110 110)"/>
     <circle cx="110" cy="110" r="70" fill="none" stroke="var(--gold)" stroke-width="4" stroke-dasharray="${(exp*2*Math.PI*70).toFixed(1)} 999" transform="rotate(-90 110 110)" opacity=".8"/>
-  </svg><div><b>${Math.round(pct*100)}%</b><span class="note">من مستهدفات ${YEAR}<br>المتوقع حتى اليوم: ${Math.round(exp*100)}%</span></div>`;
+  </svg><div><b>${Math.round(pct*100)}%</b><span class="note">من مستهدفات ${esc(Y().label)}<br>المتوقع حتى اليوم: ${Math.round(exp*100)}%</span></div>`;
 }
 function stats(){
-  const y = S.entries.filter(inYear), late = PLAN.filter(p => status(p) === 'late').length;
-  const att = y.filter(e => e.k === 'crs').reduce((a,e) => a + (+e.a || 0), 0);
-  const items = [['أنشطة مسجلة', y.length], ['مواعيد منفذة', PLAN.filter(p => status(p) === 'done').length + ' / ' + PLAN.length],
-    ['مواعيد متأخرة', late, late ? 'warn' : ''], ['متدربو الدورات', att + ' / 300'], ['المحاضرات والندوات', sumOf('lec', y) + sumOf('sem', y) + ' / 24']];
+  const y = S.entries.filter(inY), plan = Y().plan, tg = Y().targets;
+  const done = plan.filter(p => STM[p.id] === 'done').length, late = plan.filter(p => STM[p.id] === 'late').length;
+  const items = [['أنشطة مسجلة', y.filter(e => e.k !== 'exp').length], ['مواعيد منفذة', done + ' / ' + plan.length], ['مواعيد متأخرة', late, late ? 'warn' : '']];
+  if (Y().trainees) items.push(['متدربو الدورات', y.filter(e => e.k === 'crs').reduce((a,e) => a + (+e.a || 0), 0) + ' / ' + Y().trainees]);
+  const ls = (tg.lec || 0) + (tg.sem || 0); if (ls) items.push(['المحاضرات والندوات', sumOf('lec', y) + sumOf('sem', y) + ' / ' + ls]);
+  const bud = Object.values(Y().budget).reduce((a,b) => a + b, 0), sp = costOf(y);
+  items.push(['المصروف من الموازنة ($)', `${Math.round(sp)} / ${bud}`, sp > bud ? 'warn' : '']);
   $('#stats').innerHTML = items.map(i => `<div class="stat ${i[2]||''}"><small>${i[0]}</small><strong>${i[1]}</strong></div>`).join('');
 }
 function evRow(p){
-  const st = status(p);
-  return `<div class="ev"><time>${fmtD(p.d)}</time><div><span class="tag ${st}">${ST[st]}</span><span class="tag">${esc(T[p.k].name)}</span><div class="t">${esc(p.t)}</div><div class="p">${esc(p.p)}</div></div>
+  const st = STM[p.id];
+  return `<div class="ev"><time>${fmtD(p.d)}<span class="h">${esc(hij(p.d))}</span></time><div><span class="tag ${st}">${ST[st]}</span><span class="tag">${esc(tName(p.k))}</span><div class="t">${esc(p.t)}</div><div class="p">${esc(p.p)}</div></div>
    <div class="act">${st === 'done' ? '' : `<button class="b b2" data-pid="${p.id}">تسجيل التنفيذ</button>`}</div></div>`;
 }
 function next(){
-  const up = PLAN.filter(p => status(p) !== 'done').slice(0,4);
+  const up = Y().plan.filter(p => STM[p.id] !== 'done').slice(0,4);
   $('#next').innerHTML = up.length ? up.map(evRow).join('') : '<div class="empty">نُفّذت كل مواعيد الخطة.</div>';
 }
 function axes(){
-  const y = S.entries.filter(inYear), exp = yearFrac();
-  $('#axes').innerHTML = Object.entries(AXES).map(([a, name]) => `<div class="card"><h3>${name}</h3>${
-    TYPES.filter(t => t[3] === a && t[2] > 0).map(t => { const v = sumOf(t[0], y), p = Math.min(1, v / t[2]), late = v < Math.floor(t[2] * exp);
-      return `<div class="row"><span>${t[1]}</span><span class="num">${v} / ${t[2]}</span><div class="bar"><i class="${late ? 'late' : ''}" style="width:${(p*100).toFixed(1)}%"></i><u style="inset-inline-start:${(exp*100).toFixed(1)}%"></u></div></div>`; }).join('')}</div>`).join('');
+  const y = S.entries.filter(inY), exp = frac(), tg = Y().targets;
+  $('#axes').innerHTML = Object.entries(AXES).map(([a, name]) => { const ts = TYPES.filter(t => t[2] === a && tg[t[0]] > 0); if (!ts.length) return '';
+    return `<div class="card"><h3>${name}</h3>${ts.map(t => { const v = sumOf(t[0], y), g = tg[t[0]], p = Math.min(1, v / g), late = v < Math.floor(g * exp);
+      return `<div class="row"><span>${t[1]}</span><span class="num">${v} / ${g}</span><div class="bar"><i class="${late ? 'late' : ''}" style="width:${(p*100).toFixed(1)}%"></i><u style="inset-inline-start:${(exp*100).toFixed(1)}%"></u></div></div>`; }).join('')}</div>`; }).join('');
 }
 function planList(){
-  const f = $('#pf').value, s = $('#ps').value;
-  const l = PLAN.filter(p => (!f || p.k === f) && (!s || status(p) === s));
+  const f = $('#pf').value, s = $('#ps').value, ks = [...new Set(Y().plan.map(p => p.k))];
+  if (!ks.includes(f)) $('#pf').value = '';
+  $('#pf').innerHTML = '<option value="">كل الأنواع</option>' + ks.map(k => `<option value="${k}" ${k === f ? 'selected' : ''}>${esc(tName(k))}</option>`).join('');
+  $('#planH').textContent = 'مواعيد ' + Y().label;
+  const l = Y().plan.filter(p => (!$('#pf').value || p.k === $('#pf').value) && (!s || STM[p.id] === s));
   $('#planList').innerHTML = l.length ? l.map(evRow).join('') : '<div class="empty">لا مواعيد بهذه التصفية.</div>';
 }
 function monthOpts(sel, all){
-  const ms = [...new Set(S.entries.map(e => e.d.slice(0,7)))];
-  for (let m = 1; m <= 12; m++) ms.push(`${YEAR}-${String(m).padStart(2,'0')}`);
-  const u = [...new Set(ms)].sort().reverse(), cur = sel.value || today.slice(0,7);
-  sel.innerHTML = (all ? '<option value="">كل الأشهر</option>' : '') + u.map(m => `<option value="${m}">${MONTHS[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join('');
-  sel.value = u.includes(cur) ? cur : (all ? '' : u[0]);
+  const ms = [...new Set([...Object.values(YEARS).flatMap(y => y.months), ...S.entries.map(e => String(e.d).slice(0,7))])].filter(m => /^\d{4}-\d\d$/.test(m)).sort().reverse();
+  const cur = sel.dataset.touched ? sel.value : (all ? '' : today.slice(0,7));
+  sel.innerHTML = (all ? '<option value="">كل الأشهر</option>' : '') + ms.map(m => `<option value="${m}">${mName(m)}</option>`).join('');
+  sel.value = ms.includes(cur) ? cur : (all ? '' : ms.find(m => m <= today.slice(0,7)) || ms[0]);
+}
+function userOpts(){
+  const sel = $('#lu'), cur = sel.value, us = [...new Set([...Object.keys(PEOPLE), ...S.entries.map(e => e.by_user).filter(Boolean)])];
+  sel.innerHTML = '<option value="">كل المستخدمين</option>' + us.map(u => `<option value="${esc(u)}">${esc(who(u))}</option>`).join('');
+  sel.value = us.includes(cur) ? cur : '';
 }
 function logList(){
-  const m = $('#lm').value, t = $('#lt').value, q = $('#lq').value.trim();
-  const l = S.entries.filter(e => (!m || e.d.startsWith(m)) && (!t || e.k === t) && (!q || (e.t + ' ' + e.p).includes(q))).sort((a,b) => b.d.localeCompare(a.d));
-  $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(e => `<div class="ev"><time>${fmtD(e.d)}<br><span class="note">${e.d.slice(0,4)}</span></time>
-    <div><span class="tag">${esc(T[e.k] ? T[e.k].name : e.k)}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}
-    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}</div></div>
-    <div class="act"><button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button></div></div>`).join('') + '</div>'
-    : '<div class="empty">لا أنشطة مسجلة بعد. ابدأ من «تسجيل نشاط» أو من «مواعيد الخطة».</div>';
+  const m = $('#lm').value, t = $('#lt').value, u = $('#lu').value, q = $('#lq').value.trim();
+  const l = S.entries.filter(e => (!m || String(e.d).startsWith(m)) && (!t || e.k === t) && (!u || e.by_user === u) && (!q || ((e.t || '') + ' ' + (e.p || '')).includes(q))).sort((a,b) => b.d.localeCompare(a.d));
+  $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(e => { const url = safeUrl(e.u);
+    return `<div class="ev"><time>${fmtD(e.d)}<span class="h">${e.d.slice(0,4)}</span></time>
+    <div><span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(LINES[e.l] || e.l) : ''}</span>` : ''}
+    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط التوثيق</a>` : ''}<br><span class="note">سجّله: ${esc(who(e.by_user))}</span></div></div>
+    <div class="act">${canEdit(e) ? `<button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button>` : ''}</div></div>`; }).join('') + '</div>'
+    : '<div class="empty">لا أنشطة مسجلة بهذه التصفية.</div>';
 }
+
+// --- documents (Word / PDF) ---
+function docHtml(title, body){
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title>
+<style>@page{size:A4;margin:2cm}body{direction:rtl;font-family:"Traditional Arabic",Amiri,serif;font-size:15pt;line-height:1.5;color:#111}
+h1,h2,h3{font-family:Amiri,"Traditional Arabic",serif;color:#1b5e20;margin:10pt 0 6pt}h1{text-align:center;font-size:20pt}.c{text-align:center}.sub{text-align:center;color:#a87a06;font-size:15pt}
+table{border-collapse:collapse;width:100%;margin:6pt 0}th,td{border:1px solid #888;padding:4pt 8pt;text-align:right;font-size:15pt}th{background:#1b5e20;color:#fff}td.n{text-align:center}tr.tot td{font-weight:bold;background:#eef5ee}
+ul{margin:4pt 0;padding-right:18pt}.sig{margin-top:24pt;text-align:left;font-weight:bold}</style></head><body dir="rtl">${body}</body></html>`;
+}
+function saveWord(title, body, fname){
+  const blob = new Blob(['﻿' + docHtml(title, body)], {type:'application/msword'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname + '.doc'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function printDoc(title, body){
+  const html = docHtml(title, body);
+  const w = window.open('', '_blank');
+  if (w) { w.document.write(html); w.document.close(); w.focus(); setTimeout(() => w.print(), 400); return; }
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0'; document.body.appendChild(f);
+  f.contentDocument.write(html); f.contentDocument.close(); setTimeout(() => { f.contentWindow.print(); setTimeout(() => f.remove(), 2000); }, 400);
+}
+const tableHtml = (head, rows, tot) => `<table><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((c,i) => `<td class="${i ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}${tot ? `<tr class="tot">${tot.map((c,i) => `<td class="${i ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>` : ''}</table>`;
+
+// --- monthly report ---
+function repData(){
+  const m = $('#rm').value; if (!m) return null;
+  const l = S.entries.filter(e => String(e.d).startsWith(m));
+  const rows = TYPES.filter(t => t[0] !== 'exp').map(t => [t[1], sumOf(t[0], l)]).filter(r => r[1] > 0);
+  const ev = l.filter(e => ['lec','sem','crs','wom','camp','vis','off','part'].includes(e.k)).sort((a,b) => a.d.localeCompare(b.d));
+  const late = ALLPLAN.filter(p => p.d.startsWith(m) && STM[p.id] === 'late');
+  return {m, name: mName(m), hij: hijRange(m), rows, ev, late};
+}
+const evLine = e => `${tName(e.k)}: ${e.t || ''}${e.p ? ' – ' + e.p : ''}${e.a ? ' (' + e.a + ' حاضراً)' : ''}`;
 function report(){
-  const m = $('#rm').value; if (!m) return;
-  const l = S.entries.filter(e => e.d.startsWith(m)), name = MONTHS[+m.slice(5)-1] + ' ' + m.slice(0,4);
-  const rows = TYPES.map(t => [t[1], sumOf(t[0], l)]).filter(r => r[1] > 0);
-  $('#repTable').innerHTML = rows.length ? `<table><tr><th>البند</th><th>العدد</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table>` : '<div class="empty">لا أنشطة مسجلة في هذا الشهر.</div>';
-  const ev = l.filter(e => ['lec','sem','crs','wom','camp','vis','part'].includes(e.k)).sort((a,b) => a.d.localeCompare(b.d));
-  const late = PLAN.filter(p => p.d.startsWith(m) && status(p) === 'late');
-  let s = `بسم الله الرحمن الرحيم\n\n*التقرير الشهري لأعمال الاحتساب – جمهورية مالي*\n*شهر ${name}*\n\n*أولاً: الأعمال المنفذة*\n`;
-  s += rows.length ? rows.map(r => `▪️ ${r[0]}: ${r[1]}`).join('\n') : '▪️ لا يوجد';
-  if (ev.length) s += `\n\n*ثانياً: أبرز الفعاليات*\n` + ev.map(e => `▪️ ${T[e.k].name}: ${e.t || ''}${e.p ? ' – ' + e.p : ''}${e.a ? ' (' + e.a + ' حاضراً)' : ''}`).join('\n');
-  if (late.length) s += `\n\n*ثالثاً: مواعيد لم تُنفَّذ*\n` + late.map(p => `▪️ ${T[p.k].name}: ${p.t}`).join('\n');
-  s += `\n\nوالله ولي التوفيق.\n\n*مسؤول الحسبة – جمهورية مالي*\nمحمد حماي نياغادو`;
+  const r = repData(); if (!r) return;
+  $('#repHij').textContent = r.hij;
+  $('#repTable').innerHTML = r.rows.length ? `<table><tr><th>البند</th><th>العدد</th></tr>${r.rows.map(x => `<tr><td>${x[0]}</td><td class="n">${x[1]}</td></tr>`).join('')}</table>` : '<div class="empty">لا أنشطة مسجلة في هذا الشهر.</div>';
+  let s = `بسم الله الرحمن الرحيم\n\n*التقرير الشهري لأعمال الاحتساب – جمهورية مالي*\n*شهر ${r.name}*${r.hij ? '\n' + r.hij : ''}\n\n*أولاً: الأعمال المنفذة*\n`;
+  s += r.rows.length ? r.rows.map(x => `▪️ ${x[0]}: ${x[1]}`).join('\n') : '▪️ لا يوجد';
+  if (r.ev.length) s += `\n\n*ثانياً: أبرز الفعاليات*\n` + r.ev.map(e => '▪️ ' + evLine(e)).join('\n');
+  if (r.late.length) s += `\n\n*${r.ev.length ? 'ثالثاً' : 'ثانياً'}: مواعيد لم تُنفَّذ*\n` + r.late.map(p => `▪️ ${tName(p.k)}: ${p.t}`).join('\n');
+  s += `\n\nوالله ولي التوفيق.\n\n${SIGN}`;
   $('#repText').textContent = s;
 }
-function renderAll(){ ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); logList(); monthOpts($('#rm'), false); report(); }
+function repDoc(){
+  const r = repData(); if (!r) return null;
+  let b = `<p class="c">بسم الله الرحمن الرحيم</p><h1>التقرير الشهري لأعمال الاحتساب</h1><p class="sub">جمهورية مالي — شهر ${esc(r.name)}${r.hij ? '<br>' + esc(r.hij) : ''}</p>`;
+  b += '<h2>أولاً: الأعمال المنفذة</h2>' + (r.rows.length ? tableHtml(['البند','العدد'], r.rows) : '<p>لا يوجد.</p>');
+  if (r.ev.length) b += '<h2>ثانياً: أبرز الفعاليات</h2>' + tableHtml(['التاريخ','الفعالية','المكان','الحضور'], r.ev.map(e => [fmtD(e.d), tName(e.k) + (e.t ? ': ' + e.t : ''), e.p || '—', e.a || '—']));
+  if (r.late.length) b += `<h2>${r.ev.length ? 'ثالثاً' : 'ثانياً'}: مواعيد لم تُنفَّذ</h2><ul>${r.late.map(p => `<li>${esc(tName(p.k))}: ${esc(p.t)}</li>`).join('')}</ul>`;
+  b += '<p>والله ولي التوفيق.</p><p class="sig">مسؤول الحسبة – جمهورية مالي<br>محمد حماي نياغادو</p>';
+  return {title: 'التقرير الشهري ' + r.name, body: b, fname: 'تقرير_الاحتساب_' + r.m};
+}
+
+// --- finance ---
+const QN = ['الأول','الثاني','الثالث','الرابع'];
+const qOf = e => Math.floor((+String(e.d).slice(5,7) - 1) / 3);
+function finOpts(){
+  const sel = $('#fp'), cur = sel.value, o = [['all', 'الفترة كاملة: ' + Y().label]];
+  if (Y().quarters) QN.forEach((n, i) => o.push(['q' + i, 'الربع ' + n]));
+  if (Y().months.length > 1) Y().months.forEach(m => o.push([m, mName(m)]));
+  sel.innerHTML = o.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join('');
+  sel.value = o.some(x => x[0] === cur) ? cur : 'all';
+}
+const inPer = (e, per) => inY(e) && (per === 'all' || (per[0] === 'q' ? qOf(e) === +per[1] : String(e.d).startsWith(per)));
+const perName = per => per === 'all' ? Y().label : per[0] === 'q' ? `الربع ${QN[+per[1]]} – ${Y().label}` : mName(per);
+function finData(){
+  const per = $('#fp').value || 'all', B = Y().budget, yc = S.entries.filter(e => inY(e) && +e.c > 0), pc = yc.filter(e => inPer(e, per));
+  const keys = [...new Set([...Object.keys(B), ...yc.map(e => e.l || '')])];
+  const lines = keys.map(k => { const ap = B[k] || 0, sp = costOf(pc.filter(e => (e.l || '') === k)), all = costOf(yc.filter(e => (e.l || '') === k)); return {k, name: k ? (LINES[k] || k) : 'بلا بند', ap, sp, rem: ap - all}; }).filter(x => x.ap || x.sp);
+  const qs = Y().quarters ? Y().quarters.map((pl, i) => ({n: QN[i], pl, sp: costOf(yc.filter(e => qOf(e) === i))})) : null;
+  const funded = S.entries.filter(e => inPer(e, per) && DEFLINE[e.k] && (B[DEFLINE[e.k]] || (e.k === 'crs' && B.crsR)) && !(+e.c > 0));
+  return {per, pc: pc.sort((a,b) => a.d.localeCompare(b.d)), lines, qs, noLine: pc.filter(e => !e.l).length, funded, total: costOf(pc), approved: Object.values(B).reduce((a,b) => a + b, 0)};
+}
+function finance(){
+  finOpts(); const f = finData();
+  const w = [];
+  if (f.noLine) w.push(`${f.noLine} مصروفاً بلا بند موازنة؛ عدّلها واختر البند.`);
+  if (f.funded.length) w.push(`${f.funded.length} نشاطاً ممولاً في الخطة بلا تكلفة مسجلة: ${f.funded.slice(0,5).map(e => fmtD(e.d) + ' ' + tName(e.k)).join('، ')}${f.funded.length > 5 ? '…' : ''}`);
+  f.lines.filter(x => x.ap && x.rem < 0).forEach(x => w.push(`تجاوز في بند «${x.name}» بمقدار ${money(-x.rem)}.`));
+  $('#finWarn').innerHTML = w.map(x => `<div class="msg show">${esc(x)}</div>`).join('');
+  $('#finLines').innerHTML = `<table><tr><th>البند</th><th>المعتمد</th><th>المصروف</th><th>المتبقي</th></tr>${f.lines.map(x => `<tr><td>${esc(x.name)}</td><td class="n">${x.ap ? money(x.ap) : '—'}</td><td class="n">${money(x.sp)}</td><td class="n ${x.rem < 0 ? 'neg' : ''}">${x.ap ? money(x.rem) : '—'}</td></tr>`).join('')}
+    <tr class="tot"><td>المجموع</td><td class="n">${money(f.approved)}</td><td class="n">${money(f.total)}</td><td class="n">${money(f.approved - costOf(S.entries.filter(e => inY(e))))}</td></tr></table>
+    <p class="note">«المصروف» للفترة المختارة، و«المتبقي» من المعتمد بعد كل ما صُرف في الخطة.</p>`;
+  $('#finQ').innerHTML = f.qs ? `<table><tr><th>الربع</th><th>المخطط</th><th>المصروف</th><th>الفرق</th></tr>${f.qs.map(q => `<tr><td>${q.n}</td><td class="n">${money(q.pl)}</td><td class="n">${money(q.sp)}</td><td class="n ${q.sp > q.pl ? 'neg' : ''}">${money(q.pl - q.sp)}</td></tr>`).join('')}</table>` : '';
+  $('#finList').innerHTML = f.pc.length ? `<table><tr><th>التاريخ</th><th>البيان</th><th>البند</th><th>المبلغ</th></tr>${f.pc.map(e => `<tr><td>${fmtD(e.d)}</td><td>${esc(tName(e.k) + (e.t ? ': ' + e.t : ''))}</td><td>${esc(e.l ? (LINES[e.l] || e.l) : 'بلا بند')}</td><td class="n">${money(+e.c)}</td></tr>`).join('')}<tr class="tot"><td colspan="3">المجموع</td><td class="n">${money(f.total)}</td></tr></table>` : '<div class="empty">لا مصروفات مسجلة في هذه الفترة.</div>';
+  let s = `بسم الله الرحمن الرحيم\n\n*التقرير المالي لأعمال الاحتساب – جمهورية مالي*\n*${perName(f.per)}*\n\n*أولاً: المصروفات حسب البنود*\n`;
+  const used = f.lines.filter(x => x.sp > 0);
+  s += used.length ? used.map(x => `▪️ ${x.name}: ${money(x.sp)}${x.ap ? ` (المعتمد ${money(x.ap)})` : ''}`).join('\n') : '▪️ لا يوجد';
+  s += `\n*المجموع: ${money(f.total)}*`;
+  if (f.qs && f.per[0] === 'q') { const q = f.qs[+f.per[1]]; s += `\nالمخطط للربع: ${money(q.pl)} – الفرق: ${money(q.pl - q.sp)}`; }
+  if (f.pc.length) s += `\n\n*ثانياً: تفاصيل المصروفات*\n` + f.pc.map(e => `▪️ ${fmtD(e.d)} – ${tName(e.k)}${e.t ? ': ' + e.t : ''} – ${money(+e.c)}`).join('\n');
+  s += `\n\nوالله ولي التوفيق.\n\n${SIGN}`;
+  $('#finText').textContent = s;
+}
+function finDoc(){
+  const f = finData();
+  let b = `<p class="c">بسم الله الرحمن الرحيم</p><h1>التقرير المالي لأعمال الاحتساب</h1><p class="sub">جمهورية مالي — ${esc(perName(f.per))}</p>`;
+  b += '<h2>أولاً: المصروفات حسب البنود</h2>' + tableHtml(['البند','المعتمد','المصروف','المتبقي'], f.lines.map(x => [x.name, x.ap ? money(x.ap) : '—', money(x.sp), x.ap ? money(x.rem) : '—']), ['المجموع', money(f.approved), money(f.total), money(f.approved - costOf(S.entries.filter(e => inY(e))))]);
+  if (f.qs) b += '<h2>ثانياً: التدفق النقدي حسب الأرباع</h2>' + tableHtml(['الربع','المخطط','المصروف','الفرق'], f.qs.map(q => [q.n, money(q.pl), money(q.sp), money(q.pl - q.sp)]));
+  b += `<h2>${f.qs ? 'ثالثاً' : 'ثانياً'}: تفاصيل المصروفات</h2>` + (f.pc.length ? tableHtml(['التاريخ','البيان','البند','المبلغ'], f.pc.map(e => [fmtD(e.d), tName(e.k) + (e.t ? ': ' + e.t : ''), e.l ? (LINES[e.l] || e.l) : 'بلا بند', money(+e.c)]), ['المجموع', '', '', money(f.total)]) : '<p>لا يوجد.</p>');
+  b += '<p class="sig">مسؤول الحسبة – جمهورية مالي<br>محمد حماي نياغادو</p>';
+  return {title: 'التقرير المالي ' + perName(f.per), body: b, fname: 'التقرير_المالي_' + f.per.replace('all', CUR)};
+}
+
+// --- users ---
+function users(){
+  const us = [...new Set([...Object.keys(PEOPLE), ...S.entries.map(e => e.by_user).filter(Boolean)])];
+  $('#usrTable').innerHTML = `<table><tr><th>المستخدم</th><th>الدور</th><th>الأنشطة</th><th>آخر تسجيل</th></tr>${us.map(u => { const l = S.entries.filter(e => e.by_user === u), last = l.map(e => e.d).sort().pop();
+    return `<tr><td>${esc(who(u))}<br><span class="note" dir="ltr">${esc(u)}</span></td><td>${ADMINS.includes(u) ? 'مشرف' : 'مستخدم'}</td><td class="n">${l.length}</td><td class="n">${last ? fmtD(last) + ' ' + last.slice(0,4) : '—'}</td></tr>`; }).join('')}</table>`;
+}
+
+function renderAll(){ computeStatus(); ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); userOpts(); logList(); monthOpts($('#rm'), false); report(); finance(); users(); }
 
 function show(v){
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  window.scrollTo(0, 0);
 }
 function openForm(e, plan){
-  editing = e ? e.id : null;
+  editing = e ? e.id : null; lineTouched = false;
   $('#formTitle').textContent = e ? 'تعديل نشاط' : 'تسجيل نشاط';
   $('#fDate').value = e ? e.d : plan ? (plan.d < today ? plan.d : today) : today;
   $('#fType').value = e ? e.k : plan ? plan.k : 'lec';
-  $('#fTitle').value = e ? e.t : plan ? plan.t : '';
-  $('#fPlace').value = e ? e.p : plan && plan.p !== 'خلال الشهر' ? plan.p : '';
+  $('#fTitle').value = e ? (e.t || '') : plan ? plan.t : '';
+  $('#fPlace').value = e ? (e.p || '') : plan && plan.p !== 'خلال الشهر' ? plan.p : '';
   $('#fBy').value = e ? (e.by || '') : '';
   $('#fCount').value = e ? (e.n || 1) : 1;
   $('#fAtt').value = e ? (e.a || '') : '';
+  $('#fCost').value = e && +e.c > 0 ? e.c : '';
+  $('#fLine').value = e ? (e.l || '') : (DEFLINE[$('#fType').value] || '');
+  $('#fUrl').value = e ? (e.u || '') : '';
   $('#fNote').value = e ? (e.note || '') : '';
   $('#f').dataset.pid = e ? (e.pid || '') : plan ? plan.id : '';
-  $('#dupMsg').classList.remove('show');
+  $('#dupMsg').classList.remove('show'); fHij();
   show('add');
 }
+const fHij = () => { $('#fHij').textContent = hij($('#fDate').value); };
 
-$('#fType').innerHTML = Object.entries(AXES).map(([a, n]) => `<optgroup label="${n}">${TYPES.filter(t => t[3] === a).map(t => `<option value="${t[0]}">${t[1]}</option>`).join('')}</optgroup>`).join('');
+$('#yr').innerHTML = Object.entries(YEARS).map(([k, y]) => `<option value="${k}">${y.label}</option>`).join('');
+$('#yr').value = CUR;
+$('#yr').addEventListener('change', () => { CUR = $('#yr').value; $('#fp').value = 'all'; renderAll(); });
+$('#fType').innerHTML = Object.entries(AXES).map(([a, n]) => `<optgroup label="${n}">${TYPES.filter(t => t[2] === a).map(t => `<option value="${t[0]}">${t[1]}</option>`).join('')}</optgroup>`).join('');
+$('#fLine').innerHTML = '<option value="">— لا شيء —</option>' + Object.entries(LINES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
 $('#lt').innerHTML = '<option value="">كل الأنواع</option>' + TYPES.map(t => `<option value="${t[0]}">${t[1]}</option>`).join('');
+$('#fType').addEventListener('change', () => { if (!lineTouched) $('#fLine').value = DEFLINE[$('#fType').value] || ''; });
+$('#fLine').addEventListener('change', () => { lineTouched = true; });
+$('#fDate').addEventListener('input', fHij);
 
-$('#f').addEventListener('submit', ev => {
+$('#f').addEventListener('submit', async ev => {
   ev.preventDefault();
-  const e = {id: editing || 'e' + Date.now().toString(36), d: $('#fDate').value, k: $('#fType').value, t: $('#fTitle').value.trim(), p: $('#fPlace').value.trim(),
-    by: $('#fBy').value.trim(), n: Math.max(1, +$('#fCount').value || 1), a: $('#fAtt').value ? +$('#fAtt').value : '', note: $('#fNote').value.trim(), pid: $('#f').dataset.pid || ''};
-  const dup = S.entries.find(x => x.id !== e.id && x.k === e.k && x.d === e.d && x.t === e.t);
-  if (dup && !$('#dupMsg').classList.contains('show')) {
-    $('#dupMsg').textContent = 'يوجد نشاط مسجل بالنوع والتاريخ والعنوان نفسه. العمل الواحد يُسجَّل مرة واحدة؛ اضغط «حفظ» مرة أخرى إن كان نشاطاً مختلفاً.';
-    $('#dupMsg').classList.add('show'); return;
+  const msg = t => { $('#dupMsg').textContent = t; $('#dupMsg').classList.add('show'); };
+  const old = editing ? S.entries.find(x => x.id === editing) : null;
+  const c = $('#fCost').value === '' ? '' : Math.max(0, +$('#fCost').value);
+  const e = {id: editing || 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), d: $('#fDate').value, k: $('#fType').value, t: $('#fTitle').value.trim(), p: $('#fPlace').value.trim(),
+    by: $('#fBy').value.trim(), n: Math.max(1, +$('#fCount').value || 1), a: $('#fAtt').value ? +$('#fAtt').value : '', c, l: $('#fLine').value, u: $('#fUrl').value.trim(),
+    note: $('#fNote').value.trim(), pid: $('#f').dataset.pid || '', by_user: old ? (old.by_user || '') : (user ? user.email : '')};
+  if (c > 0 && !e.l) { msg('اختر بند الموازنة لهذا المصروف حتى يدخل في التقرير المالي.'); $('#fLine').focus(); return; }
+  if (e.u && !safeUrl(e.u)) { msg('الرابط يجب أن يبدأ بـ https://'); $('#fUrl').focus(); return; }
+  if (e.k === 'exp' && !(c > 0)) { msg('المصروف الإداري يحتاج إلى مبلغ.'); $('#fCost').focus(); return; }
+  const dup = S.entries.find(x => x.id !== e.id && x.k === e.k && x.d === e.d && (x.t || '') === e.t);
+  if (dup && !$('#dupMsg').dataset.ok) {
+    msg('يوجد نشاط مسجل بالنوع والتاريخ والعنوان نفسه. العمل الواحد يُسجَّل مرة واحدة؛ اضغط «حفظ» مرة أخرى إن كان نشاطاً مختلفاً.');
+    $('#dupMsg').dataset.ok = '1'; return;
   }
+  delete $('#dupMsg').dataset.ok;
+  if (old && !canEdit(old)) { msg('لا صلاحية لك لتعديل نشاط سجّله غيرك.'); return; }
   if (editing) S.entries = S.entries.map(x => x.id === editing ? e : x); else S.entries.push(e);
-  fsSave(e);
   editing = null; $('#f').reset(); $('#dupMsg').classList.remove('show');
   persist(); renderAll(); show('log');
+  fsSave(e);
 });
-$('#fCancel').addEventListener('click', () => { editing = null; $('#f').reset(); show('dash'); });
+$('#fCancel').addEventListener('click', () => { editing = null; $('#f').reset(); delete $('#dupMsg').dataset.ok; $('#dupMsg').classList.remove('show'); show('dash'); });
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.v) show(b.dataset.v);
-  if (b.dataset.pid) openForm(null, PLAN.find(p => p.id === b.dataset.pid));
+  if (b.dataset.pid) openForm(null, ALLPLAN.find(p => p.id === b.dataset.pid));
   if (b.dataset.edit) openForm(S.entries.find(e => e.id === b.dataset.edit));
   if (b.dataset.del) {
     if (b.dataset.sure) { fsDel(b.dataset.del); S.entries = S.entries.filter(e => e.id !== b.dataset.del); persist(); renderAll(); }
@@ -409,14 +610,20 @@ document.addEventListener('click', ev => {
   }
 });
 ['#pf','#ps'].forEach(s => $(s).addEventListener('change', planList));
-['#lm','#lt'].forEach(s => $(s).addEventListener('change', logList));
+['#lm','#lt','#lu'].forEach(s => $(s).addEventListener('change', () => { $(s).dataset.touched = '1'; logList(); }));
 $('#lq').addEventListener('input', logList);
-$('#rm').addEventListener('change', report);
-$('#copyRep').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('#repText').textContent); $('#copyRep').textContent = 'تم النسخ'; }
-  catch(e) { $('#copyRep').textContent = 'حدّد النص وانسخه يدوياً'; }
-  setTimeout(() => $('#copyRep').textContent = 'نسخ التقرير', 2500);
+$('#rm').addEventListener('change', () => { $('#rm').dataset.touched = '1'; report(); });
+$('#fp').addEventListener('change', finance);
+const copyBtn = (btn, src, label) => $(btn).addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($(src).textContent); $(btn).textContent = 'تم النسخ'; }
+  catch(e) { $(btn).textContent = 'حدّد النص وانسخه يدوياً'; }
+  setTimeout(() => $(btn).textContent = label, 2500);
 });
+copyBtn('#copyRep', '#repText', 'نسخ نص الواتساب'); copyBtn('#copyFin', '#finText', 'نسخ نص الواتساب');
+$('#wordRep').addEventListener('click', () => { const d = repDoc(); if (d) saveWord(d.title, d.body, d.fname); });
+$('#pdfRep').addEventListener('click', () => { const d = repDoc(); if (d) printDoc(d.title, d.body); });
+$('#wordFin').addEventListener('click', () => { const d = finDoc(); saveWord(d.title, d.body, d.fname); });
+$('#pdfFin').addEventListener('click', () => { const d = finDoc(); printDoc(d.title, d.body); });
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (document.getElementById('v-' + v)) show(v); });
 
 renderAll();
@@ -434,13 +641,12 @@ $('#imp').addEventListener('change', async ev => {
   try {
     const o = JSON.parse(await f.text()); if (!Array.isArray(o.entries)) throw 0;
     const ids = new Set(S.entries.map(e => e.id)); let n = 0;
-    o.entries.forEach(e => { if (e && e.id && e.d && e.k && !ids.has(e.id)) { S.entries.push(e); fsSave(e); n++; } });
+    o.entries.forEach(e => { if (e && e.id && e.d && e.k && !ids.has(e.id)) { if (!e.by_user && user) e.by_user = user.email; S.entries.push(e); fsSave(e); n++; } });
     persist(); renderAll(); m.textContent = 'تم الاستيراد: أُضيف ' + n + ' نشاطاً جديداً، ولم يتكرر ما كان موجوداً.';
   } catch(e) { m.textContent = 'الملف غير صالح.'; }
   m.classList.add('show'); ev.target.value = '';
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-$('#installNote').textContent = 'للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.';
 }
 </script>
 </body>

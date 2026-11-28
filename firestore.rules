@@ -1,15 +1,21 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // ضع هنا عناوين Gmail المأذون لها بالقراءة والكتابة
+    function me() { return request.auth.token.email; }
     function allowed() {
-      return request.auth != null && request.auth.token.email in [
+      return request.auth != null && me() in [
         'sidibey487@gmail.com',
         'ihtisabmali@gmail.com'
       ];
     }
+    function admin() {
+      return request.auth != null && me() in ['sidibey487@gmail.com'];
+    }
     match /entries/{id} {
-      allow read, write: if allowed();
+      allow read: if allowed();
+      allow create: if allowed() && (admin() || request.resource.data.by_user == me());
+      allow update: if admin() || (allowed() && resource.data.by_user == me() && request.resource.data.by_user == me());
+      allow delete: if admin() || (allowed() && resource.data.by_user == me());
     }
   }
 }
