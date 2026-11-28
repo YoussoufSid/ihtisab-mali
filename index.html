@@ -106,6 +106,7 @@ td.neg{color:var(--red);font-weight:700}
 #viewer.show{display:grid}#viewer img{max-width:100%;max-height:88vh;border-radius:8px}
 #viewer .vb{position:fixed;top:12px;inset-inline-start:12px;background:#fff;color:#1b5e20;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
 label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--g);color:#fff}label.b.b2{background:var(--soft);color:var(--g2)}
+#bTable{table-layout:fixed}#bTable th:nth-child(2){width:34%}#bTable th:nth-child(3){width:64px}#bTable input{width:100%;min-width:0;padding:8px}#bEdit .filters label{flex:1 1 120px}#bEdit .filters input{width:100%}
 </style>
 </head>
 <body>
@@ -208,6 +209,16 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
   <section class="view" id="v-fin">
     <h2>المتابعة المالية</h2>
     <div class="filters"><select id="fp"></select><button class="b" id="copyFin">نسخ نص الواتساب</button><button class="b b2" id="wordFin">Word</button><button class="b b2" id="pdfFin">PDF / طباعة</button></div>
+    <div class="filters mgr"><button class="b b2" id="bEditBtn">✏️ تعديل الموازنة</button><span class="note" id="bInfo"></span></div>
+    <div class="card hide" id="bEdit" style="margin-bottom:16px">
+      <h3>تعديل موازنة <span id="bYear"></span></h3>
+      <table id="bTable"></table>
+      <div class="filters" style="margin-top:10px"><button class="b b2" type="button" id="bAdd">+ إضافة بند</button></div>
+      <div id="bQ"></div>
+      <p id="bTot" style="font-weight:700"></p>
+      <div class="filters"><button class="b" type="button" id="bSave">حفظ الموازنة</button><button class="b b2" type="button" id="bCancel">إلغاء</button><button class="del" type="button" id="bReset">استعادة الموازنة المعتمدة</button></div>
+      <div class="msg" id="bMsg"></div>
+    </div>
     <div id="finWarn"></div>
     <div class="grid2"><div id="finLines"></div><div id="finQ"></div></div>
     <h3 style="margin-top:20px">تفاصيل المصروفات</h3>
@@ -261,7 +272,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 7 — نوفمبر 2026م</p>
+    <p class="note">الإصدار 8 — نوفمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -272,7 +283,16 @@ const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','
 const OWNER = 'sidibey487@gmail.com';
 const SEED = {'sidibey487@gmail.com': {name:'يوسف سدبى', role:'admin'}, 'ihtisabmali@gmail.com': {name:'محمد حماي نياغادو', role:'leader'}};
 const ROLES = {admin:'مشرف', leader:'رائد', manager:'إداري', volunteer:'متطوع'};
-let USERS = {}, SETTINGS = {};
+let USERS = {}, SETTINGS = {}, BUDGETS = {};
+const bud = () => (BUDGETS[CUR] && BUDGETS[CUR].lines) || Y().budget;
+const qts = () => (BUDGETS[CUR] && BUDGETS[CUR].quarters) || Y().quarters;
+const lineName = k => (Object.values(BUDGETS).map(b => b.names || {}).find(n => n[k]) || {})[k] || LINES[k] || k;
+function lineOpts(){
+  const ks = [...new Set([...Object.keys(LINES).filter(k => k !== 'other'), ...Object.values(BUDGETS).flatMap(b => Object.keys(b.lines || {})), 'other'])];
+  const cur = $('#fLine').value;
+  $('#fLine').innerHTML = '<option value="">— لا شيء —</option>' + ks.map(k => `<option value="${esc(k)}">${esc(lineName(k))}</option>`).join('');
+  $('#fLine').value = cur;
+}
 const SIGN = '*مسؤول الحسبة – جمهورية مالي*\nمحمد حماي نياغادو';
 const AXES = {aw:'نشر الوعي المجتمعي', tr:'تأهيل الكوادر', ng:'معالجة الظواهر السلبية', md:'الحضور الإعلامي', pr:'العلاقات العامة والشراكات', fx:'المنابر الثابتة والفريق'};
 const TYPES = [
@@ -405,6 +425,7 @@ function startSync(){
     $('#login').classList.toggle('show', !u);
     if (!u) { col = null; $('#who').textContent = ''; return; }
     applyRole();
+    fs.collection('budget').onSnapshot(snap => { BUDGETS = {}; snap.docs.forEach(d => BUDGETS[d.id] = d.data()); lineOpts(); renderAll(); }, () => {});
     fs.collection('settings').doc('main').onSnapshot(d => { SETTINGS = d.exists ? d.data() : {}; if ($('#sDrive') && document.activeElement !== $('#sDrive')) $('#sDrive').value = SETTINGS.driveUrl || ''; drawVid(); }, () => {});
     fs.collection('users').onSnapshot(snap => {
       USERS = {}; snap.docs.forEach(d => USERS[d.id] = d.data());
@@ -448,8 +469,8 @@ function stats(){
   const items = [['أنشطة مسجلة', y.filter(e => e.k !== 'exp').length], ['مواعيد منفذة', done + ' / ' + plan.length], ['مواعيد متأخرة', late, late ? 'warn' : '']];
   if (Y().trainees) items.push(['متدربو الدورات', y.filter(e => e.k === 'crs').reduce((a,e) => a + (+e.a || 0), 0) + ' / ' + Y().trainees]);
   const ls = (tg.lec || 0) + (tg.sem || 0); if (ls) items.push(['المحاضرات والندوات', sumOf('lec', y) + sumOf('sem', y) + ' / ' + ls]);
-  const bud = Object.values(Y().budget).reduce((a,b) => a + b, 0), sp = costOf(y);
-  if (isFin()) items.push(['المصروف من الموازنة ($)', `${Math.round(sp)} / ${bud}`, sp > bud ? 'warn' : '']);
+  const bTotal = Object.values(bud()).reduce((a,b) => a + b, 0), sp = costOf(y);
+  if (isFin()) items.push(['المصروف من الموازنة ($)', `${Math.round(sp)} / ${bTotal}`, sp > bTotal ? 'warn' : '']);
   $('#stats').innerHTML = items.map(i => `<div class="stat ${i[2]||''}"><small>${i[0]}</small><strong>${i[1]}</strong></div>`).join('');
 }
 function evRow(p){
@@ -491,7 +512,7 @@ function logList(){
   const l = S.entries.filter(e => (isFin() || e.k !== 'exp') && (!m || String(e.d).startsWith(m)) && (!t || e.k === t) && (!u || e.by_user === u) && (!q || ((e.t || '') + ' ' + (e.p || '')).includes(q))).sort((a,b) => b.d.localeCompare(a.d));
   $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(e => { const url = safeUrl(e.u);
     return `<div class="ev"><time>${fmtD(e.d)}<span class="h">${e.d.slice(0,4)}</span></time>
-    <div><span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 && isFin() ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(LINES[e.l] || e.l) : ''}</span>` : ''}
+    <div><span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 && isFin() ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(lineName(e.l)) : ''}</span>` : ''}
     <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${(e.vid || []).map(v => safeUrl(v.url) ? `<br><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name || 'فيديو')}</a>` : '').join('')}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}<br><span class="note">سجّله: ${esc(who(e.by_user))}</span></div></div>
     <div class="act">${canEdit(e) ? `<button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button>` : ''}</div></div>`; }).join('') + '</div>'
     : '<div class="empty">لا أنشطة مسجلة بهذه التصفية.</div>';
@@ -555,7 +576,7 @@ const QN = ['الأول','الثاني','الثالث','الرابع'];
 const qOf = e => Math.floor((+String(e.d).slice(5,7) - 1) / 3);
 function finOpts(){
   const sel = $('#fp'), cur = sel.value, o = [['all', 'الفترة كاملة: ' + Y().label]];
-  if (Y().quarters) QN.forEach((n, i) => o.push(['q' + i, 'الربع ' + n]));
+  if (qts()) QN.forEach((n, i) => o.push(['q' + i, 'الربع ' + n]));
   if (Y().months.length > 1) Y().months.forEach(m => o.push([m, mName(m)]));
   sel.innerHTML = o.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join('');
   sel.value = o.some(x => x[0] === cur) ? cur : 'all';
@@ -563,15 +584,16 @@ function finOpts(){
 const inPer = (e, per) => inY(e) && (per === 'all' || (per[0] === 'q' ? qOf(e) === +per[1] : String(e.d).startsWith(per)));
 const perName = per => per === 'all' ? Y().label : per[0] === 'q' ? `الربع ${QN[+per[1]]} – ${Y().label}` : mName(per);
 function finData(){
-  const per = $('#fp').value || 'all', B = Y().budget, yc = S.entries.filter(e => inY(e) && +e.c > 0), pc = yc.filter(e => inPer(e, per));
+  const per = $('#fp').value || 'all', B = bud(), yc = S.entries.filter(e => inY(e) && +e.c > 0), pc = yc.filter(e => inPer(e, per));
   const keys = [...new Set([...Object.keys(B), ...yc.map(e => e.l || '')])];
-  const lines = keys.map(k => { const ap = B[k] || 0, sp = costOf(pc.filter(e => (e.l || '') === k)), all = costOf(yc.filter(e => (e.l || '') === k)); return {k, name: k ? (LINES[k] || k) : 'بلا بند', ap, sp, rem: ap - all}; }).filter(x => x.ap || x.sp);
-  const qs = Y().quarters ? Y().quarters.map((pl, i) => ({n: QN[i], pl, sp: costOf(yc.filter(e => qOf(e) === i))})) : null;
+  const lines = keys.map(k => { const ap = B[k] || 0, sp = costOf(pc.filter(e => (e.l || '') === k)), all = costOf(yc.filter(e => (e.l || '') === k)); return {k, name: k ? lineName(k) : 'بلا بند', ap, sp, rem: ap - all}; }).filter(x => x.ap || x.sp);
+  const qs = qts() ? qts().map((pl, i) => ({n: QN[i], pl, sp: costOf(yc.filter(e => qOf(e) === i))})) : null;
   const funded = S.entries.filter(e => inPer(e, per) && DEFLINE[e.k] && (B[DEFLINE[e.k]] || (e.k === 'crs' && B.crsR)) && !(+e.c > 0));
   return {per, pc: pc.sort((a,b) => a.d.localeCompare(b.d)), lines, qs, noLine: pc.filter(e => !e.l).length, funded, total: costOf(pc), approved: Object.values(B).reduce((a,b) => a + b, 0)};
 }
 function finance(){
-  finOpts(); const f = finData();
+  finOpts();
+  $('#bInfo').textContent = BUDGETS[CUR] ? `موازنة معدّلة — آخر تعديل: ${who(BUDGETS[CUR].by)}، ${BUDGETS[CUR].at}` : 'الموازنة المعتمدة في الخطة'; const f = finData();
   const w = [];
   if (f.noLine) w.push(`${f.noLine} مصروفاً بلا بند موازنة؛ عدّلها واختر البند.`);
   if (f.funded.length) w.push(`${f.funded.length} نشاطاً ممولاً في الخطة بلا تكلفة مسجلة: ${f.funded.slice(0,5).map(e => fmtD(e.d) + ' ' + tName(e.k)).join('، ')}${f.funded.length > 5 ? '…' : ''}`);
@@ -581,7 +603,7 @@ function finance(){
     <tr class="tot"><td>المجموع</td><td class="n">${money(f.approved)}</td><td class="n">${money(f.total)}</td><td class="n">${money(f.approved - costOf(S.entries.filter(e => inY(e))))}</td></tr></table>
     <p class="note">«المصروف» للفترة المختارة، و«المتبقي» من المعتمد بعد كل ما صُرف في الخطة.</p>`;
   $('#finQ').innerHTML = f.qs ? `<table><tr><th>الربع</th><th>المخطط</th><th>المصروف</th><th>الفرق</th></tr>${f.qs.map(q => `<tr><td>${q.n}</td><td class="n">${money(q.pl)}</td><td class="n">${money(q.sp)}</td><td class="n ${q.sp > q.pl ? 'neg' : ''}">${money(q.pl - q.sp)}</td></tr>`).join('')}</table>` : '';
-  $('#finList').innerHTML = f.pc.length ? `<table><tr><th>التاريخ</th><th>البيان</th><th>البند</th><th>المبلغ</th></tr>${f.pc.map(e => `<tr><td>${fmtD(e.d)}</td><td>${esc(tName(e.k) + (e.t ? ': ' + e.t : ''))}</td><td>${esc(e.l ? (LINES[e.l] || e.l) : 'بلا بند')}</td><td class="n">${money(+e.c)}</td></tr>`).join('')}<tr class="tot"><td colspan="3">المجموع</td><td class="n">${money(f.total)}</td></tr></table>` : '<div class="empty">لا مصروفات مسجلة في هذه الفترة.</div>';
+  $('#finList').innerHTML = f.pc.length ? `<table><tr><th>التاريخ</th><th>البيان</th><th>البند</th><th>المبلغ</th></tr>${f.pc.map(e => `<tr><td>${fmtD(e.d)}</td><td>${esc(tName(e.k) + (e.t ? ': ' + e.t : ''))}</td><td>${esc(e.l ? (lineName(e.l)) : 'بلا بند')}</td><td class="n">${money(+e.c)}</td></tr>`).join('')}<tr class="tot"><td colspan="3">المجموع</td><td class="n">${money(f.total)}</td></tr></table>` : '<div class="empty">لا مصروفات مسجلة في هذه الفترة.</div>';
   let s = `بسم الله الرحمن الرحيم\n\n*التقرير المالي لأعمال الاحتساب – جمهورية مالي*\n*${perName(f.per)}*\n\n*أولاً: المصروفات حسب البنود*\n`;
   const used = f.lines.filter(x => x.sp > 0);
   s += used.length ? used.map(x => `▪️ ${x.name}: ${money(x.sp)}${x.ap ? ` (المعتمد ${money(x.ap)})` : ''}`).join('\n') : '▪️ لا يوجد';
@@ -596,7 +618,7 @@ function finDoc(){
   let b = `<p class="c">بسم الله الرحمن الرحيم</p><h1>التقرير المالي لأعمال الاحتساب</h1><p class="sub">جمهورية مالي — ${esc(perName(f.per))}</p>`;
   b += '<h2>أولاً: المصروفات حسب البنود</h2>' + tableHtml(['البند','المعتمد','المصروف','المتبقي'], f.lines.map(x => [x.name, x.ap ? money(x.ap) : '—', money(x.sp), x.ap ? money(x.rem) : '—']), ['المجموع', money(f.approved), money(f.total), money(f.approved - costOf(S.entries.filter(e => inY(e))))]);
   if (f.qs) b += '<h2>ثانياً: التدفق النقدي حسب الأرباع</h2>' + tableHtml(['الربع','المخطط','المصروف','الفرق'], f.qs.map(q => [q.n, money(q.pl), money(q.sp), money(q.pl - q.sp)]));
-  b += `<h2>${f.qs ? 'ثالثاً' : 'ثانياً'}: تفاصيل المصروفات</h2>` + (f.pc.length ? tableHtml(['التاريخ','البيان','البند','المبلغ'], f.pc.map(e => [fmtD(e.d), tName(e.k) + (e.t ? ': ' + e.t : ''), e.l ? (LINES[e.l] || e.l) : 'بلا بند', money(+e.c)]), ['المجموع', '', '', money(f.total)]) : '<p>لا يوجد.</p>');
+  b += `<h2>${f.qs ? 'ثالثاً' : 'ثانياً'}: تفاصيل المصروفات</h2>` + (f.pc.length ? tableHtml(['التاريخ','البيان','البند','المبلغ'], f.pc.map(e => [fmtD(e.d), tName(e.k) + (e.t ? ': ' + e.t : ''), e.l ? (lineName(e.l)) : 'بلا بند', money(+e.c)]), ['المجموع', '', '', money(f.total)]) : '<p>لا يوجد.</p>');
   b += '<p class="sig">مسؤول الحسبة – جمهورية مالي<br>محمد حماي نياغادو</p>';
   return {title: 'التقرير المالي ' + perName(f.per), body: b, fname: 'التقرير_المالي_' + f.per.replace('all', CUR)};
 }
@@ -769,6 +791,45 @@ $('#sf').addEventListener('submit', async ev => {
   catch(x) { say('تعذّر الحفظ: ' + (x.code === 'permission-denied' ? 'انشر القواعد الجديدة في Firebase.' : (x.code || ''))); }
 });
 
+// --- budget editor (supervisor and pioneer) ---
+let BROWS = [], BQ = null;
+function bOpen(){
+  const B = bud(); BROWS = Object.entries(B).map(([k, v]) => ({k, name: lineName(k), v}));
+  BQ = qts() ? qts().slice() : null; $('#bYear').textContent = Y().label; bDraw(); $('#bEdit').classList.remove('hide'); $('#bMsg').classList.remove('show');
+}
+function bDraw(){
+  $('#bTable').innerHTML = '<tr><th>البند</th><th>المبلغ ($)</th><th></th></tr>' + BROWS.map((r, i) => `<tr><td>${LINES[r.k] && !r.k.startsWith('x') ? esc(r.name) : `<input data-bn="${i}" value="${esc(r.name)}" placeholder="اسم البند">`}</td><td><input type="number" min="0" step="any" data-bv="${i}" value="${r.v}"></td><td><button class="del" type="button" data-brm="${i}">حذف</button></td></tr>`).join('');
+  $('#bQ').innerHTML = BQ ? '<h3 style="margin-top:14px">التدفق النقدي حسب الأرباع</h3><div class="filters">' + BQ.map((q, i) => `<label>الربع ${QN[i]}<input type="number" min="0" step="any" data-bq="${i}" value="${q}"></label>`).join('') + '</div>' : '';
+  bTot();
+}
+function bTot(){
+  const t = BROWS.reduce((a, r) => a + (+r.v || 0), 0), q = BQ ? BQ.reduce((a, b) => a + (+b || 0), 0) : null;
+  $('#bTot').innerHTML = `المجموع: ${money(t)}` + (BQ ? ` · مجموع الأرباع: ${money(q)}` + (Math.abs(q - t) > 0.01 ? ` <span style="color:var(--red)">(لا يساوي المجموع؛ الفرق ${money(t - q)})</span>` : ' ✓') : '');
+}
+$('#bTable').addEventListener('input', ev => { const t = ev.target;
+  if (t.dataset.bv) BROWS[+t.dataset.bv].v = t.value; if (t.dataset.bn) BROWS[+t.dataset.bn].name = t.value; bTot(); });
+$('#bTable').addEventListener('click', ev => { const b = ev.target.closest('[data-brm]'); if (b) { BROWS.splice(+b.dataset.brm, 1); bDraw(); } });
+$('#bQ').addEventListener('input', ev => { const t = ev.target; if (t.dataset.bq) { BQ[+t.dataset.bq] = t.value; bTot(); } });
+$('#bAdd').addEventListener('click', () => { BROWS.push({k: 'x' + Date.now().toString(36), name: '', v: 0}); bDraw(); });
+$('#bEditBtn').addEventListener('click', bOpen);
+$('#bCancel').addEventListener('click', () => $('#bEdit').classList.add('hide'));
+$('#bSave').addEventListener('click', async () => {
+  const m = t => { $('#bMsg').textContent = t; $('#bMsg').classList.add('show'); };
+  if (!fs || !user) return m('سجّل الدخول أولاً.');
+  if (BROWS.some(r => !String(r.name).trim())) return m('اكتب اسم كل بند جديد.');
+  const used = new Set(S.entries.filter(e => inY(e) && +e.c > 0).map(e => e.l)), removed = Object.keys(bud()).filter(k => used.has(k) && !BROWS.some(r => r.k === k));
+  if (removed.length && !$('#bSave').dataset.ok) { $('#bSave').dataset.ok = '1'; return m(`تنبيه: حذفت بنداً عليه مصروفات مسجلة (${removed.map(lineName).join('، ')}). ستظهر مصروفاته بلا اعتماد. اضغط «حفظ» مرة أخرى للتأكيد.`); }
+  delete $('#bSave').dataset.ok;
+  const lines = {}, names = {}; BROWS.forEach(r => { lines[r.k] = Math.max(0, +r.v || 0); if (!LINES[r.k] || r.k.startsWith('x')) names[r.k] = String(r.name).trim(); });
+  const doc = {lines, names, by: user.email, at: new Date().toISOString().slice(0,10)}; if (BQ) doc.quarters = BQ.map(x => Math.max(0, +x || 0));
+  try { await fs.collection('budget').doc(CUR).set(doc); m('حُفظت الموازنة ✓'); $('#bEdit').classList.add('hide'); }
+  catch(x) { m('تعذّر الحفظ: ' + (x.code === 'permission-denied' ? 'انشر القواعد الجديدة في Firebase.' : (x.code || ''))); }
+});
+$('#bReset').addEventListener('click', async () => {
+  const b = $('#bReset'); if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'تأكيد الاستعادة؟'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'استعادة الموازنة المعتمدة'; }, 4000); return; }
+  try { await fs.collection('budget').doc(CUR).delete(); $('#bEdit').classList.add('hide'); } catch(x) { $('#bMsg').textContent = 'تعذّرت الاستعادة.'; $('#bMsg').classList.add('show'); }
+});
+
 function openForm(e, plan){
   editing = e ? e.id : null; lineTouched = false;
   $('#formTitle').textContent = e ? 'تعديل نشاط' : 'تسجيل نشاط';
@@ -796,7 +857,7 @@ $('#yr').innerHTML = Object.entries(YEARS).map(([k, y]) => `<option value="${k}"
 $('#yr').value = CUR;
 $('#yr').addEventListener('change', () => { CUR = $('#yr').value; $('#fp').value = 'all'; renderAll(); });
 $('#fType').innerHTML = Object.entries(AXES).map(([a, n]) => `<optgroup label="${n}">${TYPES.filter(t => t[2] === a).map(t => `<option value="${t[0]}">${t[1]}</option>`).join('')}</optgroup>`).join('');
-$('#fLine').innerHTML = '<option value="">— لا شيء —</option>' + Object.entries(LINES).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+lineOpts();
 $('#lt').innerHTML = '<option value="">كل الأنواع</option>' + TYPES.map(t => `<option value="${t[0]}">${t[1]}</option>`).join('');
 $('#fType').addEventListener('change', () => { if (!lineTouched) $('#fLine').value = DEFLINE[$('#fType').value] || ''; });
 $('#fLine').addEventListener('change', () => { lineTouched = true; });

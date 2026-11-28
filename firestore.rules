@@ -8,11 +8,16 @@ service cloud.firestore {
     }
     function role() { return get(/databases/$(database)/documents/users/$(me())).data.role; }
     function admin() { return owner() || (member() && role() == 'admin'); }
+    function fin() { return owner() || (member() && role() in ['admin', 'leader']); }
     function manager() { return owner() || (member() && role() in ['admin', 'leader', 'manager']); }
 
     match /users/{email} {
       allow read: if member();
       allow write: if admin();
+    }
+    match /budget/{year} {
+      allow read: if member();
+      allow write: if fin();
     }
     match /settings/{doc} {
       allow read: if member();
