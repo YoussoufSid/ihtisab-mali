@@ -97,6 +97,7 @@ td.neg{color:var(--red);font-weight:700}
 .ev a{color:var(--g2)}
 .hij{color:var(--mute);font-size:14px;margin:-6px 0 12px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.hide{display:none!important}
 </style>
 </head>
 <body>
@@ -111,7 +112,7 @@ td.neg{color:var(--red);font-weight:700}
     <button role="tab" data-v="add" aria-selected="false">تسجيل نشاط</button>
     <button role="tab" data-v="log" aria-selected="false">السجل</button>
     <button role="tab" data-v="rep" aria-selected="false">التقرير الشهري</button>
-    <button role="tab" data-v="fin" aria-selected="false">المالية</button>
+    <button role="tab" data-v="fin" aria-selected="false" class="mgr">المالية</button>
     <button role="tab" data-v="usr" aria-selected="false">المستخدمون</button>
     <button role="tab" data-v="bak" aria-selected="false">النسخ الاحتياطي</button>
   </nav>
@@ -150,8 +151,8 @@ td.neg{color:var(--red);font-weight:700}
       <label>المنفذ<input id="fBy" placeholder="أعضاء الفريق"></label>
       <label>العدد<input type="number" id="fCount" min="1" value="1"></label>
       <label>عدد الحاضرين<input type="number" id="fAtt" min="0" placeholder="اختياري"></label>
-      <label>التكلفة بالدولار<input type="number" id="fCost" min="0" step="any" placeholder="اتركه فارغاً إن لم يكن هناك صرف"></label>
-      <label>بند الموازنة<select id="fLine"></select></label>
+      <label class="mgr">التكلفة بالدولار<input type="number" id="fCost" min="0" step="any" placeholder="اتركه فارغاً إن لم يكن هناك صرف"></label>
+      <label class="mgr">بند الموازنة<select id="fLine"></select></label>
       <label class="full">رابط الصور أو التوثيق<input type="url" id="fUrl" placeholder="https://drive.google.com/..." dir="ltr"></label>
       <label class="full">ملاحظات<textarea id="fNote" placeholder="نتائج، ملاحظات..."></textarea></label>
       <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
@@ -196,8 +197,22 @@ td.neg{color:var(--red);font-weight:700}
 
   <section class="view" id="v-usr">
     <h2>المستخدمون</h2>
+    <div class="card" id="usrForm" style="margin-bottom:16px">
+      <h3>إضافة مستخدم</h3>
+      <form id="uf" style="max-width:none">
+        <label>البريد (حساب Google)<input type="email" id="uEmail" required dir="ltr" placeholder="name@gmail.com"></label>
+        <label>الاسم<input id="uName" required placeholder="الاسم كما يظهر في السجل"></label>
+        <label>الدور<select id="uRole"><option value="volunteer">متطوع</option><option value="manager">إداري</option><option value="admin">مشرف</option></select></label>
+        <div style="display:flex;align-items:end"><button class="b" type="submit">إضافة</button></div>
+      </form>
+      <div class="msg" id="uMsg"></div>
+    </div>
     <div id="usrTable"></div>
-    <p class="note">المشرف يعدّل ويحذف كل الأنشطة، وكل مستخدم يعدّل ويحذف ما سجّله هو فقط. لإضافة مستخدم جديد يُرسَل بريده إلى المشرف ليُضاف إلى قواعد Firebase.</p>
+    <table style="margin-top:16px"><tr><th>الدور</th><th>الصلاحيات</th></tr>
+      <tr><td>مشرف</td><td>كل شيء، ومنه إضافة المستخدمين وتغيير أدوارهم وحذفهم، واستيراد البيانات.</td></tr>
+      <tr><td>إداري</td><td>تسجيل الأنشطة وتعديل وحذف أنشطة الجميع، والمتابعة المالية والتقارير.</td></tr>
+      <tr><td>متطوع</td><td>تسجيل الأنشطة وتعديل وحذف ما سجّله هو فقط، دون المالية.</td></tr></table>
+    <p class="note">المستخدم الجديد يدخل بحساب Google الذي أُضيف به. ومن لم يُضَف تظهر له رسالة فيها بريده ليرسله إلى المشرف.</p>
   </section>
 
   <section class="view" id="v-bak">
@@ -205,12 +220,12 @@ td.neg{color:var(--red);font-weight:700}
     <p>البيانات تُزامَن مباشرة بين كل الأجهزة بعد الدخول. والتصدير هنا نسخة احتياطية إضافية تحفظها عندك، والاستيراد يرفع ملفاً سابقاً إلى قاعدة البيانات.</p>
     <div class="filters">
       <button class="b" id="exp">تصدير البيانات (ملف)</button>
-      <label class="b b2" style="display:inline-flex;align-items:center;cursor:pointer">استيراد ملف<input type="file" id="imp" accept=".json,application/json" hidden></label>
+      <label class="b b2 adm" style="display:inline-flex;align-items:center;cursor:pointer">استيراد ملف<input type="file" id="imp" accept=".json,application/json" hidden></label>
     </div>
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 3 — نوفمبر 2026م</p>
+    <p class="note">الإصدار 4 — نوفمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -218,8 +233,10 @@ td.neg{color:var(--red);font-weight:700}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const ADMINS = ['sidibey487@gmail.com'];
-const PEOPLE = {'sidibey487@gmail.com':'يوسف سدبى (المشرف)', 'ihtisabmali@gmail.com':'محمد حماي نياغادو (الرائد)'};
+const OWNER = 'sidibey487@gmail.com';
+const SEED = {'sidibey487@gmail.com': {name:'يوسف سدبى', role:'admin'}, 'ihtisabmali@gmail.com': {name:'محمد حماي نياغادو', role:'manager'}};
+const ROLES = {admin:'مشرف', manager:'إداري', volunteer:'متطوع'};
+let USERS = {};
 const SIGN = '*مسؤول الحسبة – جمهورية مالي*\nمحمد حماي نياغادو';
 const AXES = {aw:'نشر الوعي المجتمعي', tr:'تأهيل الكوادر', ng:'معالجة الظواهر السلبية', md:'الحضور الإعلامي', pr:'العلاقات العامة والشراكات', fx:'المنابر الثابتة والفريق'};
 const TYPES = [
@@ -316,9 +333,19 @@ const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 // --- sync ---
 function saveState(msg){ $('#saveState').textContent = msg; }
 let fs = null, user = null, col = null;
-const isAdmin = () => !user || ADMINS.includes(user.email);
-const canEdit = e => !user || isAdmin() || !e.by_user || e.by_user === user.email;
-const who = em => PEOPLE[em] || (em ? em.split('@')[0] : '—');
+const myRole = () => !user ? 'admin' : user.email === OWNER ? 'admin' : (USERS[user.email] && USERS[user.email].role) || 'volunteer';
+const isAdmin = () => myRole() === 'admin';
+const isMgr = () => ['admin','manager'].includes(myRole());
+const canEdit = e => isMgr() || (user && e.by_user === user.email);
+const who = em => (USERS[em] && USERS[em].name) || (SEED[em] && SEED[em].name) || (em ? em.split('@')[0] : '—');
+function applyRole(){
+  document.querySelectorAll('.mgr').forEach(x => x.classList.toggle('hide', !isMgr()));
+  document.querySelectorAll('.adm').forEach(x => x.classList.toggle('hide', !isAdmin()));
+  $('#usrForm').classList.toggle('hide', !isAdmin());
+  if (!isMgr() && $('#v-fin').classList.contains('on')) show('dash');
+  if (user) $('#who').innerHTML = esc(who(user.email)) + ' · ' + ROLES[myRole()] + '<button id="out">خروج</button>';
+  if (user) $('#out').onclick = () => firebase.auth().signOut();
+}
 const LIVE = typeof firebase !== 'undefined' && window.FIREBASE_CONFIG && !String(window.FIREBASE_CONFIG.apiKey || '').startsWith('ضع');
 async function fsSave(e){ if (!col) return true; saveState('جارٍ المزامنة…');
   try { await col.doc(e.id).set(Object.assign({}, e, {by_user: e.by_user || user.email, updated: firebase.firestore.FieldValue.serverTimestamp()})); return true; }
@@ -338,15 +365,19 @@ function startSync(){
     user = u;
     $('#login').classList.toggle('show', !u);
     if (!u) { col = null; $('#who').textContent = ''; return; }
-    $('#who').innerHTML = esc(who(u.email)) + '<button id="out">خروج</button>';
-    $('#out').onclick = () => auth.signOut();
+    applyRole();
+    fs.collection('users').onSnapshot(snap => {
+      USERS = {}; snap.docs.forEach(d => USERS[d.id] = d.data());
+      if (u.email === OWNER && !snap.metadata.fromCache) Object.entries(SEED).forEach(([em, v]) => { if (!USERS[em]) fs.collection('users').doc(em).set(Object.assign({added_by: OWNER, added: firebase.firestore.FieldValue.serverTimestamp()}, v)).catch(() => {}); });
+      applyRole(); renderAll();
+    }, () => {});
     col = fs.collection('entries');
     col.onSnapshot({includeMetadataChanges: true}, snap => {
       S.entries = snap.docs.map(d => { const o = d.data(); delete o.updated; return o; });
       try { localStorage.setItem('ihtisab-mali-2027', JSON.stringify(S)); } catch(e) {}
       saveState(snap.metadata.hasPendingWrites ? 'بانتظار الاتصال للمزامنة' : (snap.metadata.fromCache ? 'دون اتصال — تُحفظ وتُزامَن لاحقاً' : 'متزامن مع كل الأجهزة'));
       renderAll();
-    }, x => { saveState('لا صلاحية لهذا الحساب'); $('#loginErr').textContent = 'هذا الحساب غير مأذون له. اطلب من المشرف إضافته.'; auth.signOut(); });
+    }, x => { saveState('لا صلاحية لهذا الحساب'); $('#loginErr').textContent = 'الحساب ' + u.email + ' غير مضاف بعد. أرسل هذا البريد إلى المشرف ليضيفك.'; auth.signOut(); });
   });
 }
 function persist(){ try { localStorage.setItem('ihtisab-mali-2027', JSON.stringify(S)); } catch(e) {} if (!col) saveState('محفوظ في هذا الجهاز'); }
@@ -411,7 +442,7 @@ function monthOpts(sel, all){
   sel.value = ms.includes(cur) ? cur : (all ? '' : ms.find(m => m <= today.slice(0,7)) || ms[0]);
 }
 function userOpts(){
-  const sel = $('#lu'), cur = sel.value, us = [...new Set([...Object.keys(PEOPLE), ...S.entries.map(e => e.by_user).filter(Boolean)])];
+  const sel = $('#lu'), cur = sel.value, us = [...new Set([...Object.keys(USERS), ...S.entries.map(e => e.by_user).filter(Boolean)])];
   sel.innerHTML = '<option value="">كل المستخدمين</option>' + us.map(u => `<option value="${esc(u)}">${esc(who(u))}</option>`).join('');
   sel.value = us.includes(cur) ? cur : '';
 }
@@ -532,11 +563,13 @@ function finDoc(){
 
 // --- users ---
 function users(){
-  const us = [...new Set([...Object.keys(PEOPLE), ...S.entries.map(e => e.by_user).filter(Boolean)])];
-  $('#usrTable').innerHTML = `<table><tr><th>المستخدم</th><th>الدور</th><th>الأنشطة</th><th>آخر تسجيل</th></tr>${us.map(u => { const l = S.entries.filter(e => e.by_user === u), last = l.map(e => e.d).sort().pop();
-    return `<tr><td>${esc(who(u))}<br><span class="note" dir="ltr">${esc(u)}</span></td><td>${ADMINS.includes(u) ? 'مشرف' : 'مستخدم'}</td><td class="n">${l.length}</td><td class="n">${last ? fmtD(last) + ' ' + last.slice(0,4) : '—'}</td></tr>`; }).join('')}</table>`;
+  const us = [...new Set([OWNER, ...Object.keys(USERS), ...S.entries.map(e => e.by_user).filter(Boolean)])];
+  const adm = isAdmin() && user;
+  $('#usrTable').innerHTML = `<table><tr><th>المستخدم</th><th>الدور</th><th>الأنشطة</th><th>آخر تسجيل</th>${adm ? '<th></th>' : ''}</tr>${us.map(u => { const l = S.entries.filter(e => e.by_user === u), last = l.map(e => e.d).sort().pop();
+    const r = u === OWNER ? 'admin' : USERS[u] ? USERS[u].role : '';
+    const roleCell = adm && u !== OWNER && USERS[u] ? `<select data-urole="${esc(u)}">${Object.entries(ROLES).map(([k, n]) => `<option value="${k}" ${k === r ? 'selected' : ''}>${n}</option>`).join('')}</select>` : (r ? ROLES[r] : 'محذوف');
+    return `<tr><td>${esc(who(u))}<br><span class="note" dir="ltr">${esc(u)}</span></td><td>${roleCell}</td><td class="n">${l.length}</td><td class="n">${last ? fmtD(last) + ' ' + last.slice(0,4) : '—'}</td>${adm ? `<td>${u !== OWNER && USERS[u] ? `<button class="del" data-udel="${esc(u)}">حذف</button>` : ''}</td>` : ''}</tr>`; }).join('')}</table>`;
 }
-
 function renderAll(){ computeStatus(); ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); userOpts(); logList(); monthOpts($('#rm'), false); report(); finance(); users(); }
 
 function show(v){
@@ -552,7 +585,7 @@ function openForm(e, plan){
   $('#fType').value = e ? e.k : plan ? plan.k : 'lec';
   $('#fTitle').value = e ? (e.t || '') : plan ? plan.t : '';
   $('#fPlace').value = e ? (e.p || '') : plan && plan.p !== 'خلال الشهر' ? plan.p : '';
-  $('#fBy').value = e ? (e.by || '') : '';
+  $('#fBy').value = e ? (e.by || '') : (user && !isMgr() ? who(user.email) : '');
   $('#fCount').value = e ? (e.n || 1) : 1;
   $('#fAtt').value = e ? (e.a || '') : '';
   $('#fCost').value = e && +e.c > 0 ? e.c : '';
@@ -583,9 +616,10 @@ $('#f').addEventListener('submit', async ev => {
   const e = {id: editing || 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), d: $('#fDate').value, k: $('#fType').value, t: $('#fTitle').value.trim(), p: $('#fPlace').value.trim(),
     by: $('#fBy').value.trim(), n: Math.max(1, +$('#fCount').value || 1), a: $('#fAtt').value ? +$('#fAtt').value : '', c, l: $('#fLine').value, u: $('#fUrl').value.trim(),
     note: $('#fNote').value.trim(), pid: $('#f').dataset.pid || '', by_user: old ? (old.by_user || '') : (user ? user.email : '')};
-  if (c > 0 && !e.l) { msg('اختر بند الموازنة لهذا المصروف حتى يدخل في التقرير المالي.'); $('#fLine').focus(); return; }
+  if (!isMgr() && !old) { e.c = ''; e.l = ''; } else if (!isMgr() && old) { e.c = old.c || ''; e.l = old.l || ''; }
+  if (e.c > 0 && !e.l) { msg('اختر بند الموازنة لهذا المصروف حتى يدخل في التقرير المالي.'); $('#fLine').focus(); return; }
   if (e.u && !safeUrl(e.u)) { msg('الرابط يجب أن يبدأ بـ https://'); $('#fUrl').focus(); return; }
-  if (e.k === 'exp' && !(c > 0)) { msg('المصروف الإداري يحتاج إلى مبلغ.'); $('#fCost').focus(); return; }
+  if (e.k === 'exp' && !(e.c > 0)) { msg('المصروف الإداري يحتاج إلى مبلغ.'); $('#fCost').focus(); return; }
   const dup = S.entries.find(x => x.id !== e.id && x.k === e.k && x.d === e.d && (x.t || '') === e.t);
   if (dup && !$('#dupMsg').dataset.ok) {
     msg('يوجد نشاط مسجل بالنوع والتاريخ والعنوان نفسه. العمل الواحد يُسجَّل مرة واحدة؛ اضغط «حفظ» مرة أخرى إن كان نشاطاً مختلفاً.');
@@ -614,6 +648,23 @@ document.addEventListener('click', ev => {
 $('#lq').addEventListener('input', logList);
 $('#rm').addEventListener('change', () => { $('#rm').dataset.touched = '1'; report(); });
 $('#fp').addEventListener('change', finance);
+$('#uf').addEventListener('submit', async ev => {
+  ev.preventDefault(); const m = $('#uMsg'), em = $('#uEmail').value.trim().toLowerCase(), name = $('#uName').value.trim(), role = $('#uRole').value;
+  const say = t => { m.textContent = t; m.classList.add('show'); };
+  if (!fs || !user) return say('سجّل الدخول أولاً.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say('البريد غير صحيح.');
+  try { await fs.collection('users').doc(em).set({name, role, added_by: user.email, added: firebase.firestore.FieldValue.serverTimestamp()}); say(`أُضيف ${name} (${ROLES[role]}). يدخل الآن بحساب ${em}.`); $('#uf').reset(); }
+  catch(x) { say('تعذّرت الإضافة: ' + (x.code === 'permission-denied' ? 'تأكد من نشر القواعد الجديدة في Firebase.' : (x.code || ''))); }
+});
+document.addEventListener('change', async ev => {
+  const s = ev.target.closest('[data-urole]'); if (!s || !fs) return;
+  try { await fs.collection('users').doc(s.dataset.urole).update({role: s.value}); } catch(x) { saveState('تعذّر تغيير الدور'); }
+});
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-udel]'); if (!b || !fs) return;
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'تأكيد؟'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'حذف'; } }, 4000); return; }
+  try { await fs.collection('users').doc(b.dataset.udel).delete(); } catch(x) { saveState('تعذّر حذف المستخدم'); }
+});
 const copyBtn = (btn, src, label) => $(btn).addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($(src).textContent); $(btn).textContent = 'تم النسخ'; }
   catch(e) { $(btn).textContent = 'حدّد النص وانسخه يدوياً'; }
@@ -626,7 +677,7 @@ $('#wordFin').addEventListener('click', () => { const d = finDoc(); saveWord(d.t
 $('#pdfFin').addEventListener('click', () => { const d = finDoc(); printDoc(d.title, d.body); });
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (document.getElementById('v-' + v)) show(v); });
 
-renderAll();
+renderAll(); applyRole();
 const h = location.hash.slice(1); if (document.getElementById('v-' + h)) show(h);
 saveState('');
 if (LIVE) startSync(); else saveState('وضع محلي: لم يُربط بقاعدة البيانات بعد');
