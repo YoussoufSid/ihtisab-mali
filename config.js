@@ -1,9 +1,8 @@
-// إعدادات Firebase: انسخها من Firebase Console ← Project settings ← Your apps ← Web app ← Config
 window.FIREBASE_CONFIG = {
-  apiKey: "ضع_هنا_apiKey",
-  authDomain: "اسم-المشروع.firebaseapp.com",
-  projectId: "اسم-المشروع",
-  storageBucket: "اسم-المشروع.appspot.com",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:0000000000000000"
+  apiKey: "AIzaSyB7L0eedCr2ls7z2nKoN-g9a9Mh7Y5__6k",
+  authDomain: "ihtisab-mali.firebaseapp.com",
+  projectId: "ihtisab-mali",
+  storageBucket: "ihtisab-mali.firebasestorage.app",
+  messagingSenderId: "666034232658",
+  appId: "1:666034232658:web:8c57d10ccfd5f43fcc2e8b"
 };
