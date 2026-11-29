@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملخص أعمال الاحتساب – جمهورية مالي</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1b5e20;--g2:#2e7d32;--gold:#c9a227;--ink:#1f2a1f;--mute:#5f6b5f;--line:#e4e9e2;--soft:#eef5ee;--bg:#f6f7f3;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--g);color:#fff;padding:22px 18px 18px}header h1{font-family:Amiri,serif;margin:0;font-size:28px}header p{margin:4px 0 0;color:#d8e8d9}
+main{max-width:980px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font-family:Amiri,serif;color:var(--g);margin:0 0 12px;font-size:22px}
+.hero{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:center}
+@media(max-width:640px){.hero{grid-template-columns:1fr;justify-items:center}}
+.ring{position:relative;width:200px;height:200px}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:var(--g);font-family:Amiri,serif}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%}
+.stat{background:var(--soft);border-radius:12px;padding:12px}.stat small{color:var(--mute);display:block}.stat strong{font-size:26px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:8px 0}.bar{grid-column:1/-1;height:9px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g2)}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.months{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}.months div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mute)}
+.months i{display:block;width:100%;background:var(--g2);border-radius:5px 5px 0 0;min-height:2px}
+.tags span{display:inline-block;background:var(--soft);border-radius:14px;padding:4px 10px;margin:3px;font-size:14px}
+.note{color:var(--mute);font-size:13px}footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
+.empty{text-align:center;color:var(--mute);padding:40px}
+</style>
+</head>
+<body>
+<header><h1>ملخص أعمال الاحتساب</h1><p>مؤسسة النصيحة — رُوّاد إفريقيا · جمهورية مالي</p></header>
+<main id="m"><div class="empty">جارٍ التحميل…</div></main>
+<footer>صفحة للاطلاع فقط — الأرقام من الأنشطة المعتمدة</footer>
+<script src="config.js"></script>
+<script>
+(async () => {
+  const m = document.getElementById('m'), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  try {
+    const c = window.FIREBASE_CONFIG;
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${c.projectId}/databases/(default)/documents/public/summary?key=${c.apiKey}`);
+    if (!r.ok) throw new Error(r.status);
+    const d = JSON.parse((await r.json()).fields.json.stringValue);
+    const C = 2 * Math.PI * 84, max = Math.max(1, ...d.months.map(x => x.n));
+    m.innerHTML = `<div class="card"><h2>${esc(d.label)}</h2><div class="hero">
+      <div class="ring"><svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="84" fill="none" stroke="#e4e9e2" stroke-width="16"/><circle cx="100" cy="100" r="84" fill="none" stroke="#2e7d32" stroke-width="16" stroke-linecap="round" stroke-dasharray="${(d.pct / 100 * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 100 100)"/></svg><b>${d.pct}%</b></div>
+      <div class="stats"><div class="stat"><small>إنجاز المستهدفات</small><strong>${d.pct}%</strong></div><div class="stat"><small>المتوقع حتى اليوم</small><strong>${d.exp}%</strong></div>
+      <div class="stat"><small>أنشطة معتمدة</small><strong>${d.acts}</strong></div><div class="stat"><small>مجموع الحضور</small><strong>${d.att}</strong></div>
+      <div class="stat"><small>الالتزام بمواعيد الخطة</small><strong>${d.planPct == null ? '—' : d.planPct + '%'}</strong></div><div class="stat"><small>الأقاليم المغطاة</small><strong>${d.regions.length}</strong></div></div></div></div>
+      <div class="card"><h2>التقدم حسب المحاور</h2><div class="axes">${d.axes.map(a => `<div><h3 style="margin:0 0 6px;color:#1b5e20">${esc(a.name)}</h3>${a.items.map(i => `<div class="row"><span>${esc(i.n)}</span><span>${i.v} / ${i.g}</span><div class="bar"><i style="width:${Math.min(100, i.v / i.g * 100).toFixed(1)}%"></i></div></div>`).join('')}</div>`).join('')}</div></div>
+      ${d.months.length > 1 ? `<div class="card"><h2>الأنشطة حسب الأشهر</h2><div class="months">${d.months.map(x => `<div><span>${x.n}</span><i style="height:${(x.n / max * 100).toFixed(1)}%"></i><span>${esc(x.m.split(' ')[0])}</span></div>`).join('')}</div></div>` : ''}
+      ${d.regions.length ? `<div class="card"><h2>الأقاليم والمناطق المغطاة</h2><div class="tags">${d.regions.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>` : ''}
+      <p class="note">آخر تحديث: ${esc(d.updated)}</p>`;
+  } catch (e) { m.innerHTML = '<div class="empty">لم يُنشر الملخص بعد.</div>'; }
+})();
+</script>
+</body>
+</html>

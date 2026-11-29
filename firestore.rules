@@ -50,6 +50,28 @@ service cloud.firestore {
       allow read: if member();
       allow write: if fin();
     }
+    match /plan/{id} {
+      allow read: if member();
+      allow write: if fin();
+    }
+    match /years/{y} {
+      allow read: if member();
+      allow write: if fin();
+    }
+    match /contacts/{id} {
+      allow read, write: if manager();
+    }
+    match /vols/{id} {
+      allow read, write: if manager();
+    }
+    match /public/{doc} {
+      allow read: if true;
+      allow write: if fin();
+    }
+    match /tokens/{t} {
+      allow create, update: if member() && request.resource.data.email == me();
+      allow delete: if request.auth != null && resource.data.email == me();
+    }
     match /audit/{id} {
       allow read: if manager();
       allow create: if member() && request.resource.data.by == me();
