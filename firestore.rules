@@ -39,7 +39,7 @@ service cloud.firestore {
     }
     match /months/{m} {
       allow read: if member();
-      allow create, update: if fin() && (admin() || request.resource.data.status in ['draft', 'submitted']);
+      allow create, update: if fin() && (admin() || request.resource.data.get('status', 'draft') in ['draft', 'submitted']);
       allow delete: if admin();
     }
     match /locks/{m} {

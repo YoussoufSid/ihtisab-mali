@@ -123,6 +123,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
 .stbar b{font-size:16px}
 .mini{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end}
 .ev .act{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+#rvPlan table{table-layout:fixed}#rvPlan th:nth-child(1){width:62px}#rvPlan th:nth-child(3),#rvPlan th:nth-child(4){width:27%}#rvPlan select,#rvPlan input{width:100%;min-width:0;font-size:13px;padding:6px;min-height:36px}#rvPlan td{word-break:break-word}
 </style>
 </head>
 <body>
@@ -138,6 +139,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <button role="tab" data-v="log" aria-selected="false">السجل</button>
     <button role="tab" data-v="rep" aria-selected="false">التقرير الشهري</button>
     <button role="tab" data-v="fin" aria-selected="false" class="mgr">المالية</button>
+    <button role="tab" data-v="rev" aria-selected="false" class="mgrx">المراجعة الشهرية</button>
     <button role="tab" data-v="perf" aria-selected="false" class="mgrx">الأداء والتدقيق</button>
     <button role="tab" data-v="usr" aria-selected="false">المستخدمون</button>
     <button role="tab" data-v="bak" aria-selected="false">النسخ الاحتياطي</button>
@@ -260,6 +262,30 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <pre id="finText"></pre>
   </section>
 
+  <section class="view" id="v-rev">
+    <h2>المراجعة الشهرية</h2>
+    <p class="note">تُجرى في آخر كل شهر: مراجعة ما نُفّذ من الخطة، والبتّ في كل موعد لم يُنفَّذ (ترحيل أو إلغاء بسبب)، ثم تجهيز خطة الشهر الجديد وتكليف مسؤول لكل موعد.</p>
+    <div class="filters"><select id="rvm"></select><button class="b" id="copyRev">نسخ نص الواتساب</button><button class="b b2" id="wordRev">Word</button><button class="b b2" id="pdfRev">PDF / طباعة</button></div>
+    <div class="stbar" id="rvSt"></div>
+    <h2 id="rvA" style="margin-top:8px"></h2>
+    <div class="stats" id="rvStats" style="margin-bottom:14px"></div>
+    <div id="rvTypes"></div>
+    <h3 style="margin-top:18px">مواعيد لم تُنفَّذ — يلزم البتّ فيها</h3>
+    <div class="list" id="rvLate"></div>
+    <div id="rvChg"></div>
+    <h3 style="margin-top:18px">التقييم والقرارات</h3>
+    <form id="rvF" style="max-width:none" onsubmit="return false">
+      <label class="full">تقييم الشهر وملاحظاته<textarea id="rvNotes" placeholder="ما الذي نجح؟ ما الذي تعثّر ولماذا؟"></textarea></label>
+      <label class="full">القرارات والتوصيات للشهر الجديد<textarea id="rvDec" placeholder="قرار في كل سطر"></textarea></label>
+    </form>
+    <h2 id="rvB" style="margin-top:22px"></h2>
+    <div id="rvPlan"></div>
+    <div class="filters" style="margin-top:12px"><button class="b" id="rvSave">حفظ المراجعة والتكليفات</button><button class="b" id="rvOK">اعتماد خطة الشهر الجديد</button></div>
+    <div class="msg" id="rvMsg"></div>
+    <h3 style="margin-top:20px">نص جاهز للإرسال</h3>
+    <pre id="rvText"></pre>
+  </section>
+
   <section class="view" id="v-perf">
     <h2>الأداء والجودة</h2>
     <div class="filters"><select id="pp"></select></div>
@@ -317,7 +343,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 9 — نوفمبر 2026م</p>
+    <p class="note">الإصدار 10 — نوفمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -356,7 +382,7 @@ const REGT = ['lec','sem','wom','crs','uni','camp','adv','field','vis','off','pa
 const EVID = ['lec','sem','crs','wom','camp'];                                                         // تحتاج توثيقاً للاعتماد
 const TITLED = ['lec','sem','wom','crs','camp','vis','off','part','khut','less','art','radio','read'];   // تحتاج عنواناً
 const STN = {pending:'بانتظار الاعتماد', approved:'معتمد', rejected:'مردود'};
-const ACTN = {create:'إنشاء', update:'تعديل', delete:'حذف', approve:'اعتماد', reject:'رد', submit:'رفع تقرير', return:'إعادة تقرير', lock:'اعتماد تقرير وإقفال شهر', unlock:'فتح شهر', postpone:'تأجيل موعد', cancel:'إلغاء موعد', restore:'استعادة موعد', budget:'تعديل الموازنة'};
+const ACTN = {create:'إنشاء', update:'تعديل', delete:'حذف', approve:'اعتماد', reject:'رد', submit:'رفع تقرير', return:'إعادة تقرير', lock:'اعتماد تقرير وإقفال شهر', unlock:'فتح شهر', postpone:'تأجيل موعد', cancel:'إلغاء موعد', restore:'استعادة موعد', budget:'تعديل الموازنة', review:'مراجعة شهرية', planok:'اعتماد خطة شهر'};
 const LINES = {lead:'مكافأة الرائد', sec:'مكافأة السكرتير', lec:'المحاضرات', sem:'الندوات', wom:'الحسبة النسائية', crsC:'دورات العاصمة', crsR:'دورات الأقاليم', uni:'جامعة التعاون', camp:'الحملات', radio:'البرنامج الإذاعي', leaf:'المطويات', pages:'رصيد الصفحات', other:'أخرى'};
 const DEFLINE = {lec:'lec', sem:'sem', wom:'wom', crs:'crsC', uni:'uni', camp:'camp', radio:'radio', leaf:'leaf'};
 const P = (d,k,t,p) => ({id:k+d, d, k, t, p});
@@ -792,7 +818,7 @@ function users(){
     const roleCell = adm && u !== OWNER && USERS[u] ? `<select data-urole="${esc(u)}">${Object.entries(ROLES).map(([k, n]) => `<option value="${k}" ${k === r ? 'selected' : ''}>${n}</option>`).join('')}</select>` : (r ? ROLES[r] : 'محذوف');
     return `<tr><td>${esc(who(u))}<br><span class="note" dir="ltr">${esc(u)}</span></td><td>${roleCell}</td><td class="n">${l.length}</td><td class="n">${last ? fmtD(last) + ' ' + last.slice(0,4) : '—'}</td>${adm ? `<td>${u !== OWNER && USERS[u] ? `<button class="del" data-udel="${esc(u)}">حذف</button>` : ''}</td>` : ''}</tr>`; }).join('')}</table>`;
 }
-function renderAll(){ computeStatus(); alerts(); ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); userOpts(); logList(); monthOpts($('#rm'), false); report(); finance(); perf(); users(); if (!editing && $('#fByBox') && !$('#v-add').classList.contains('on')) drawBy(); }
+function renderAll(){ computeStatus(); alerts(); ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); userOpts(); logList(); monthOpts($('#rm'), false); report(); finance(); review(); perf(); users(); if (!editing && $('#fByBox') && !$('#v-add').classList.contains('on')) drawBy(); }
 
 function show(v){
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
@@ -1086,7 +1112,8 @@ document.addEventListener('click', async ev => {
   PXSEL = {id, act: p.dataset.pxp ? 'postpone' : 'cancel', pl};
   $('#pxTitle').textContent = (PXSEL.act === 'postpone' ? 'تأجيل: ' : 'إلغاء: ') + tName(pl.k) + ' – ' + pl.t + ' (' + fmtD(pl.d) + ')';
   $('#pxDateL').classList.toggle('hide', PXSEL.act !== 'postpone'); $('#pxDate').value = ''; $('#pxWhy').value = ''; $('#pxMsg').classList.remove('show');
-  if (!$('#v-plan').classList.contains('on')) show('plan');
+  const host = p.closest('.list'); if (host) host.before($('#pxCard'));
+  if (PXSEL.act === 'postpone') { const d = new Date(pd(pl) + 'T12:00:00'); d.setMonth(d.getMonth() + 1); $('#pxDate').value = d.toISOString().slice(0,10); }
   $('#pxCard').classList.remove('hide'); $('#pxCard').scrollIntoView({behavior:'smooth', block:'center'});
 });
 $('#pxCancel').addEventListener('click', () => { $('#pxCard').classList.add('hide'); PXSEL = null; });
@@ -1102,6 +1129,109 @@ $('#pxSave').addEventListener('click', async () => {
   catch(x) { m('تعذّر الحفظ: ' + (x.code === 'permission-denied' ? 'لا صلاحية أو القواعد غير منشورة' : (x.code || ''))); }
 });
 // --- alerts ---
+// --- monthly review ---
+const nextM = m => { const y = +m.slice(0,4), mo = +m.slice(5); return mo === 12 ? `${y+1}-01` : `${y}-${String(mo+1).padStart(2,'0')}`; };
+const prevM = m => { const y = +m.slice(0,4), mo = +m.slice(5); return mo === 1 ? `${y-1}-12` : `${y}-${String(mo-1).padStart(2,'0')}`; };
+const PREPN = {'':'لم يبدأ', prep:'قيد التجهيز', ready:'جاهز'};
+const prepOf = p => ((MST[pd(p).slice(0,7)] || {}).prep || {})[p.id] || {};
+const yearOf = m => Object.values(YEARS).find(y => y.months.includes(m));
+function revData(m){
+  const nm = nextM(m), y = yearOf(m);
+  const plan = ALLPLAN.filter(p => pd(p).startsWith(m) || (p.d.startsWith(m) && PX[p.id]));
+  const act = plan.filter(p => STM[p.id] !== 'cancel' && pd(p).startsWith(m));
+  const done = act.filter(p => STM[p.id] === 'done'), wait = act.filter(p => STM[p.id] === 'wait'), late = act.filter(p => ['late','todo','post'].includes(STM[p.id]));
+  const chg = ALLPLAN.filter(p => PX[p.id] && p.d.startsWith(m)).map(p => ({p, x: PX[p.id]}));
+  const ap = AP.filter(e => monthOf(e) === m), pend = S.entries.filter(e => monthOf(e) === m && stOf(e) === 'pending' && e.k !== 'exp');
+  const types = [];
+  if (y) TYPES.forEach(([k, name]) => { if (k === 'exp') return; const sched = ALLPLAN.filter(p => p.k === k && pd(p).startsWith(m) && STM[p.id] !== 'cancel').length;
+    const tg = y.targets[k] || 0, exp = sched || (tg ? Math.round(tg / y.months.length * 10) / 10 : 0), got = sumOf(k, ap);
+    if (exp || got) types.push({k, name, exp, got}); });
+  const nplan = ALLPLAN.filter(p => pd(p).startsWith(nm) && STM[p.id] !== 'cancel').sort((a,b) => pd(a).localeCompare(pd(b)));
+  return {m, nm, plan, act, done, wait, late, chg, ap, pend, types, nplan, st: MST[m] || {}, nst: MST[nm] || {}, spent: costOf(ap)};
+}
+function revOpts(sel){
+  const ms = [...new Set(Object.values(YEARS).flatMap(y => y.months))].filter(m => m <= today.slice(0,7)).sort().reverse();
+  const def = +today.slice(8) >= 20 ? today.slice(0,7) : prevM(today.slice(0,7));
+  const cur = sel.dataset.touched ? sel.value : def;
+  sel.innerHTML = ms.map(m => `<option value="${m}">${mName(m)}</option>`).join('') || `<option value="${def}">${mName(def)}</option>`;
+  sel.value = ms.includes(cur) ? cur : (ms[0] || def);
+}
+let RVM = null;
+function review(force){
+  if (!$('#rvm')) return; revOpts($('#rvm')); if (force) $('#rvm').value = force;
+  const m = $('#rvm').value; if (!m) return; const r = revData(m), ed = isFin() && (!!user || !LIVE);
+  const pct = r.act.length ? Math.round(r.done.length / r.act.length * 100) : null;
+  $('#rvA').textContent = 'أولاً: مراجعة أعمال ' + mName(m);
+  $('#rvB').textContent = 'ثانياً: خطة ' + mName(r.nm);
+  $('#rvSt').innerHTML = `<span>المراجعة: <b>${r.st.review ? 'محفوظة' : 'لم تُجرَ بعد'}</b></span>${r.st.review ? `<span class="note">${esc(who(r.st.review.by))} ${esc(r.st.review.at || '')}</span>` : ''}<span>خطة ${mName(r.nm)}: <b>${r.nst.planOK ? 'معتمدة' : 'غير معتمدة بعد'}</b></span>${r.nst.planOK ? `<span class="note">${esc(who(r.nst.planOK.by))} ${esc(r.nst.planOK.at || '')}</span>` : ''}<span>التقرير الشهري: <b>${RSN[(r.st.status) || 'draft']}</b></span>`;
+  $('#rvStats').innerHTML = [['تنفيذ مواعيد الخطة', pct === null ? '—' : pct + '%', pct !== null && pct < 70 ? 'warn' : ''], ['منفذ ومعتمد', r.done.length + ' / ' + r.act.length], ['بانتظار الاعتماد', r.wait.length + r.pend.length, (r.wait.length + r.pend.length) ? 'warn' : ''], ['لم يُنفَّذ', r.late.length, r.late.length ? 'warn' : ''], ['أُجّل أو أُلغي', r.chg.length], ['أنشطة معتمدة في الشهر', r.ap.filter(e => e.k !== 'exp').length]]
+    .concat(isFin() ? [['المصروف المعتمد', money(r.spent)]] : []).map(i => `<div class="stat ${i[2]||''}"><small>${i[0]}</small><strong>${i[1]}</strong></div>`).join('');
+  $('#rvTypes').innerHTML = r.types.length ? `<table><tr><th>البند</th><th>المطلوب</th><th>المنفذ</th><th></th></tr>${r.types.map(t => `<tr><td>${esc(t.name)}</td><td class="n">${t.exp}</td><td class="n">${t.got}</td><td class="n">${t.got >= t.exp ? '✓' : `<span class="miss">−${Math.round((t.exp - t.got) * 10) / 10}</span>`}</td></tr>`).join('')}</table><p class="note">«المطلوب» مواعيد الخطة في الشهر، وللبنود غير المجدولة حصتها الشهرية من المستهدف السنوي.</p>` : '<div class="empty">لا مستهدفات لهذا الشهر.</div>';
+  $('#rvLate').innerHTML = r.late.length ? r.late.map(evRow).join('') : '<div class="empty">لا مواعيد معلّقة — نُفّذ كل ما في الخطة أو بُتّ فيه.</div>';
+  $('#rvChg').innerHTML = r.chg.length ? `<h3 style="margin-top:14px">ما أُجّل أو أُلغي</h3><ul>${r.chg.map(c => `<li>${esc(chgLine(c))}</li>`).join('')}</ul>` : '';
+  if (RVM !== m || !$('#rvF').dataset.dirty) { $('#rvNotes').value = (r.st.review || {}).notes || ''; $('#rvDec').value = (r.st.review || {}).dec || ''; delete $('#rvF').dataset.dirty; }
+  ['#rvNotes','#rvDec'].forEach(x => $(x).disabled = !ed);
+  const us = [...new Set([OWNER, ...Object.keys(USERS)])];
+  $('#rvPlan').innerHTML = r.nplan.length ? `<table><tr><th>الموعد</th><th>النشاط</th><th>المسؤول</th><th>الجاهزية</th></tr>${r.nplan.map(p => { const pr = prepOf(p);
+    return `<tr><td class="n">${fmtD(pd(p))}${PX[p.id] ? '<br><span class="tag post">مرحَّل</span>' : ''}</td><td>${esc(tName(p.k))}: ${esc(p.t)}<br><span class="note">${esc(p.p)}</span><input data-pnote="${p.id}" value="${esc(pr.note || '')}" placeholder="ملاحظة التجهيز" ${ed ? '' : 'disabled'} style="margin-top:4px"></td>
+      <td><select data-pwho="${p.id}" ${ed ? '' : 'disabled'}><option value="">— لم يُكلَّف —</option>${us.map(u => `<option value="${esc(u)}" ${pr.who === u ? 'selected' : ''}>${esc(who(u))}</option>`).join('')}</select></td>
+      <td><select data-pst="${p.id}" ${ed ? '' : 'disabled'}>${Object.entries(PREPN).map(([k, n]) => `<option value="${k}" ${(pr.st || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></td></tr>`; }).join('')}</table>
+      <p class="note">${r.nplan.filter(p => !prepOf(p).who).length ? `مواعيد بلا مسؤول: ${r.nplan.filter(p => !prepOf(p).who).length}. ` : ''}المكلَّف يرى موعده في تنبيهاته قبل أسبوع.</p>` : `<div class="empty">لا مواعيد مجدولة في ${mName(r.nm)}.${yearOf(r.nm) ? '' : ' (خارج الخطط المسجلة)'}</div>`;
+  ['#rvSave','#rvOK'].forEach(x => $(x).classList.toggle('hide', !ed));
+  RVM = m; $('#rvText').textContent = revText(r);
+}
+function revText(r){
+  const pct = r.act.length ? Math.round(r.done.length / r.act.length * 100) + '%' : '—';
+  let s = `بسم الله الرحمن الرحيم\n\n*المراجعة الشهرية لأعمال الاحتساب – جمهورية مالي*\n\n*أولاً: مراجعة أعمال ${mName(r.m)}*\n▪️ تنفيذ مواعيد الخطة: ${pct} (${r.done.length} من ${r.act.length})`;
+  if (r.types.length) s += '\n' + r.types.map(t => `▪️ ${t.name}: ${t.got} من ${t.exp}${t.got >= t.exp ? ' ✓' : ''}`).join('\n');
+  if (r.late.length) s += `\n\n*مواعيد لم تُنفَّذ:*\n` + r.late.map(p => `▪️ ${tName(p.k)}: ${p.t}`).join('\n');
+  if (r.chg.length) s += `\n\n*ما أُجّل أو أُلغي:*\n` + r.chg.map(c => '▪️ ' + chgLine(c)).join('\n');
+  const n = $('#rvNotes').value.trim(), d = $('#rvDec').value.trim();
+  if (n) s += `\n\n*التقييم:*\n${n}`;
+  if (d) s += `\n\n*القرارات والتوصيات:*\n` + d.split('\n').filter(Boolean).map(x => '▪️ ' + x).join('\n');
+  s += `\n\n*ثانياً: خطة ${mName(r.nm)}*\n` + (r.nplan.length ? r.nplan.map(p => { const pr = prepOf(p); return `▪️ ${fmtD(pd(p))}: ${tName(p.k)} – ${p.t}${pr.who ? ' – المسؤول: ' + who(pr.who) : ''}`; }).join('\n') : '▪️ لا مواعيد مجدولة');
+  return s + `\n\nوالله ولي التوفيق.\n\n${SIGN}`;
+}
+function revDoc(){
+  const m = $('#rvm').value; if (!m) return null; const r = revData(m);
+  const pct = r.act.length ? Math.round(r.done.length / r.act.length * 100) + '%' : '—';
+  let b = `<p class="c">بسم الله الرحمن الرحيم</p><h1>محضر المراجعة الشهرية لأعمال الاحتساب</h1><p class="sub">جمهورية مالي — أعمال ${esc(mName(m))} وخطة ${esc(mName(r.nm))}</p>`;
+  b += `<h2>أولاً: مراجعة أعمال ${esc(mName(m))}</h2><p>تنفيذ مواعيد الخطة: <b>${pct}</b> (${r.done.length} من ${r.act.length}) · بانتظار الاعتماد: ${r.wait.length + r.pend.length} · لم يُنفَّذ: ${r.late.length}</p>`;
+  if (r.types.length) b += tableHtml(['البند','المطلوب','المنفذ'], r.types.map(t => [t.name, t.exp, t.got]));
+  if (r.late.length) b += `<h3>مواعيد لم تُنفَّذ</h3><ul>${r.late.map(p => `<li>${esc(tName(p.k))}: ${esc(p.t)}</li>`).join('')}</ul>`;
+  if (r.chg.length) b += `<h3>ما أُجّل أو أُلغي</h3><ul>${r.chg.map(c => `<li>${esc(chgLine(c))}</li>`).join('')}</ul>`;
+  const n = $('#rvNotes').value.trim(), d = $('#rvDec').value.trim();
+  if (n) b += `<h3>التقييم</h3><p>${esc(n).replace(/\n/g, '<br>')}</p>`;
+  if (d) b += `<h3>القرارات والتوصيات</h3><ul>${d.split('\n').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  b += `<h2>ثانياً: خطة ${esc(mName(r.nm))}</h2>` + (r.nplan.length ? tableHtml(['الموعد','النشاط','المكان','المسؤول','الجاهزية'], r.nplan.map(p => { const pr = prepOf(p); return [fmtD(pd(p)), tName(p.k) + ': ' + p.t, p.p, pr.who ? who(pr.who) : '—', PREPN[pr.st || '']]; })) : '<p>لا مواعيد مجدولة.</p>');
+  b += `<p class="sig">مسؤول الحسبة – جمهورية مالي<br>محمد حماي نياغادو</p>`;
+  if (r.st.review) b += `<p class="c">حُفظت المراجعة: ${esc(who(r.st.review.by))} – ${esc(r.st.review.at || '')}${r.nst.planOK ? ` · اعتُمدت الخطة: ${esc(who(r.nst.planOK.by))} – ${esc(r.nst.planOK.at || '')}` : ''}</p>`;
+  return {title: 'المراجعة الشهرية ' + mName(m), body: b, fname: 'المراجعة_الشهرية_' + m};
+}
+$('#rvm').addEventListener('change', () => { $('#rvm').dataset.touched = '1'; delete $('#rvF').dataset.dirty; review(); });
+$('#rvF').addEventListener('input', () => { $('#rvF').dataset.dirty = '1'; const m = $('#rvm').value; if (m) $('#rvText').textContent = revText(revData(m)); });
+$('#rvPlan').addEventListener('change', () => { $('#rvF').dataset.dirty = '1'; });
+async function revSave(okPlan){
+  const msg = t => { $('#rvMsg').textContent = t; $('#rvMsg').classList.add('show'); };
+  const m = $('#rvm').value, nm = nextM(m); if (!fs || !user) return msg('سجّل الدخول أولاً.');
+  const prep = Object.assign({}, (MST[nm] || {}).prep || {});
+  document.querySelectorAll('[data-pwho]').forEach(x => { const id = x.dataset.pwho; prep[id] = {who: x.value, st: $(`[data-pst="${id}"]`).value, note: $(`[data-pnote="${id}"]`).value.trim()}; });
+  if (okPlan) { const r = revData(m), un = r.nplan.filter(p => !(prep[p.id] && prep[p.id].who));
+    if (un.length) return msg(`لا تُعتمد الخطة وفيها مواعيد بلا مسؤول (${un.length}). كلّف مسؤولاً لكل موعد.`);
+    if (r.late.length) return msg(`لا تُعتمد الخطة الجديدة قبل البتّ في مواعيد ${mName(m)} غير المنفذة (${r.late.length}): رحّلها أو ألغها بسبب.`); }
+  try {
+    await fs.collection('months').doc(m).set({review: {notes: $('#rvNotes').value.trim(), dec: $('#rvDec').value.trim(), by: user.email, at: today}}, {merge: true});
+    const nd = {prep}; if (okPlan) nd.planOK = {by: user.email, at: today};
+    await fs.collection('months').doc(nm).set(nd, {merge: true});
+    audit(okPlan ? 'planok' : 'review', {id: m, d: m}, okPlan ? 'اعتماد خطة ' + mName(nm) : 'حفظ مراجعة ' + mName(m));
+    delete $('#rvF').dataset.dirty; msg(okPlan ? `اعتُمدت خطة ${mName(nm)} ✓` : 'حُفظت المراجعة والتكليفات ✓');
+  } catch(x) { msg('تعذّر الحفظ: ' + (x.code === 'permission-denied' ? 'لا صلاحية أو القواعد غير منشورة' : (x.code || ''))); }
+}
+$('#rvSave').addEventListener('click', () => revSave(false));
+$('#rvOK').addEventListener('click', () => revSave(true));
+$('#wordRev').addEventListener('click', () => { const d = revDoc(); if (d) saveWord(d.title, d.body, d.fname); });
+$('#pdfRev').addEventListener('click', () => { const d = revDoc(); if (d) printDoc(d.title, d.body); });
+
 function alerts(){
   const A = [], soon = addDays(today, 7);
   if (user || !LIVE) {
@@ -1119,6 +1249,12 @@ function alerts(){
       if (st === 'draft') A.push([today > dl ? 'r' : 'w', `📄 تقرير شهر ${mName(pm)} لم يُرفع بعد. آخر موعد: ${fmtD(dl)}${today > dl ? ' — متأخر' : ''}.`, `<button class="b b2" data-go="rep" data-rm="${pm}">فتحه</button>`]);
       if (st === 'submitted' && isAdmin()) A.push(['w', `📄 تقرير شهر ${mName(pm)} مرفوع بانتظار اعتمادك.`, `<button class="b b2" data-go="rep" data-rm="${pm}">مراجعته</button>`]); }
   }
+  if (user || !LIVE) {
+    const day = +today.slice(8), rm = day >= 25 ? today.slice(0,7) : (day <= 5 ? prevM(today.slice(0,7)) : null);
+    if (rm && isFin() && !(MST[rm] && MST[rm].review)) A.unshift(['w', `🗓 حان موعد المراجعة الشهرية: أعمال ${mName(rm)} وخطة ${mName(nextM(rm))}.`, `<button class="b" data-go="rev" data-rvm="${rm}">بدء المراجعة</button>`]);
+    if (user) { const soon = addDays(today, 7);
+      ALLPLAN.filter(p => ['todo','post','late'].includes(STM[p.id]) && pd(p) <= soon).forEach(p => { const pr = prepOf(p); if (pr.who === user.email) A.unshift([STM[p.id] === 'late' ? 'r' : '', `👤 مكلَّف بـ: ${tName(p.k)} – ${p.t} (${fmtD(pd(p))})${pr.st ? ' · ' + PREPN[pr.st] : ''}`, `<button class="b b2" data-pid="${p.id}">تسجيل التنفيذ</button>`]); }); }
+  }
   $('#alerts').innerHTML = A.slice(0, 8).map(a => `<div class="alert ${a[0]}"><span>${esc(a[1])}</span>${a[2]}</div>`).join('');
 }
 document.addEventListener('click', ev => {
@@ -1126,6 +1262,7 @@ document.addEventListener('click', ev => {
   if (g.dataset.ls !== undefined) { $('#ls').value = g.dataset.ls; $('#lm').value = ''; $('#ls').dataset.touched = '1'; logList(); }
   if (g.dataset.ps !== undefined) { $('#ps').value = g.dataset.ps; planList(); }
   if (g.dataset.rm) { $('#rm').value = g.dataset.rm; $('#rm').dataset.touched = '1'; report(); }
+  if (g.dataset.rvm) { $('#rvm').dataset.touched = '1'; review(g.dataset.rvm); }
   show(g.dataset.go);
 });
 // --- performance & quality ---
@@ -1194,7 +1331,7 @@ const copyBtn = (btn, src, label) => $(btn).addEventListener('click', async () =
   catch(e) { $(btn).textContent = 'حدّد النص وانسخه يدوياً'; }
   setTimeout(() => $(btn).textContent = label, 2500);
 });
-copyBtn('#copyRep', '#repText', 'نسخ نص الواتساب'); copyBtn('#copyFin', '#finText', 'نسخ نص الواتساب');
+copyBtn('#copyRep', '#repText', 'نسخ نص الواتساب'); copyBtn('#copyRev', '#rvText', 'نسخ نص الواتساب'); copyBtn('#copyFin', '#finText', 'نسخ نص الواتساب');
 $('#wordRep').addEventListener('click', () => { const d = repDoc(); if (d) saveWord(d.title, d.body, d.fname); });
 $('#pdfRep').addEventListener('click', () => { const d = repDoc(); if (d) printDoc(d.title, d.body); });
 $('#wordFin').addEventListener('click', () => { const d = finDoc(); saveWord(d.title, d.body, d.fname); });
