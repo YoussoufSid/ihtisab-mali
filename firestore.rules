@@ -10,6 +10,20 @@ service cloud.firestore {
     function admin() { return owner() || (member() && role() == 'admin'); }
     function fin() { return owner() || (member() && role() in ['admin', 'leader']); }
     function manager() { return owner() || (member() && role() in ['admin', 'leader', 'manager']); }
+    function open(m) { return !exists(/databases/$(database)/documents/locks/$(m)); }
+
+    // فحص البيانات من جهة الخادم
+    function validEntry(x) {
+      return x.d is string && x.m is string
+        && x.m.matches('20[0-9]{2}-[01][0-9]')
+        && x.d.matches(x.m + '-[0-3][0-9]')
+        && x.k is string && x.k.size() <= 10
+        && x.n is number && x.n >= 1 && x.n <= 10000
+        && x.st in ['pending', 'approved', 'rejected']
+        && x.by_user is string;
+    }
+    // لا يعتمد إلا المشرف أو الرائد
+    function stOK(x) { return fin() || x.st == 'pending'; }
 
     match /users/{email} {
       allow read: if member();
@@ -23,6 +37,23 @@ service cloud.firestore {
       allow read: if member();
       allow write: if admin();
     }
+    match /months/{m} {
+      allow read: if member();
+      allow create, update: if fin() && (admin() || request.resource.data.status in ['draft', 'submitted']);
+      allow delete: if admin();
+    }
+    match /locks/{m} {
+      allow read: if member();
+      allow write: if admin();
+    }
+    match /planx/{pid} {
+      allow read: if member();
+      allow write: if fin();
+    }
+    match /audit/{id} {
+      allow read: if manager();
+      allow create: if member() && request.resource.data.by == me();
+    }
     match /media/{id} {
       allow read: if member();
       allow create: if member() && request.resource.data.by_user == me() && request.resource.data.img.size() < 1000000;
@@ -30,9 +61,15 @@ service cloud.firestore {
     }
     match /entries/{id} {
       allow read: if member();
-      allow create: if manager() || (member() && request.resource.data.by_user == me());
-      allow update: if manager() || (member() && resource.data.by_user == me() && request.resource.data.by_user == me());
-      allow delete: if manager() || (member() && resource.data.by_user == me());
+      allow create: if member() && validEntry(request.resource.data) && stOK(request.resource.data)
+        && (manager() || request.resource.data.by_user == me())
+        && (admin() || open(request.resource.data.m));
+      allow update: if member() && validEntry(request.resource.data) && stOK(request.resource.data)
+        && (manager() || (resource.data.by_user == me() && request.resource.data.by_user == me() && resource.data.get('st', 'approved') != 'approved'))
+        && (admin() || (open(request.resource.data.m) && open(resource.data.get('m', 'none'))));
+      allow delete: if member()
+        && (manager() || (resource.data.by_user == me() && resource.data.get('st', 'approved') != 'approved'))
+        && (admin() || open(resource.data.get('m', 'none')));
     }
   }
 }
