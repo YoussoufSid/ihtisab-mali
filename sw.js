@@ -1,5 +1,5 @@
-const C = 'ihtisab-v11';
-const FILES = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const C = 'ihtisab-v12';
+const FILES = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo-seal.svg', './logo-seal-white.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });
 // الشبكة أولاً دائماً مع تجاوز ذاكرة المتصفح، والنسخة المحفوظة عند انقطاع الاتصال فقط
