@@ -76,6 +76,14 @@ service cloud.firestore {
       allow read: if manager();
       allow create: if member() && request.resource.data.by == me();
     }
+    match /parts/{id} {
+      allow read: if manager() || (member() && resource.data.owner == me());
+      allow create: if member() && request.resource.data.by == me() && request.resource.data.list.size() <= 500
+        && (manager() || request.resource.data.owner == me());
+      allow update: if member() && request.resource.data.by == me() && request.resource.data.list.size() <= 500
+        && (manager() || (resource.data.owner == me() && request.resource.data.owner == me()));
+      allow delete: if manager();
+    }
     match /media/{id} {
       allow read: if member();
       allow create: if member() && request.resource.data.by_user == me() && request.resource.data.img.size() < 1000000;

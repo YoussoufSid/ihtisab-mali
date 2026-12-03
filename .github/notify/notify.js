@@ -32,11 +32,11 @@ const st = e => e.st || 'approved';
   if (newp.length) fins.forEach(f => push(f, 'بانتظار اعتمادك', newp.length === 1 ? name(newp[0]) + ' — ' + fmtD(newp[0].d) : `${newp.length} أنشطة جديدة بانتظار الاعتماد`, newp.map(e => 'newp_' + e.id)));
   // 2) أنشطة مردودة
   E.filter(e => st(e) === 'rejected' && e.by_user && !sent.has('rej_' + e.id)).forEach(e => push(e.by_user, 'رُدّ نشاط سجّلته', `${name(e)} — السبب: ${e.rj || ''}`, ['rej_' + e.id]));
-  // 3) تذكير المكلَّفين بمواعيدهم (قبل 3 أيام، وقبل يوم)
+  // 3) تذكير المكلَّفين بمواعيدهم (قبل يومين، وقبل يوم، ويوم الموعد)
   Object.values(M).forEach(mo => Object.entries(mo.prep || {}).forEach(([pid, pr]) => {
-    if (!pr.who || !pr.d) return; const left = days(pr.d, today); if (left < 0 || left > 3) return;
+    if (!pr.who || !pr.d) return; const left = days(pr.d, today); if (left < 0 || left > 2) return;
     if (E.some(e => e.pid === pid && st(e) !== 'rejected')) return;
-    const b = left <= 1 ? 'd1' : 'd3';
+    const b = 'd' + left;
     push(pr.who, left === 0 ? 'موعدك اليوم' : left === 1 ? 'موعدك غداً' : `موعدك بعد ${left} أيام`, `${TN[pr.k] || ''}: ${pr.t || ''}${pr.p ? ' – ' + pr.p : ''} (${fmtD(pr.d)})`, [`asg_${pid}_${b}`]);
   }));
   // 4) التقرير الشهري
@@ -50,6 +50,20 @@ const st = e => e.st || 'approved';
   // 6) متابعات الشخصيات والجهات
   cs.forEach(d => { const c = d.data(), n = c.next || {}; if (!n.d || n.done) return; const left = days(n.d, today); if (left > 1) return;
     const to = c.owner ? [c.owner] : fins; to.forEach(t => push(t, left < 0 ? 'متابعة متأخرة' : 'متابعة مستحقة', `${c.name}${n.what ? ' — ' + n.what : ''} (${fmtD(n.d)})`, [`fu_${d.id}_${n.d}_${left < 0 ? 'late' : 'due'}_${t}`])); });
+
+  // 7) التذكير الأسبوعي والملخص (الخميس، الدفعة المسائية)
+  const now = new Date();
+  if (now.getUTCDay() === 4 && now.getUTCHours() >= 16) {
+    const from = addDays(today, -6), wk = E.filter(e => !e.imp && e.k !== 'exp' && String(e.d) >= from && String(e.d) <= today);
+    const did = u => wk.some(e => e.by_user === u || (e.byu || []).includes(u));
+    const team = Object.keys(U).filter(u => U[u].role);
+    const idle = team.filter(u => !did(u));
+    idle.forEach(u => push(u, 'تذكير أسبوعي', 'لم تسجّل نشاطاً هذا الأسبوع. سجّل ما أنجزته ولو قليلاً، فالتسجيل يحفظ العمل ويُظهر أثره.', [`wk_${today}_${u}`]));
+    const ap = wk.filter(e => st(e) === 'approved').length, pe = E.filter(e => st(e) === 'pending' && e.k !== 'exp').length;
+    const nm = u => (U[u] && U[u].name) || u.split('@')[0];
+    const body = `هذا الأسبوع: ${wk.length} نشاطاً (${ap} معتمد). بانتظار الاعتماد الآن: ${pe}.` + (idle.length ? ` لم يسجّل: ${idle.slice(0, 6).map(nm).join('، ')}${idle.length > 6 ? '…' : ''}.` : ' سجّل الجميع ✓');
+    fins.forEach(f => push(f, 'ملخص الأسبوع', body, [`wksum_${today}_${f}`]));
+  }
 
   // الإرسال
   let ok = 0, bad = [];

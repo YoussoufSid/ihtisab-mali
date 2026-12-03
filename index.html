@@ -121,7 +121,22 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
 .alert.w{border-inline-start-color:var(--gold)}.alert.r{border-inline-start-color:var(--red)}
 .alert button{min-height:34px;padding:4px 12px}
 .miss{color:var(--red);font-size:13px}
-#usrTable{overflow-x:auto}#usrTable td{overflow-wrap:anywhere}
+#usrTable{overflow-x:auto}
+:root{--c1:light-dark(#2e7d32,#388e3c);--c2:light-dark(#b8860b,#c69526)}
+#bnav{display:none}
+@media (max-width:760px){header nav[role=tablist]{display:none}
+ #bnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+ #bnav button{flex:1;background:none;border:0;font:inherit;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:54px;cursor:pointer}
+ #bnav button span{font-size:20px;line-height:1}#bnav button[aria-selected=true]{color:var(--g);font-weight:700}
+ #bnav .bplus span{background:var(--g);color:#fff;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-top:-20px;box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:26px}
+ main{padding-bottom:96px}}
+#moreSheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end}#moreSheet.hide{display:none}
+#moreSheet .sh{background:var(--bg);width:100%;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#moreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}#moreGrid button{padding:14px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}#moreGrid button[aria-selected=true]{border-color:var(--g);color:var(--g);font-weight:700}
+.trend svg{width:100%;height:auto;display:block}.trend .bar:hover{opacity:.8}.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:6px 0}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+#partBox{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:flex;align-items:center;justify-content:center;padding:12px}#partBox.hide{display:none}
+#partBox .sh{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:16px;padding:18px}#partBox textarea{min-height:220px;width:100%}
+#langBtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}#usrTable td{overflow-wrap:anywhere}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:transparent;padding:8px 16px;font:inherit;cursor:pointer;color:var(--ink)}.seg button.on{background:var(--g);color:#fff}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .dh{font-size:13px;font-weight:700;text-align:center;color:var(--mute);padding:4px 0}
 .cal .dc{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:86px;padding:4px;font-size:12px;overflow:hidden}.cal .dc.out{visibility:hidden}.cal .dc.td{border:2px solid var(--gold)}
@@ -153,11 +168,12 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
   <div class="brand"><img src="logo-seal-white.svg" alt="شعار برنامج الاحتساب" width="64" height="64"><div>
   <h1>متابعة أعمال الاحتساب</h1>
   <p>جمهورية مالي</p></div></div>
-  <div class="topbar"><select id="yr" aria-label="الخطة"></select><span class="who" id="who"></span><button id="pushBtn" class="hide">🔔 تفعيل الإشعارات</button><span class="save" id="saveState"></span></div>
+  <div class="topbar"><select id="yr" aria-label="الخطة"></select><span class="who" id="who"></span><button id="langBtn" type="button" title="Français / العربية">FR</button><button id="pushBtn" class="hide">🔔 تفعيل الإشعارات</button><span class="save" id="saveState"></span></div>
   <nav role="tablist">
     <button role="tab" data-v="dash" aria-selected="true">لوحة المتابعة</button>
     <button role="tab" data-v="plan" aria-selected="false">مواعيد الخطة</button>
     <button role="tab" data-v="add" aria-selected="false">تسجيل نشاط</button>
+    <button role="tab" data-v="mine" aria-selected="false">أعمالي</button>
     <button role="tab" data-v="log" aria-selected="false">السجل</button>
     <button role="tab" data-v="rep" aria-selected="false">التقرير الشهري</button>
     <button role="tab" data-v="fin" aria-selected="false" class="mgr">المالية</button>
@@ -165,10 +181,19 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <button role="tab" data-v="rev" aria-selected="false" class="mgrx">المراجعة الشهرية</button>
     <button role="tab" data-v="rec" aria-selected="false" class="mgrx">السجلات</button>
     <button role="tab" data-v="perf" aria-selected="false" class="mgrx">الأداء والتدقيق</button>
-    <button role="tab" data-v="usr" aria-selected="false">المستخدمون</button>
-    <button role="tab" data-v="bak" aria-selected="false">النسخ الاحتياطي</button>
+    <button role="tab" data-v="usr" aria-selected="false" class="mgrx">المستخدمون</button>
+    <button role="tab" data-v="bak" aria-selected="false" class="mgrx">النسخ الاحتياطي</button>
   </nav>
 </header>
+<nav id="bnav" aria-label="التنقل السريع"><button data-v="dash"><span>🏠</span>الرئيسية</button><button data-v="plan"><span>📅</span>الخطة</button><button data-v="add" class="bplus"><span>+</span>تسجيل</button><button data-v="mine"><span>👤</span>أعمالي</button><button id="bMore" type="button"><span>☰</span>المزيد</button></nav>
+<div id="moreSheet" class="hide"><div class="sh" role="dialog" aria-label="كل الأقسام"><h3>كل الأقسام</h3><div id="moreGrid"></div><button class="b b2" id="moreClose" type="button">إغلاق</button></div></div>
+<div id="partBox" class="hide"><div class="sh" role="dialog" aria-label="سجل المشاركين">
+  <h3 id="pbTitle">سجل المشاركين</h3><p class="note" id="pbSub"></p>
+  <label>المشاركون: اسم في كل سطر، ويمكن إضافة الهاتف بعد شرطة (الاسم – الهاتف)<textarea id="pbList" placeholder="محمد كوليبالي – 70000000"></textarea></label>
+  <p class="note" id="pbCount"></p><div class="msg" id="pbMsg"></div>
+  <div class="filters"><button class="b" type="button" id="pbSave">حفظ</button><button class="b b2" type="button" id="pbCert">🎓 شهادات الحضور PDF</button><button class="b b2" type="button" id="pbCsv">تنزيل القائمة</button><button class="b b2" type="button" id="pbClose">إغلاق</button></div>
+  <p class="note">الأرقام لا تظهر في الشهادات ولا في أي تقرير؛ يراها المشرف والرائد والإداري ومن سجّل النشاط فقط.</p>
+</div></div>
 <div id="viewer"><button class="vb" id="vClose">إغلاق</button><img id="vImg" alt="صورة النشاط"></div>
 <main>
   <section class="view on" id="v-dash">
@@ -417,11 +442,25 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <pre id="rvText"></pre>
   </section>
 
+  <section class="view" id="v-mine">
+    <h2>أعمالي</h2>
+    <p class="note" id="mWho"></p>
+    <div class="stats" id="mStats" style="margin-bottom:16px"></div>
+    <h3>مهامي القادمة</h3><div class="list" id="mTasks"></div>
+    <h3 style="margin-top:18px">مردود يحتاج تعديلاً</h3><div id="mRej"></div>
+    <h3 style="margin-top:18px">بانتظار الاعتماد</h3><div id="mPend"></div>
+    <h3 style="margin-top:18px">آخر ما سجّلتُ</h3><div id="mLast"></div>
+  </section>
   <section class="view" id="v-perf">
     <h2>الأداء والجودة</h2>
     <div class="filters"><select id="pp"></select></div>
     <div class="stats" id="qStats" style="margin-bottom:16px"></div>
-    <div class="grid2"><div><h3>أداء المنفذين</h3><div id="pByU"></div></div><div><h3>التغطية الجغرافية</h3><div id="pByR"></div></div></div>
+    <h3>الاتجاه الشهري</h3>
+    <div class="filters"><select id="trK" aria-label="المؤشر"></select></div>
+    <div class="lg" id="trLg"></div><div class="trend" id="trend"></div>
+    <p class="note">يُحسب من الأنشطة المعتمدة. الخط المتقطع حصة الشهر من مستهدف الخطة المختارة.</p>
+    <h3 style="margin-top:18px">مقارنة السنوات</h3><div id="yrCmp" style="overflow-x:auto"></div>
+    <div class="grid2" style="margin-top:18px"><div><h3>أداء المنفذين</h3><div id="pByU"></div></div><div><h3>التغطية الجغرافية</h3><div id="pByR"></div></div></div>
     <h2 style="margin-top:24px">سجل التدقيق</h2>
     <p class="note">كل إنشاء وتعديل وحذف واعتماد ورد وتأجيل وإقفال، مع اسم من قام به ووقته.</p>
     <div class="filters"><button class="b b2" id="auBtn">عرض آخر 150 عملية</button></div>
@@ -480,7 +519,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 13 — ديسمبر 2026م</p>
+    <p class="note">الإصدار 14 — ديسمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -519,7 +558,7 @@ const REGT = ['lec','sem','wom','crs','uni','camp','adv','field','vis','off','pa
 const EVID = ['lec','sem','crs','wom','camp'];                                                         // تحتاج توثيقاً للاعتماد
 const TITLED = ['lec','sem','wom','crs','camp','vis','off','part','khut','less','art','radio','read'];   // تحتاج عنواناً
 const STN = {pending:'بانتظار الاعتماد', approved:'معتمد', rejected:'مردود'};
-const ACTN = {create:'إنشاء', update:'تعديل', delete:'حذف', approve:'اعتماد', reject:'رد', submit:'رفع تقرير', return:'إعادة تقرير', lock:'اعتماد تقرير وإقفال شهر', unlock:'فتح شهر', postpone:'تأجيل موعد', cancel:'إلغاء موعد', restore:'استعادة موعد', budget:'تعديل الموازنة', review:'مراجعة شهرية', planok:'اعتماد خطة شهر', planedit:'تعديل موعد في الخطة', plandel:'حذف موعد من الخطة', targets:'تعديل المستهدفات', newyear:'إنشاء خطة سنة', conadd:'إضافة شخصية', conedit:'تعديل شخصية', condel:'حذف شخصية', visit:'زيارة شخصية', voladd:'إضافة متطوع', voledit:'تعديل متطوع', voldel:'حذف متطوع'};
+const ACTN = {create:'إنشاء', update:'تعديل', delete:'حذف', approve:'اعتماد', reject:'رد', submit:'رفع تقرير', return:'إعادة تقرير', lock:'اعتماد تقرير وإقفال شهر', unlock:'فتح شهر', postpone:'تأجيل موعد', cancel:'إلغاء موعد', restore:'استعادة موعد', budget:'تعديل الموازنة', assign:'تكليف بموعد', parts:'تحديث سجل المشاركين', review:'مراجعة شهرية', planok:'اعتماد خطة شهر', planedit:'تعديل موعد في الخطة', plandel:'حذف موعد من الخطة', targets:'تعديل المستهدفات', newyear:'إنشاء خطة سنة', conadd:'إضافة شخصية', conedit:'تعديل شخصية', condel:'حذف شخصية', visit:'زيارة شخصية', voladd:'إضافة متطوع', voledit:'تعديل متطوع', voldel:'حذف متطوع'};
 const LINES = {lead:'مكافأة الرائد', sec:'مكافأة السكرتير', lec:'المحاضرات', sem:'الندوات', wom:'الحسبة النسائية', crsC:'دورات العاصمة', crsR:'دورات الأقاليم', uni:'جامعة التعاون', camp:'الحملات', radio:'البرنامج الإذاعي', leaf:'المطويات', pages:'رصيد الصفحات', other:'أخرى'};
 const DEFLINE = {lec:'lec', sem:'sem', wom:'wom', crs:'crsC', uni:'uni', camp:'camp', radio:'radio', leaf:'leaf'};
 const P = (d,k,t,p) => ({id:k+d, d, k, t, p});
@@ -612,6 +651,8 @@ const mStart = m => new Date(+m.slice(0,4), +m.slice(5) - 1, 1);
 const frac = () => { const ms = Y().months, s = mStart(ms[0]), e = new Date(+ms.at(-1).slice(0,4), +ms.at(-1).slice(5), 1); return Math.max(0, Math.min(1, (Date.now() - s) / (e - s))); };
 const fmtD = d => { const [y,m,dd] = d.split('-'); return `${+dd} ${MONTHS[+m-1]}`; };
 const mName = m => MONTHS[+m.slice(5)-1] + ' ' + m.slice(0,4);
+const PREPN = {'':'لم يبدأ', prep:'قيد التجهيز', ready:'جاهز'};
+function prepOf(p){ return ((MST[pd(p).slice(0,7)] || {}).prep || {})[p.id] || {}; }
 const ST = {done:'منفذ', wait:'بانتظار الاعتماد', late:'متأخر', todo:'قادم', post:'مؤجل', cancel:'ملغى'};
 let HF = null;
 try { HF = new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn', {day:'numeric', month:'long', year:'numeric'}); if (!/14\d\d/.test(HF.format(new Date()))) HF = null; } catch(e) { HF = null; }
@@ -623,7 +664,7 @@ const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 
 // --- sync ---
 function saveState(msg){ $('#saveState').textContent = msg; }
-let fs = null, user = null, col = null;
+let fs = null, user = null, col = null; var STARTHOME = false;
 const myRole = () => !user ? 'admin' : user.email === OWNER ? 'admin' : (USERS[user.email] && USERS[user.email].role) || 'volunteer';
 const isAdmin = () => myRole() === 'admin';
 const isMgr = () => ['admin','leader','manager'].includes(myRole());
@@ -640,6 +681,9 @@ function applyRole(){
   document.querySelectorAll('#fType option[value=exp], #lt option[value=exp]').forEach(o => { o.hidden = !isFin(); o.disabled = !isFin(); });
   $('#storage').classList.toggle('hide', !isAdmin());
   if (!isFin() && $('#v-fin').classList.contains('on')) show('dash');
+  const cv = document.querySelector('.view.on'), cb = cv && document.querySelector(`header nav button[data-v="${cv.id.slice(2)}"]`);
+  if (cb && cb.classList.contains('hide')) show(homeView());
+  if (STARTHOME && user && USERS[user.email]) { STARTHOME = false; if (myRole() === 'volunteer') show('mine'); }
   if (user) $('#who').innerHTML = esc(who(user.email)) + ' · ' + ROLES[myRole()] + '<button id="out">خروج</button>';
   if (user) $('#out').onclick = () => firebase.auth().signOut();
 }
@@ -754,11 +798,12 @@ function evRow(p){
   const xs = x ? `<div class="p"><span class="tag ${x.act === 'cancel' ? 'cancel' : 'post'}">${x.act === 'cancel' ? 'أُلغي' : 'أُجّل من ' + fmtD(p.d)}</span> السبب: ${esc(x.why)} <span class="note">(${esc(who(x.by))})</span></div>` : '';
   const btns = [];
   if (!['done','wait','cancel'].includes(st)) btns.push(`<button class="b b2" data-pid="${p.id}">تسجيل التنفيذ</button>`);
+  if (canApprove() && !['done','wait','cancel'].includes(st)) btns.push(`<button class="b b2" data-pas="${p.id}">👤 تكليف</button>`);
   if (canApprove() && !['done','wait'].includes(st)) {
     if (!x) btns.push(`<button class="b b2" data-pxp="${p.id}">تأجيل</button><button class="del" data-pxc="${p.id}">إلغاء</button><button class="b b2" data-pe="${p.id}">تعديل</button>`);
     else btns.push(`<button class="b b2" data-pxr="${p.id}">استعادة الموعد الأصلي</button>`);
   }
-  return `<div class="ev"><time>${fmtD(d)}<span class="h">${esc(hij(d))}</span></time><div><span class="tag ${st}">${ST[st]}</span><span class="tag">${esc(tName(p.k))}</span><div class="t">${esc(p.t)}</div><div class="p">${esc(p.p)}</div>${xs}</div>
+  return `<div class="ev"><time>${fmtD(d)}<span class="h">${esc(hij(d))}</span></time><div><span class="tag ${st}">${ST[st]}</span><span class="tag">${esc(tName(p.k))}</span><div class="t">${esc(p.t)}</div><div class="p">${esc(p.p)}</div>${prepOf(p).who ? `<div class="p">👤 المسؤول: <b>${esc(who(prepOf(p).who))}</b>${prepOf(p).st ? ' · ' + PREPN[prepOf(p).st] : ''}</div>` : ''}${xs}</div>
    <div class="act">${btns.join('')}</div></div>`;
 }
 function next(){
@@ -781,6 +826,131 @@ function planList(){
   calendar();
 }
 
+
+// --- role-based navigation: bottom bar & "more" sheet ---
+function moreSheet(){
+  const vis = [...document.querySelectorAll('header nav[role=tablist] button[data-v]')].filter(b => !b.classList.contains('hide'));
+  $('#moreGrid').innerHTML = vis.map(b => `<button type="button" data-v="${b.dataset.v}" aria-selected="${b.getAttribute('aria-selected')}">${esc(b.textContent)}</button>`).join('');
+  $('#moreSheet').classList.remove('hide');
+}
+$('#bMore').addEventListener('click', moreSheet);
+$('#moreClose').addEventListener('click', () => $('#moreSheet').classList.add('hide'));
+$('#moreSheet').addEventListener('click', ev => { if (ev.target.id === 'moreSheet' || ev.target.closest('[data-v]')) $('#moreSheet').classList.add('hide'); });
+const homeView = () => myRole() === 'volunteer' ? 'mine' : 'dash';
+
+// --- my work ---
+const ME = () => user ? user.email : '';
+const isMine = e => !e.imp && (user ? ((e.byu || []).includes(user.email) || e.by_user === user.email) : !e.by_user || e.by_user === '');
+function mine(){
+  if (!$('#v-mine')) return;
+  const m = today.slice(0,7), l = S.entries.filter(e => isMine(e) && e.k !== 'exp').sort((a,b) => b.d.localeCompare(a.d)), lm = l.filter(e => String(e.d).startsWith(m));
+  $('#mWho').textContent = user ? `${who(user.email)} · ${ROLES[myRole()]}` : 'الوضع المحلي: تُعرض الأنشطة غير المنسوبة لأحد.';
+  const tasks = ALLPLAN.filter(p => (user ? prepOf(p).who === user.email : !!prepOf(p).who) && !['done','wait','cancel'].includes(STM[p.id])).sort((a,b) => pd(a).localeCompare(pd(b)));
+  const rej = l.filter(e => stOf(e) === 'rejected'), pend = l.filter(e => stOf(e) === 'pending');
+  $('#mStats').innerHTML = [['معتمد هذا الشهر', lm.filter(isOK).length], ['بانتظار الاعتماد', pend.length], ['مردود', rej.length], ['مهام قادمة', tasks.length], [`أنشطتي في ${Y().label.replace('خطة ','')}`, l.filter(e => isOK(e) && inY(e)).length]]
+    .map(i => `<div class="stat"><small>${i[0]}</small><strong>${i[1]}</strong></div>`).join('');
+  $('#mTasks').innerHTML = tasks.length ? tasks.map(evRow).join('') : '<div class="empty">لا مواعيد مكلَّف بها الآن. يكلّفك المشرف أو الرائد من «مواعيد الخطة» أو المراجعة الشهرية.</div>';
+  const list = a => a.length ? '<div class="list">' + a.map(entCard).join('') + '</div>' : '<div class="empty">لا شيء.</div>';
+  $('#mRej').innerHTML = list(rej); $('#mPend').innerHTML = list(pend); $('#mLast').innerHTML = list(l.filter(isOK).slice(0, 8));
+}
+
+// --- assign a person to a plan item (stored in months/{m}.prep, used by reminders) ---
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-pas]'); if (!b) return;
+  const pl = ALLPLAN.find(q => q.id === b.dataset.pas); if (!pl) return;
+  const us = [...new Set([OWNER, ...Object.keys(USERS)])], cur = prepOf(pl).who || '';
+  const sel = document.createElement('select'); sel.setAttribute('aria-label', 'المسؤول عن الموعد'); sel.style.maxWidth = '220px';
+  sel.innerHTML = `<option value="">— بلا مسؤول —</option>` + us.map(u => `<option value="${esc(u)}" ${u === cur ? 'selected' : ''}>${esc(who(u))}</option>`).join('');
+  b.replaceWith(sel); sel.focus();
+  sel.addEventListener('change', () => assignSave(pl, sel.value));
+});
+async function assignSave(pl, w){
+  const m = pd(pl).slice(0,7), cur = prepOf(pl), o = {who: w, st: cur.st || '', note: cur.note || '', d: pd(pl), t: pl.t || '', k: pl.k || '', p: pl.p || ''};
+  if (!fs) { MST[m] = MST[m] || {}; MST[m].prep = Object.assign({}, MST[m].prep, {[pl.id]: o}); renderAll(); return; }
+  try { await fs.collection('months').doc(m).set({prep: {[pl.id]: o}}, {merge: true}); audit('assign', {id: pl.id, d: pd(pl), k: pl.k, t: pl.t}, w ? 'تكليف ' + who(w) : 'إلغاء التكليف'); saveState('حُفظ التكليف ✓'); }
+  catch(x) { saveState('تعذّر التكليف: ' + (x.code === 'permission-denied' ? 'لا صلاحية (أو الشهر معتمد)' : (x.code || ''))); renderAll(); }
+}
+
+// --- monthly trend & year comparison (approved entries) ---
+const PEOPLEK = ['newm','recr','exp'];
+function yearSums(y, k){
+  const r = Array(12).fill(0);
+  S.entries.forEach(e => { if (!isOK(e) || String(e.d).slice(0,4) !== y) return; if (k === 'all' ? PEOPLEK.includes(e.k) : e.k !== k) return; r[+String(e.d).slice(5,7) - 1] += +e.n || 1; });
+  return r;
+}
+function trend(){
+  if (!$('#trK')) return;
+  const sel = $('#trK'), cur = sel.value || 'all';
+  sel.innerHTML = '<option value="all">كل الأنشطة</option>' + TYPES.filter(t => !PEOPLEK.includes(t[0])).map(t => `<option value="${t[0]}">${esc(t[1])}</option>`).join('') + '<option value="newm">أعضاء جدد</option><option value="recr">مستقطبون</option>';
+  sel.value = cur; const k = sel.value;
+  const ys = Object.keys(YEARS).sort().slice(-2), data = ys.map(y => yearSums(y, k)), col = ['var(--c1)','var(--c2)'];
+  const tgt = k !== 'all' && Y().targets && Y().targets[k] ? Y().targets[k] / 12 : 0;
+  const max = Math.max(1, tgt, ...data.flat()), W = innerWidth < 700 ? 400 : 720, H = innerWidth < 700 ? 240 : 260, L = 34, B = 30, T = 18, gw = (W - L - 8) / 12, bw = Math.max(4, Math.min(22, (gw - 6) / ys.length - 2));
+  const yv = v => T + (H - T - B) * (1 - v / max), step = Math.max(1, Math.ceil(max / 4));
+  let g = '';
+  for (let v = 0; v <= max; v += step) g += `<line x1="${L}" x2="${W - 4}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${yv(v) + 4}" font-size="11" text-anchor="end" fill="var(--mute)">${v}</text>`;
+  MONTHS.forEach((mn, i) => {
+    const x0 = W - 8 - (i + 1) * gw + (gw - bw * ys.length - 2 * (ys.length - 1)) / 2;   // RTL: January on the right
+    ys.forEach((y, j) => { const v = data[j][i], x = x0 + (ys.length - 1 - j) * (bw + 2), h = (H - T - B) * v / max;
+      if (v > 0) g += `<path class="bar" d="M${x},${H - B} v${-(h - 4)} q0,-4 4,-4 h${bw - 8} q4,0 4,4 v${h - 4} z" fill="${col[j]}"><title>${mn} ${y}: ${v}</title></path>`;
+      if (v > 0 && v === Math.max(...data[j])) g += `<text x="${x + bw / 2}" y="${H - B - h - 4}" font-size="11" text-anchor="middle" fill="var(--ink)">${v}</text>`; });
+    g += `<text x="${W - 8 - (i + .5) * gw}" y="${H - 10}" font-size="${W < 500 ? 10 : 11}" text-anchor="middle" fill="var(--mute)">${mn.slice(0, 3)}</text>`;
+  });
+  g += `<line x1="${L}" x2="${W - 4}" y1="${H - B}" y2="${H - B}" stroke="var(--mute)" stroke-width="1"/>`;
+  if (tgt) g += `<line x1="${L}" x2="${W - 4}" y1="${yv(tgt)}" y2="${yv(tgt)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"><title>حصة الشهر من مستهدف ${esc(Y().label)}: ${Math.round(tgt * 10) / 10}</title></line>`;
+  $('#trend').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="الإنجاز الشهري: ${esc(ys.join(' و'))}">${g}</svg>`;
+  $('#trLg').innerHTML = ys.map((y, j) => `<span><i style="background:${col[j]}"></i>${y}: ${data[j].reduce((a,b) => a + b, 0)}</span>`).join('') + (tgt ? '<span><i style="background:var(--red);height:3px"></i>حصة الشهر من المستهدف</span>' : '');
+  const ks = TYPES.map(t => t[0]).filter(x => x !== 'exp' && ys.some(y => (YEARS[y].targets || {})[x] || yearSums(y, x).some(Boolean)));
+  $('#yrCmp').innerHTML = `<table><tr><th>البند</th>${ys.map(y => `<th>${y} منجز</th><th>${y} مستهدف</th>`).join('')}</tr>${ks.map(x => `<tr><td>${esc(tName(x))}</td>${ys.map(y => { const d = yearSums(y, x).reduce((a,b) => a + b, 0), t = (YEARS[y].targets || {})[x];
+    return `<td class="n">${d}</td><td class="n">${t ? t + ` <span class="note">(${Math.round(d / t * 100)}%)</span>` : '—'}</td>`; }).join('')}</tr>`).join('')}</table>`;
+}
+$('#trK').addEventListener('change', trend);
+
+// --- participants register & certificates ---
+let PBE = null, PBL = [];
+const LPARTS = () => { try { return JSON.parse(localStorage.getItem('ih_parts') || '{}'); } catch(x) { return {}; } };
+const parseParts = t => t.split('\n').map(x => x.trim()).filter(Boolean).map(x => { const m = x.split(/\s+[–\-]\s+|\t|،\s*(?=[\d+])/); return {n: m[0].trim().slice(0, 80), ph: (m[1] || '').trim().slice(0, 30)}; }).filter(x => x.n);
+async function openParts(id){
+  const e = S.entries.find(x => x.id === id); if (!e) return; PBE = e; PBL = [];
+  $('#pbTitle').textContent = `سجل المشاركين: ${tName(e.k)}`; $('#pbSub').textContent = `${e.t || ''} — ${e.p || ''} — ${fmtD(e.d)} ${e.d.slice(0,4)}`;
+  $('#pbList').value = ''; $('#pbMsg').classList.remove('show'); $('#partBox').classList.remove('hide'); $('#pbCount').textContent = 'جارٍ التحميل…';
+  try { if (fs) { const d = await fs.collection('parts').doc(id).get(); PBL = d.exists ? (d.data().list || []) : []; } else PBL = LPARTS()[id] || []; } catch(x) { PBL = []; }
+  $('#pbList').value = PBL.map(x => x.n + (x.ph ? ' – ' + x.ph : '')).join('\n'); pbCount();
+}
+const pbCount = () => { const n = parseParts($('#pbList').value).length; $('#pbCount').textContent = `عدد المشاركين: ${n}${PBE && +PBE.a ? ` · عدد الحاضرين المسجل في النشاط: ${PBE.a}` : ''}`; };
+$('#pbList').addEventListener('input', pbCount);
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-parts]'); if (b) openParts(b.dataset.parts); });
+$('#pbClose').addEventListener('click', () => $('#partBox').classList.add('hide'));
+$('#pbSave').addEventListener('click', async () => {
+  const msg = t => { $('#pbMsg').textContent = t; $('#pbMsg').classList.add('show'); };
+  const list = parseParts($('#pbList').value).slice(0, 500); PBL = list;
+  if (!fs) { const o = LPARTS(); o[PBE.id] = list; localStorage.setItem('ih_parts', JSON.stringify(o)); return msg(`حُفظت القائمة (${list.length}) ✓`); }
+  try { await fs.collection('parts').doc(PBE.id).set({eid: PBE.id, list, by: user.email, owner: PBE.by_user || user.email, at: today});
+    audit('parts', PBE, 'عدد المشاركين: ' + list.length);
+    if (!+PBE.a && list.length && canEdit(PBE)) { const n = Object.assign({}, PBE, {a: list.length}); S.entries = S.entries.map(x => x.id === n.id ? n : x); PBE = n; fsSave(n); renderAll(); }
+    msg(`حُفظت القائمة (${list.length}) ✓`); }
+  catch(x) { msg('تعذّر الحفظ: ' + (x.code === 'permission-denied' ? 'لا صلاحية' : (x.code || ''))); }
+});
+$('#pbCsv').addEventListener('click', () => {
+  const l = parseParts($('#pbList').value); if (!l.length) return;
+  const csv = '﻿م,الاسم,الهاتف\n' + l.map((x, i) => `${i + 1},"${x.n.replace(/"/g, '""')}","${x.ph}"`).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = `المشاركون_${(PBE.t || tName(PBE.k)).slice(0, 40)}_${PBE.d}.csv`; a.click();
+});
+$('#pbCert').addEventListener('click', () => {
+  const l = parseParts($('#pbList').value), e = PBE; if (!l.length) { $('#pbMsg').textContent = 'أضف أسماء المشاركين أولاً.'; $('#pbMsg').classList.add('show'); return; }
+  const kind = {crs:'الدورة التدريبية', sem:'الندوة', wom:'لقاء الحسبة النسائية', lec:'المحاضرة'}[e.k] || tName(e.k);
+  const pages = l.map(x => `<section class="cert"><div class="in"><img src="${LOGO}" alt=""><div class="h">شهادة حضور</div>
+    <p>يشهد برنامج الاحتساب في جمهورية مالي بأنّ</p><div class="nm">${esc(x.n)}</div>
+    <p>قد ${e.k === 'wom' ? 'حضرت' : 'حضر'} ${kind}${e.t ? ` بعنوان «${esc(e.t)}»` : ''}</p><p>${e.k === 'lec' ? 'الملقاة' : e.k === 'wom' ? 'المنعقد' : 'المنعقدة'} في ${esc(e.p || e.reg || 'مالي')} بتاريخ ${esc(fmtD(e.d))} ${e.d.slice(0,4)}م، الموافق ${esc(hij(e.d))}</p>
+    <p class="dua">نسأل الله أن ينفع به، وأن يجعله من الذين يدعون إلى الخير ويأمرون بالمعروف وينهون عن المنكر.</p>
+    <div class="sg"><div>مسؤول الحسبة<br><span>.............................</span></div><div>الختم</div></div></div></section>`).join('');
+  const html = `<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شهادات الحضور</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Amiri,"Traditional Arabic",serif;color:#1b2b1d}
+    .cert{width:297mm;height:210mm;box-sizing:border-box;padding:10mm;page-break-after:always;display:flex}.in{flex:1;border:3px solid #1b5e20;outline:1.5px solid #a87a06;outline-offset:-9px;text-align:center;padding:12mm 22mm;display:flex;flex-direction:column;justify-content:center;gap:2mm}
+    img{width:34mm;height:34mm;margin:0 auto}.h{font-size:36pt;font-weight:700;color:#1b5e20}p{font-size:17pt;margin:1mm 0;line-height:1.6}.nm{font-size:30pt;font-weight:700;color:#a87a06;margin:3mm 0;border-bottom:1px dotted #a87a06;display:inline-block;align-self:center;padding:0 12mm}
+    .dua{font-size:14pt;color:#555}.sg{display:flex;justify-content:space-between;margin-top:8mm;font-size:15pt}.sg span{color:#888}</style></head><body>${pages}</body></html>`;
+  const w = window.open('', '_blank'); if (!w) return; w.document.write(html); w.document.close(); w.focus(); setTimeout(() => w.print(), 700);
+});
+
 // --- monthly calendar ---
 let PV = 'list';
 const DAYS = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
@@ -802,7 +972,7 @@ function calendar(){
   for (let i = 0; i < off; i++) cells.push('<div class="dc out"></div>');
   for (let d = 1; d <= n; d++) {
     const ds = `${m}-${String(d).padStart(2,'0')}`, ps = plan.filter(p => pd(p) === ds), es = ents.filter(e => e.d === ds);
-    const chips = ps.map(p => { const st = STM[p.id] || 'todo', lbl = `${esc(tName(p.k))}${p.t ? ': ' + esc(p.t) : ''}${p.p ? ' – ' + esc(p.p) : ''}`, tip = `${ST[st]}${PX[p.id] ? ' · ' + esc(PX[p.id].why || '') : ''}`;
+    const chips = ps.map(p => { const st = STM[p.id] || 'todo', pw = prepOf(p).who, lbl = `${esc(tName(p.k))}${p.t ? ': ' + esc(p.t) : ''}${p.p ? ' – ' + esc(p.p) : ''}${pw ? ' · 👤 ' + esc(who(pw).split(' ')[0]) : ''}`, tip = `${ST[st]}${PX[p.id] ? ' · ' + esc(PX[p.id].why || '') : ''}`;
       return !['done','wait','cancel'].includes(st) ? `<button class="tag ${st}" data-pid="${p.id}" title="${tip} — اضغط لتسجيل التنفيذ">${lbl}</button>` : `<span class="tag ${st}" title="${tip}">${lbl}</span>`; }).join('');
     const ex = es.slice(0, 3).map(e => `<span class="ex">${stOf(e) === 'approved' ? '✓' : '⏳'} ${esc(tName(e.k))}${+e.n > 1 ? ' ×' + esc(e.n) : ''}${e.by ? '<span class="who"> – ' + esc(String(e.by).split('،')[0]) + '</span>' : ''}</span>`).join('') + (es.length > 3 ? `<span class="ex">و${es.length - 3} أخرى</span>` : '');
     cells.push(`<div class="dc${ds === today ? ' td' : ''}"><div class="dn">${d}</div>${chips}${ex}</div>`);
@@ -814,7 +984,7 @@ function calDoc(){
   for (let i = 0; i < off; i++) row.push('<td></td>');
   for (let d = 1; d <= n; d++) {
     const ds = `${m}-${String(d).padStart(2,'0')}`;
-    const it = plan.filter(p => pd(p) === ds).map(p => `• ${esc(tName(p.k))}${p.t ? ': ' + esc(p.t) : ''}${p.p ? ' – ' + esc(p.p) : ''} <i>(${ST[STM[p.id] || 'todo']})</i>`)
+    const it = plan.filter(p => pd(p) === ds).map(p => `• ${esc(tName(p.k))}${p.t ? ': ' + esc(p.t) : ''}${p.p ? ' – ' + esc(p.p) : ''}${prepOf(p).who ? ' – المسؤول: ' + esc(who(prepOf(p).who)) : ''} <i>(${ST[STM[p.id] || 'todo']})</i>`)
       .concat(ents.filter(e => e.d === ds).map(e => `◦ ${esc(tName(e.k))}${+e.n > 1 ? ' ×' + esc(e.n) : ''}`));
     row.push(`<td style="vertical-align:top;height:70pt;font-size:11pt"><b>${d}</b><br>${it.join('<br>')}</td>`);
     if (row.length === 7) { rows.push('<tr>' + row.join('') + '</tr>'); row = []; }
@@ -850,14 +1020,16 @@ function userOpts(){
   sel.innerHTML = '<option value="">كل المستخدمين</option>' + us.map(u => `<option value="${esc(u)}">${esc(who(u))}</option>`).join('');
   sel.value = us.includes(cur) ? cur : '';
 }
-function logList(){
-  const m = $('#lm').value, t = $('#lt').value, u = $('#lu').value, q = $('#lq').value.trim(), sf = $('#ls').value;
-  const l = S.entries.filter(e => (isFin() || e.k !== 'exp') && (!m || String(e.d).startsWith(m)) && (!t || e.k === t) && (!u || e.by_user === u || (e.byu || []).includes(u)) && (!sf || stOf(e) === sf) && (!q || ((e.t || '') + ' ' + (e.p || '') + ' ' + (e.reg || '')).includes(q))).sort((a,b) => b.d.localeCompare(a.d));
-  $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(e => { const url = safeUrl(e.u);
+const PARTK = ['crs','sem','wom','lec'];
+function entCard(e){ const url = safeUrl(e.u);
     return `<div class="ev"><time>${fmtD(e.d)}<span class="h">${e.d.slice(0,4)}</span></time>
     <div><span class="tag ${stOf(e)}">${STN[stOf(e)]}</span>${locked(monthOf(e)) ? '<span class="tag">🔒 شهر مقفل</span>' : ''}<span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 && isFin() ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(lineName(e.l)) : ''}</span>` : ''}
     <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.reg, e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${(e.vid || []).map(v => safeUrl(v.url) ? `<br><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name || 'فيديو')}</a>` : '').join('')}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}${stOf(e) === 'rejected' && e.rj ? `<br><span class="miss">سبب الرد: ${esc(e.rj)}</span>` : ''}${stOf(e) !== 'approved' && missing(e).length ? `<br><span class="miss">ينقصه: ${esc(missing(e).join('، '))}</span>` : ''}<br><span class="note">${e.imp ? 'مستورد من التقارير الشهرية' : 'سجّله: ' + esc(who(e.by_user))}${e.upd_by ? ' · آخر تعديل: ' + esc(who(e.upd_by)) + ' ' + esc(e.upd_at || '') : ''}${e.ap_by ? ' · اعتمده: ' + esc(who(e.ap_by)) + ' ' + esc(e.ap_at || '') : ''}</span></div></div>
-    <div class="act">${canApprove() && stOf(e) === 'pending' && !locked(monthOf(e)) ? (missing(e).length ? '' : `<button class="b" data-apv="${esc(e.id)}">اعتماد</button>`) + `<button class="b b2" data-rej="${esc(e.id)}">رد</button>` : ''}${canEdit(e) ? `<button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button>` : ''}</div></div>`; }).join('') + '</div>'
+    <div class="act">${canApprove() && stOf(e) === 'pending' && !locked(monthOf(e)) ? (missing(e).length ? '' : `<button class="b" data-apv="${esc(e.id)}">اعتماد</button>`) + `<button class="b b2" data-rej="${esc(e.id)}">رد</button>` : ''}${PARTK.includes(e.k) && (isMgr() || !user || e.by_user === user.email) ? `<button class="b b2" data-parts="${esc(e.id)}">👥 المشاركون</button>` : ''}${canEdit(e) ? `<button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button>` : ''}</div></div>`; }
+function logList(){
+  const m = $('#lm').value, t = $('#lt').value, u = $('#lu').value, q = $('#lq').value.trim(), sf = $('#ls').value;
+  const l = S.entries.filter(e => (isFin() || e.k !== 'exp') && (!m || String(e.d).startsWith(m)) && (!t || e.k === t) && (!u || e.by_user === u || (e.byu || []).includes(u)) && (!sf || stOf(e) === sf) && (!q || ((e.t || '') + ' ' + (e.p || '') + ' ' + (e.reg || '')).includes(q))).sort((a,b) => b.d.localeCompare(a.d));
+  $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(entCard).join('') + '</div>'
     : '<div class="empty">لا أنشطة مسجلة بهذه التصفية.</div>';
 }
 
@@ -1040,7 +1212,7 @@ function users(){
     const roleCell = adm && u !== OWNER && USERS[u] ? `<select data-urole="${esc(u)}">${Object.entries(ROLES).map(([k, n]) => `<option value="${k}" ${k === r ? 'selected' : ''}>${n}</option>`).join('')}</select>` : (r ? ROLES[r] : 'محذوف');
     return `<tr><td>${esc(who(u))}<br><span class="note" dir="ltr">${esc(u)}</span></td><td>${roleCell}</td><td class="n">${l.length}</td><td class="n">${last ? fmtD(last) + ' ' + last.slice(0,4) : '—'}</td>${adm ? `<td>${u !== OWNER && USERS[u] ? `<button class="del" data-udel="${esc(u)}">حذف</button>` : ''}</td>` : ''}</tr>`; }).join('')}</table>`;
 }
-function renderAll(){ computeStatus(); alerts(); ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); userOpts(); logList(); monthOpts($('#rm'), false); report(); finance(); review(); perf(); users(); contacts(); vols(); topics(); annual(); updPushBtn(); clearTimeout(PUBT); PUBT = setTimeout(() => pubWrite(false), 4000); if (!editing && $('#fByBox') && !$('#v-add').classList.contains('on')) drawBy(); }
+function renderAll(){ computeStatus(); alerts(); ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); userOpts(); logList(); monthOpts($('#rm'), false); report(); finance(); review(); perf(); trend(); mine(); users(); contacts(); vols(); topics(); annual(); updPushBtn(); clearTimeout(PUBT); PUBT = setTimeout(() => pubWrite(false), 4000); if (!editing && $('#fByBox') && !$('#v-add').classList.contains('on')) drawBy(); }
 
 function show(v){
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
@@ -1361,8 +1533,6 @@ $('#pxSave').addEventListener('click', async () => {
 // --- monthly review ---
 const nextM = m => { const y = +m.slice(0,4), mo = +m.slice(5); return mo === 12 ? `${y+1}-01` : `${y}-${String(mo+1).padStart(2,'0')}`; };
 const prevM = m => { const y = +m.slice(0,4), mo = +m.slice(5); return mo === 1 ? `${y-1}-12` : `${y}-${String(mo-1).padStart(2,'0')}`; };
-const PREPN = {'':'لم يبدأ', prep:'قيد التجهيز', ready:'جاهز'};
-const prepOf = p => ((MST[pd(p).slice(0,7)] || {}).prep || {})[p.id] || {};
 const yearOf = m => Object.values(YEARS).find(y => y.months.includes(m));
 function revData(m){
   const nm = nextM(m), y = yearOf(m);
@@ -1897,8 +2067,36 @@ $('#wordFin').addEventListener('click', () => { const d = finDoc(); saveWord(d.t
 $('#pdfFin').addEventListener('click', () => { const d = finDoc(); printDoc(d.title, d.body); });
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v === 'q') quickForm(); else if (document.getElementById('v-' + v)) show(v); });
 
-renderAll(); applyRole();
-const h = location.hash.slice(1); if (h === 'q') quickForm(); else if (document.getElementById('v-' + h)) show(h);
+
+// --- French interface for volunteers (text-level translation of the shared screens) ---
+const FR = {"لوحة المتابعة": "Tableau de bord", "مواعيد الخطة": "Calendrier du plan", "تسجيل نشاط": "Enregistrer une activité", "أعمالي": "Mes activités", "السجل": "Journal", "التقرير الشهري": "Rapport mensuel", "المالية": "Finances", "التقرير السنوي": "Rapport annuel", "المراجعة الشهرية": "Revue mensuelle", "السجلات": "Registres", "الأداء والتدقيق": "Performance et contrôle", "المستخدمون": "Utilisateurs", "النسخ الاحتياطي": "Sauvegarde", "الرئيسية": "Accueil", "الخطة": "Plan", "تسجيل": "Ajouter", "المزيد": "Plus", "كل الأقسام": "Toutes les sections", "إغلاق": "Fermer", "خروج": "Déconnexion", "متابعة أعمال الاحتساب": "Suivi des activités de Hisba", "جمهورية مالي": "République du Mali", "الدخول بحساب Google": "Se connecter avec Google", "سجّل الدخول بحساب Google المأذون له لترى البيانات وتحدّثها مباشرة على كل أجهزتك.": "Connectez-vous avec le compte Google autorisé pour voir et mettre à jour les données sur tous vos appareils.", "🔔 تفعيل الإشعارات": "🔔 Activer les notifications", "محفوظ في هذا الجهاز": "Enregistré sur cet appareil", "حُفظ واعتُمد ✓": "Enregistré et validé ✓", "مشرف": "Superviseur", "رائد": "Responsable", "إداري": "Administratif", "متطوع": "Bénévole", "تسجيل سريع": "Saisie rapide", "تعديل نشاط": "Modifier l’activité", "التاريخ": "Date", "نوع النشاط": "Type d’activité", "العنوان أو الموضوع": "Titre ou sujet", "الإقليم أو المنطقة": "Région ou cercle", "المكان (المسجد أو الحي)": "Lieu (mosquée ou quartier)", "العدد": "Nombre", "عدد الحاضرين": "Nombre de participants", "الصور (حتى 4)": "Photos (4 max.)", "📷 التقاط صورة": "📷 Prendre une photo", "🖼 اختيار من الجهاز": "🖼 Choisir sur l’appareil", "الصور تحتاج الدخول بحساب Google.": "Les photos exigent une connexion Google.", "ملاحظات": "Remarques", "حفظ النشاط": "Enregistrer", "إلغاء": "Annuler", "المنفذون": "Exécutants", "المتطوعون الحاضرون": "Bénévoles présents", "رابط آخر للتوثيق (اختياري)": "Autre lien de preuve (facultatif)", "الفيديو (حتى 2، يُحفظ في Google Drive)": "Vidéo (2 max., enregistrée sur Google Drive)", "🎥 تصوير فيديو": "🎥 Filmer", "📁 اختيار فيديو": "📁 Choisir une vidéo", "الشخصية أو الجهة (من سجل الشخصيات)": "Personnalité ou organisme (registre)", "مثال: الاحتساب في الإسلام": "Ex. : La Hisba en islam", "مثال: مسجد التقوى – جيليبوغو": "Ex. : Mosquée At-Taqwa – Djélibougou", "إلزامي للمحاضرات والندوات والدورات": "Obligatoire pour conférences, séminaires et formations", "نتائج، ملاحظات...": "Résultats, remarques…", "منفذون آخرون من خارج المستخدمين (اختياري)": "Autres exécutants (facultatif)", "رابط YouTube أو Facebook": "Lien YouTube ou Facebook", "اختر الإقليم أو المنطقة.": "Choisissez la région.", "اختر التاريخ.": "Choisissez la date.", "اكتب العنوان أو الموضوع.": "Écrivez le titre ou le sujet.", "حدّد المنفذين.": "Indiquez les exécutants.", "لا يُسجَّل نشاط بتاريخ لم يأتِ بعد.": "Une date future n’est pas permise.", "انتظر حتى يكتمل رفع الفيديو.": "Attendez la fin de l’envoi de la vidéo.", "هذا النشاط في شهر مقفل.": "Ce mois est clôturé.", "الرابط يجب أن يبدأ بـ https://": "Le lien doit commencer par https://", "جارٍ تجهيز الصور…": "Préparation des photos…", "— اختر —": "— Choisir —", "منفذ": "Réalisé", "بانتظار الاعتماد": "En attente de validation", "متأخر": "En retard", "قادم": "À venir", "مؤجل": "Reporté", "ملغى": "Annulé", "معتمد": "Validé", "مردود": "Refusé", "لم يبدأ": "Non commencé", "قيد التجهيز": "En préparation", "جاهز": "Prêt", "مهامي القادمة": "Mes prochaines tâches", "مردود يحتاج تعديلاً": "Refusé, à corriger", "آخر ما سجّلتُ": "Mes derniers enregistrements", "معتمد هذا الشهر": "Validé ce mois", "مهام قادمة": "Tâches à venir", "لا شيء.": "Rien.", "لا مواعيد مكلَّف بها الآن. يكلّفك المشرف أو الرائد من «مواعيد الخطة» أو المراجعة الشهرية.": "Aucune tâche assignée pour l’instant. Le superviseur ou le responsable vous en assigne depuis le calendrier ou la revue mensuelle.", "تسجيل التنفيذ": "Enregistrer la réalisation", "تعديل": "Modifier", "حذف": "Supprimer", "تأكيد الحذف؟": "Confirmer ?", "👥 المشاركون": "👥 Participants", "👤 تكليف": "👤 Assigner", "اعتماد": "Valider", "رد": "Refuser", "القائمة": "Liste", "التقويم الشهري": "Calendrier mensuel", "طباعة التقويم": "Imprimer le calendrier", "الاثنين": "Lundi", "الثلاثاء": "Mardi", "الأربعاء": "Mercredi", "الخميس": "Jeudi", "الجمعة": "Vendredi", "السبت": "Samedi", "الأحد": "Dimanche", "سجل المشاركين": "Liste des participants", "حفظ": "Enregistrer", "🎓 شهادات الحضور PDF": "🎓 Attestations PDF", "تنزيل القائمة": "Télécharger la liste", "محاضرة": "Conférence", "ندوة": "Séminaire", "لقاء الحسبة النسائية": "Rencontre Hisba féminine", "دورة تدريبية": "Formation", "حصة مادة الاحتساب بجامعة التعاون": "Cours de Hisba – Université At-Taâwun", "كتاب مقروء ملخَّص": "Livre lu et résumé", "حملة احتسابية": "Campagne", "نصيحة مباشرة": "Conseil direct", "نزول ميداني": "Sortie de terrain", "بلاغ ضد صفحة فاسدة": "Signalement d’une page nuisible", "برنامج إذاعي": "Émission radio", "إعادة بث خطبة أو محاضرة في إذاعة": "Rediffusion radio", "مطوية": "Dépliant", "منشور إلكتروني أو بطاقة توعوية": "Publication en ligne ou carte", "مقال": "Article", "مادة صوتية أو مرئية": "Audio ou vidéo", "زيارة أو لقاء بشخصية مؤثرة": "Visite à une personnalité", "تواصل مع جهة رسمية أو تطوعية": "Contact avec un organisme", "شراكة": "Partenariat", "خطبة جمعة احتسابية": "Sermon du vendredi", "درس علمي": "Cours", "لقاء مع المتطوعين": "Réunion des bénévoles", "اجتماع إداري": "Réunion administrative", "أعضاء جدد في المجموعات": "Nouveaux membres des groupes", "مستقطبون للعمل الاحتسابي": "Personnes recrutées", "مصروف إداري (مكافأة أو رصيد)": "Dépense administrative", "بماكو – البلدية الأولى": "Bamako – Commune I", "بماكو – البلدية الثانية": "Bamako – Commune II", "بماكو – البلدية الثالثة": "Bamako – Commune III", "بماكو – البلدية الرابعة": "Bamako – Commune IV", "بماكو – البلدية الخامسة": "Bamako – Commune V", "بماكو – البلدية السادسة": "Bamako – Commune VI", "كاتي": "Kati", "كوليكورو": "Koulikoro", "كاي": "Kayes", "سيكاسو": "Sikasso", "سيقو": "Ségou", "موبتي": "Mopti", "تمبكتو": "Tombouctou", "غاو": "Gao", "كيدال": "Kidal", "تاوديني": "Taoudéni", "ميناكا": "Ménaka", "نيورو": "Nioro", "كيتا": "Kita", "ديويلا": "Dioïla", "نارا": "Nara", "بوغوني": "Bougouni", "كوتيالا": "Koutiala", "سان": "San", "دوينتزا": "Douentza", "بندياغارا": "Bandiagara", "أخرى": "Autre"};
+const FRM = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+let LANG = (() => { try { return localStorage.getItem('ih_lang') || 'ar'; } catch(x) { return 'ar'; } })();
+function frText(t){
+  const k = t.trim(); if (!k) return null;
+  if (FR[k]) return t.replace(k, FR[k]);
+  const m = k.match(/^(.+?) (\d{4})$/); if (m && MONTHS.includes(m[1])) return t.replace(k, FRM[MONTHS.indexOf(m[1])] + ' ' + m[2]);
+  if (k.startsWith('خطة ') && /^خطة \d{4}م$/.test(k)) return t.replace(k, 'Plan ' + k.slice(4, 8));
+  return null;
+}
+function frNode(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { if (n.parentElement && /SCRIPT|STYLE|TEXTAREA/.test(n.parentElement.tagName)) continue; const r = frText(n.nodeValue); if (r !== null && r !== n.nodeValue) n.nodeValue = r; }
+  (root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : []).forEach(e => ['placeholder','aria-label','title'].forEach(a => { const v = e.getAttribute(a); if (v && FR[v.trim()]) e.setAttribute(a, FR[v.trim()]); }));
+}
+function applyLang(){
+  $('#langBtn').textContent = LANG === 'fr' ? 'عربي' : 'FR';
+  if (LANG !== 'fr') return;
+  document.documentElement.lang = 'fr'; document.documentElement.dir = 'ltr'; document.title = 'Suivi des activités de Hisba – Mali';
+  frNode(document.body);
+  new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') { const r = frText(m.target.nodeValue); if (r !== null && r !== m.target.nodeValue) m.target.nodeValue = r; }
+    else m.addedNodes.forEach(n => { if (n.nodeType === 3) { const r = frText(n.nodeValue); if (r !== null && r !== n.nodeValue) n.nodeValue = r; } else if (n.nodeType === 1) frNode(n); }); }))
+    .observe(document.body, {childList: true, subtree: true, characterData: true});
+}
+$('#langBtn').addEventListener('click', () => { try { localStorage.setItem('ih_lang', LANG === 'fr' ? 'ar' : 'fr'); } catch(x) {} location.reload(); });
+
+renderAll(); applyRole(); applyLang();
+const h = location.hash.slice(1); if (h === 'q') quickForm(); else if (document.getElementById('v-' + h)) show(h); else STARTHOME = true;
 saveState('');
 if (LIVE) startSync(); else saveState('وضع محلي: لم يُربط بقاعدة البيانات بعد');
 $('#exp').addEventListener('click', () => {
