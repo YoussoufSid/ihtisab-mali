@@ -31,7 +31,7 @@ h1,h2,h3{font-family:Amiri,serif;margin:0;line-height:1.2}
 header{background:var(--g);color:#fff;padding:18px max(4vw,16px) 0}
 header h1{font-size:clamp(26px,4vw,38px)}
 header p{margin:2px 0 12px;color:#d8e8d9;font-size:15px}
-nav{display:flex;gap:4px;overflow-x:auto}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,#000 92%,transparent);mask-image:linear-gradient(to left,#000 92%,transparent)}nav::-webkit-scrollbar{display:none}
 nav button{flex:none;background:transparent;color:#d8e8d9;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font:inherit;font-weight:500;cursor:pointer;min-height:44px}
 nav button[aria-selected=true]{background:var(--bg);color:var(--g2);font-weight:700}
 main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 60px}
@@ -121,6 +121,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
 .alert.w{border-inline-start-color:var(--gold)}.alert.r{border-inline-start-color:var(--red)}
 .alert button{min-height:34px;padding:4px 12px}
 .miss{color:var(--red);font-size:13px}
+#usrTable{overflow-x:auto}#usrTable td{overflow-wrap:anywhere}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:transparent;padding:8px 16px;font:inherit;cursor:pointer;color:var(--ink)}.seg button.on{background:var(--g);color:#fff}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .dh{font-size:13px;font-weight:700;text-align:center;color:var(--mute);padding:4px 0}
 .cal .dc{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:86px;padding:4px;font-size:12px;overflow:hidden}.cal .dc.out{visibility:hidden}.cal .dc.td{border:2px solid var(--gold)}
@@ -855,7 +856,7 @@ function logList(){
   $('#logList').innerHTML = l.length ? '<div class="list">' + l.map(e => { const url = safeUrl(e.u);
     return `<div class="ev"><time>${fmtD(e.d)}<span class="h">${e.d.slice(0,4)}</span></time>
     <div><span class="tag ${stOf(e)}">${STN[stOf(e)]}</span>${locked(monthOf(e)) ? '<span class="tag">🔒 شهر مقفل</span>' : ''}<span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 && isFin() ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(lineName(e.l)) : ''}</span>` : ''}
-    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.reg, e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${(e.vid || []).map(v => safeUrl(v.url) ? `<br><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name || 'فيديو')}</a>` : '').join('')}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}${stOf(e) === 'rejected' && e.rj ? `<br><span class="miss">سبب الرد: ${esc(e.rj)}</span>` : ''}${stOf(e) !== 'approved' && missing(e).length ? `<br><span class="miss">ينقصه: ${esc(missing(e).join('، '))}</span>` : ''}<br><span class="note">سجّله: ${esc(who(e.by_user))}${e.upd_by ? ' · آخر تعديل: ' + esc(who(e.upd_by)) + ' ' + esc(e.upd_at || '') : ''}${e.ap_by ? ' · اعتمده: ' + esc(who(e.ap_by)) + ' ' + esc(e.ap_at || '') : ''}</span></div></div>
+    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.reg, e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${(e.vid || []).map(v => safeUrl(v.url) ? `<br><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name || 'فيديو')}</a>` : '').join('')}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}${stOf(e) === 'rejected' && e.rj ? `<br><span class="miss">سبب الرد: ${esc(e.rj)}</span>` : ''}${stOf(e) !== 'approved' && missing(e).length ? `<br><span class="miss">ينقصه: ${esc(missing(e).join('، '))}</span>` : ''}<br><span class="note">${e.imp ? 'مستورد من التقارير الشهرية' : 'سجّله: ' + esc(who(e.by_user))}${e.upd_by ? ' · آخر تعديل: ' + esc(who(e.upd_by)) + ' ' + esc(e.upd_at || '') : ''}${e.ap_by ? ' · اعتمده: ' + esc(who(e.ap_by)) + ' ' + esc(e.ap_at || '') : ''}</span></div></div>
     <div class="act">${canApprove() && stOf(e) === 'pending' && !locked(monthOf(e)) ? (missing(e).length ? '' : `<button class="b" data-apv="${esc(e.id)}">اعتماد</button>`) + `<button class="b b2" data-rej="${esc(e.id)}">رد</button>` : ''}${canEdit(e) ? `<button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button>` : ''}</div></div>`; }).join('') + '</div>'
     : '<div class="empty">لا أنشطة مسجلة بهذه التصفية.</div>';
 }
@@ -950,7 +951,7 @@ function finData(){
   const keys = [...new Set([...Object.keys(B), ...yc.map(e => e.l || '')])];
   const lines = keys.map(k => { const ap = B[k] || 0, sp = costOf(pc.filter(e => (e.l || '') === k)), all = costOf(yc.filter(e => (e.l || '') === k)); return {k, name: k ? lineName(k) : 'بلا بند', ap, sp, rem: ap - all}; }).filter(x => x.ap || x.sp);
   const qs = qts() ? qts().map((pl, i) => ({n: QN[i], pl, sp: costOf(yc.filter(e => qOf(e) === i))})) : null;
-  const funded = AP.filter(e => inPer(e, per) && DEFLINE[e.k] && (B[DEFLINE[e.k]] || (e.k === 'crs' && B.crsR)) && !(+e.c > 0));
+  const funded = AP.filter(e => inPer(e, per) && DEFLINE[e.k] && (B[DEFLINE[e.k]] || (e.k === 'crs' && B.crsR)) && !(+e.c > 0) && !e.imp);
   return {per, pc: pc.sort((a,b) => a.d.localeCompare(b.d)), lines, qs, noLine: pc.filter(e => !e.l).length, funded, total: costOf(pc), approved: Object.values(B).reduce((a,b) => a + b, 0)};
 }
 function finance(){
@@ -1046,6 +1047,7 @@ function show(v){
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
   window.scrollTo(0, 0);
+  const nb = document.querySelector(`nav button[data-v="${v}"]`); if (nb && nb.scrollIntoView) nb.scrollIntoView({block:'nearest', inline:'center'});
 }
 // --- photos: compressed JPEG in Firestore collection "media", loaded on demand ---
 const MAXPH = 4, PHCACHE = {};
@@ -1781,7 +1783,7 @@ function alerts(){
   const A = [], soon = addDays(today, 7);
   if (user || !LIVE) {
     const up = ALLPLAN.filter(p => ['todo','post'].includes(STM[p.id]) && pd(p) >= today && pd(p) <= soon).sort((a,b) => pd(a).localeCompare(pd(b)));
-    up.forEach(p => A.push(['', `📅 ${fmtD(pd(p))}: ${tName(p.k)} – ${p.t}${p.p && p.p !== 'خلال الشهر' ? ' – ' + p.p : ''}`, `<button class="b b2" data-pid="${p.id}">تسجيل التنفيذ</button>`]));
+    up.forEach(p => A.push(['', `📅 ${fmtD(pd(p))}: ${p.t && p.t.startsWith(tName(p.k).split(' ')[0]) ? '' : tName(p.k) + ' – '}${p.t}${p.p && p.p !== 'خلال الشهر' ? ' – ' + p.p : ''}`, `<button class="b b2" data-pid="${p.id}">تسجيل التنفيذ</button>`]));
     const late = Y().plan.filter(p => STM[p.id] === 'late').length;
     if (late) A.push(['r', `⏰ ${cnt(late, 'موعد واحد', 'مواعيد')} في الخطة متأخرة بلا تنفيذ ولا تأجيل مسبَّب.`, `<button class="b b2" data-go="plan" data-ps="late">عرضها</button>`]);
     if (canApprove()) { const pe = S.entries.filter(e => stOf(e) === 'pending' && !locked(monthOf(e)));
@@ -1824,16 +1826,16 @@ function perf(){
   const avg = k => { const l = ok.filter(e => e.k === k && +e.a > 0); return l.length ? Math.round(l.reduce((a,e) => a + +e.a, 0) / l.length) : '—'; };
   const plan = Y().plan.filter(p => STM[p.id] !== 'cancel' && (per === 'all' || pd(p).startsWith(per)) && pd(p) <= today);
   const done = plan.filter(p => STM[p.id] === 'done').length;
-  const ev = ok.filter(e => EVID.includes(e.k)), evOK = ev.filter(e => !missing(e).length).length;
+  const ev = ok.filter(e => EVID.includes(e.k) && !e.imp), evOK = ev.filter(e => !missing(e).length).length;
   const att = ok.reduce((a,e) => a + (+e.a || 0), 0);
   const q = [['الالتزام بمواعيد الخطة', plan.length ? Math.round(done / plan.length * 100) + '%' : '—'], ['نسبة الاعتماد', all.length ? Math.round(ok.length / all.length * 100) + '%' : '—'],
     ['اكتمال التوثيق', ev.length ? Math.round(evOK / ev.length * 100) + '%' : '—'], ['إجمالي الحضور', att],
     ['متوسط حضور المحاضرة', avg('lec')], ['متوسط حضور الندوة', avg('sem')], ['متوسط حضور الدورة', avg('crs')]];
   if (isFin()) { const cost = costOf(AP.filter(e => inP(e))); q.push(['تكلفة المستفيد الواحد', att ? money(cost / att) : '—']); }
   $('#qStats').innerHTML = q.map(i => `<div class="stat"><small>${i[0]}</small><strong>${i[1]}</strong></div>`).join('');
-  const us = {}; all.forEach(e => { const ids = (e.byu && e.byu.length) ? e.byu : [e.by_user || '']; ids.forEach(u => { const o = us[u] = us[u] || {ok:0, pe:0, rj:0, a:0}; const s = stOf(e); if (s === 'approved') { o.ok++; o.a += +e.a || 0; } else if (s === 'pending') o.pe++; else o.rj++; }); });
+  const us = {}; all.forEach(e => { const ids = (e.byu && e.byu.length) ? e.byu : [e.imp ? '§imp' : (e.by_user || '')]; ids.forEach(u => { const o = us[u] = us[u] || {ok:0, pe:0, rj:0, a:0}; const s = stOf(e); if (s === 'approved') { o.ok++; o.a += +e.a || 0; } else if (s === 'pending') o.pe++; else o.rj++; }); });
   const ur = Object.entries(us).sort((a,b) => b[1].ok - a[1].ok);
-  $('#pByU').innerHTML = ur.length ? `<table><tr><th>المنفذ</th><th>معتمد</th><th>منتظر</th><th>مردود</th><th>الحضور</th></tr>${ur.map(([u, o]) => `<tr><td>${esc(who(u))}</td><td class="n">${o.ok}</td><td class="n">${o.pe}</td><td class="n">${o.rj}</td><td class="n">${o.a}</td></tr>`).join('')}</table>` : '<div class="empty">لا بيانات.</div>';
+  $('#pByU').innerHTML = ur.length ? `<table><tr><th>المنفذ</th><th>معتمد</th><th>منتظر</th><th>مردود</th><th>الحضور</th></tr>${ur.map(([u, o]) => `<tr><td>${u === '§imp' ? 'فريق الاحتساب (مستورد)' : esc(who(u))}</td><td class="n">${o.ok}</td><td class="n">${o.pe}</td><td class="n">${o.rj}</td><td class="n">${o.a}</td></tr>`).join('')}</table>` : '<div class="empty">لا بيانات.</div>';
   const rg = {}; ok.filter(e => e.reg).forEach(e => { const o = rg[e.reg] = rg[e.reg] || {n:0, a:0}; o.n += +e.n || 1; o.a += +e.a || 0; });
   const rr = Object.entries(rg).sort((a,b) => b[1].n - a[1].n);
   const none = REGIONS.filter(r => r !== 'أخرى' && !rg[r]);
