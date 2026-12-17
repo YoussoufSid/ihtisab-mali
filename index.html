@@ -122,6 +122,10 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
 .alert button{min-height:34px;padding:4px 12px}
 .miss{color:var(--red);font-size:13px}
 #usrTable{overflow-x:auto}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gal .im{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:13px;cursor:zoom-in}.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{padding:6px 8px;font-size:12.5px;line-height:1.5;flex:1}.gal .gb{display:flex;gap:4px;padding:0 6px 6px}.gal .gb button{flex:1;font:inherit;font-size:12px;padding:5px 2px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;color:var(--ink)}.gal .gb button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.rk td:first-child{font-size:18px;text-align:center}
 .pendw{background:#fff4d6;color:#7a5200;border-radius:8px 8px 0 0;padding:4px 10px;font-size:13px;margin-bottom:-4px}
 :root{--c1:light-dark(#2e7d32,#388e3c);--c2:light-dark(#b8860b,#c69526)}
 #bnav{display:none}
@@ -175,6 +179,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <button role="tab" data-v="plan" aria-selected="false">مواعيد الخطة</button>
     <button role="tab" data-v="add" aria-selected="false">تسجيل نشاط</button>
     <button role="tab" data-v="mine" aria-selected="false">أعمالي</button>
+    <button role="tab" data-v="gal" aria-selected="false">معرض الصور</button>
     <button role="tab" data-v="log" aria-selected="false">السجل</button>
     <button role="tab" data-v="rep" aria-selected="false">التقرير الشهري</button>
     <button role="tab" data-v="fin" aria-selected="false" class="mgr">المالية</button>
@@ -320,7 +325,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="filters"><select id="rm"></select><button class="b" id="copyRep">نسخ نص الواتساب</button><button class="b b2" id="wordRep">Word</button><button class="b b2" id="pdfRep">PDF / طباعة</button></div>
     <div class="stbar" id="repSt"></div>
     <div class="hij" id="repHij"></div>
-    <div id="repTable"></div>
+    <div id="repTable"></div><p class="note" id="repPics"></p>
     <h3 style="margin-top:20px">نص جاهز للإرسال</h3>
     <pre id="repText"></pre>
     <p class="note">التقرير يشمل الأنشطة المعتمدة فقط. يرفعه الرائد للاعتماد في موعد أقصاه 5 من الشهر التالي، ويعتمده المشرف فيُقفل الشهر.</p>
@@ -446,9 +451,16 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <pre id="rvText"></pre>
   </section>
 
+  <section class="view" id="v-gal">
+    <h2>معرض الصور</h2>
+    <div class="filters"><select id="gm" aria-label="الشهر"></select><select id="gk" aria-label="النوع"></select><select id="gr" aria-label="الإقليم"></select></div>
+    <p class="note" id="gNote"></p>
+    <div class="gal" id="gal"></div>
+    <div class="filters" style="justify-content:center;margin-top:12px"><button class="b b2 hide" type="button" id="gMore">عرض المزيد</button></div>
+  </section>
   <section class="view" id="v-mine">
     <h2>أعمالي</h2>
-    <p class="note" id="mWho"></p>
+    <p class="note" id="mWho"></p><div class="msg show hide" id="mRank" style="margin-bottom:12px"></div>
     <div class="stats" id="mStats" style="margin-bottom:16px"></div>
     <h3>مهامي القادمة</h3><div class="list" id="mTasks"></div>
     <h3 style="margin-top:18px">مردود يحتاج تعديلاً</h3><div id="mRej"></div>
@@ -464,6 +476,10 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="lg" id="trLg"></div><div class="trend" id="trend"></div>
     <p class="note">يُحسب من الأنشطة المعتمدة. الخط المتقطع حصة الشهر من مستهدف الخطة المختارة.</p>
     <h3 style="margin-top:18px">مقارنة السنوات</h3><div id="yrCmp" style="overflow-x:auto"></div>
+    <h3 style="margin-top:18px">تقدير المتطوعين</h3>
+    <div class="filters"><select id="vrM" aria-label="الشهر"></select><button class="b b2" type="button" id="vrTop">🎖 شهادات شكر للثلاثة الأوائل</button></div>
+    <div id="vrT" style="overflow-x:auto"></div>
+    <p class="note">الترتيب بعدد الأنشطة المعتمدة التي شارك فيها المتطوع منفذاً، ثم بمجموع الحضور. لا تدخل فيه الأنشطة المستوردة ولا المصروفات.</p>
     <div class="grid2" style="margin-top:18px"><div><h3>أداء المنفذين</h3><div id="pByU"></div></div><div><h3>التغطية الجغرافية</h3><div id="pByR"></div></div></div>
     <h2 style="margin-top:24px">سجل التدقيق</h2>
     <p class="note">كل إنشاء وتعديل وحذف واعتماد ورد وتأجيل وإقفال، مع اسم من قام به ووقته.</p>
@@ -523,7 +539,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 15 — ديسمبر 2026م</p>
+    <p class="note">الإصدار 16 — ديسمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -562,7 +578,7 @@ const REGT = ['lec','sem','wom','crs','uni','camp','adv','field','vis','off','pa
 const EVID = ['lec','sem','crs','wom','camp'];                                                         // تحتاج توثيقاً للاعتماد
 const TITLED = ['lec','sem','wom','crs','camp','vis','off','part','khut','less','art','radio','read'];   // تحتاج عنواناً
 const STN = {pending:'بانتظار الاعتماد', approved:'معتمد', rejected:'مردود'};
-const ACTN = {create:'إنشاء', update:'تعديل', delete:'حذف', approve:'اعتماد', reject:'رد', submit:'رفع تقرير', return:'إعادة تقرير', lock:'اعتماد تقرير وإقفال شهر', unlock:'فتح شهر', postpone:'تأجيل موعد', cancel:'إلغاء موعد', restore:'استعادة موعد', budget:'تعديل الموازنة', regopen:'فتح رابط تسجيل الحضور', assign:'تكليف بموعد', parts:'تحديث سجل المشاركين', review:'مراجعة شهرية', planok:'اعتماد خطة شهر', planedit:'تعديل موعد في الخطة', plandel:'حذف موعد من الخطة', targets:'تعديل المستهدفات', newyear:'إنشاء خطة سنة', conadd:'إضافة شخصية', conedit:'تعديل شخصية', condel:'حذف شخصية', visit:'زيارة شخصية', voladd:'إضافة متطوع', voledit:'تعديل متطوع', voldel:'حذف متطوع'};
+const ACTN = {create:'إنشاء', update:'تعديل', delete:'حذف', approve:'اعتماد', reject:'رد', submit:'رفع تقرير', return:'إعادة تقرير', lock:'اعتماد تقرير وإقفال شهر', unlock:'فتح شهر', postpone:'تأجيل موعد', cancel:'إلغاء موعد', restore:'استعادة موعد', budget:'تعديل الموازنة', pubphoto:'صور الصفحة العامة', regopen:'فتح رابط تسجيل الحضور', assign:'تكليف بموعد', parts:'تحديث سجل المشاركين', review:'مراجعة شهرية', planok:'اعتماد خطة شهر', planedit:'تعديل موعد في الخطة', plandel:'حذف موعد من الخطة', targets:'تعديل المستهدفات', newyear:'إنشاء خطة سنة', conadd:'إضافة شخصية', conedit:'تعديل شخصية', condel:'حذف شخصية', visit:'زيارة شخصية', voladd:'إضافة متطوع', voledit:'تعديل متطوع', voldel:'حذف متطوع'};
 const LINES = {lead:'مكافأة الرائد', sec:'مكافأة السكرتير', lec:'المحاضرات', sem:'الندوات', wom:'الحسبة النسائية', crsC:'دورات العاصمة', crsR:'دورات الأقاليم', uni:'جامعة التعاون', camp:'الحملات', radio:'البرنامج الإذاعي', leaf:'المطويات', pages:'رصيد الصفحات', other:'أخرى'};
 const DEFLINE = {lec:'lec', sem:'sem', wom:'wom', crs:'crsC', uni:'uni', camp:'camp', radio:'radio', leaf:'leaf'};
 const P = (d,k,t,p) => ({id:k+d, d, k, t, p});
@@ -749,6 +765,7 @@ function startSync(){
     fs.collection('contacts').onSnapshot(snap => { CONS = {}; snap.docs.forEach(d => CONS[d.id] = Object.assign({id: d.id}, d.data())); renderAll(); }, () => {});
     fs.collection('vols').onSnapshot(snap => { VOLS = {}; snap.docs.forEach(d => VOLS[d.id] = Object.assign({id: d.id}, d.data())); renderAll(); }, () => {});
     fs.collection('public').doc('summary').onSnapshot(d => { PUB = d.exists ? d.data() : null; }, () => {});
+    fs.collection('public').doc('photos').onSnapshot(d => { PUBPH = d.exists ? d.data() : null; gallery(); }, () => {});
     fs.collection('planx').onSnapshot(snap => { PX = {}; snap.docs.forEach(d => PX[d.id] = d.data()); renderAll(); }, () => {});
     fs.collection('budget').onSnapshot(snap => { BUDGETS = {}; snap.docs.forEach(d => BUDGETS[d.id] = d.data()); lineOpts(); renderAll(); }, () => {});
     fs.collection('settings').doc('main').onSnapshot(d => { SETTINGS = d.exists ? d.data() : {}; if ($('#sDrive') && document.activeElement !== $('#sDrive')) $('#sDrive').value = SETTINGS.driveUrl || ''; drawVid(); }, () => {});
@@ -986,12 +1003,15 @@ $('#pbCert').addEventListener('click', () => {
     <p>قد ${e.k === 'wom' ? 'حضرت' : 'حضر'} ${kind}${e.t ? ` بعنوان «${esc(e.t)}»` : ''}</p><p>${e.k === 'lec' ? 'الملقاة' : e.k === 'wom' ? 'المنعقد' : 'المنعقدة'} في ${esc(e.p || e.reg || 'مالي')} بتاريخ ${esc(fmtD(e.d))} ${e.d.slice(0,4)}م، الموافق ${esc(hij(e.d))}</p>
     <p class="dua">نسأل الله أن ينفع به، وأن يجعله من الذين يدعون إلى الخير ويأمرون بالمعروف وينهون عن المنكر.</p>
     <div class="sg"><div>مسؤول الحسبة<br><span>.............................</span></div><div>الختم</div></div></div></section>`).join('');
-  const html = `<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شهادات الحضور</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Amiri,"Traditional Arabic",serif;color:#1b2b1d}
+  printCerts('شهادات الحضور', pages);
+});
+function printCerts(title, pages){
+  const html = `<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Amiri,"Traditional Arabic",serif;color:#1b2b1d}
     .cert{width:297mm;height:210mm;box-sizing:border-box;padding:10mm;page-break-after:always;display:flex}.in{flex:1;border:3px solid #1b5e20;outline:1.5px solid #a87a06;outline-offset:-9px;text-align:center;padding:12mm 22mm;display:flex;flex-direction:column;justify-content:center;gap:2mm}
     img{width:34mm;height:34mm;margin:0 auto}.h{font-size:36pt;font-weight:700;color:#1b5e20}p{font-size:17pt;margin:1mm 0;line-height:1.6}.nm{font-size:30pt;font-weight:700;color:#a87a06;margin:3mm 0;border-bottom:1px dotted #a87a06;display:inline-block;align-self:center;padding:0 12mm}
     .dua{font-size:14pt;color:#555}.sg{display:flex;justify-content:space-between;margin-top:8mm;font-size:15pt}.sg span{color:#888}</style></head><body>${pages}</body></html>`;
   const w = window.open('', '_blank'); if (!w) return; w.document.write(html); w.document.close(); w.focus(); setTimeout(() => w.print(), 700);
-});
+}
 
 
 // --- mid-month report: what of this month's plan was done, waits, is late, remains ---
@@ -1026,6 +1046,88 @@ document.addEventListener('click', async ev => {
   if (b.dataset.mid === 'word') { const d = midDoc(); saveWord(d.title, d.body, 'تقرير_منتصف_' + today.slice(0,7)); }
   if (b.dataset.mid === 'wa') { const t = midText(); try { await navigator.clipboard.writeText(t); b.textContent = 'نُسخ ✓'; } catch(x) { prompt('انسخ النص:', t); } }
 });
+
+
+// --- photo gallery: browse all activity photos; pick some for the monthly report and the public page ---
+let GN = 40, GOBS = null, PUBPH = null;
+function galOpts(){
+  const ms = [...new Set(S.entries.filter(e => e.ph && e.ph.length).map(monthOf))].sort().reverse();
+  const fill = (sel, o) => { const cur = sel.value; sel.innerHTML = o.map(x => `<option value="${esc(x[0])}">${esc(x[1])}</option>`).join(''); if (o.some(x => x[0] === cur)) sel.value = cur; };
+  fill($('#gm'), [['all', 'كل الأشهر']].concat(ms.map(m => [m, mName(m)])));
+  if (!$('#gm').dataset.init && ms.length) { $('#gm').value = ms[0]; $('#gm').dataset.init = 1; }
+  fill($('#gk'), [['all', 'كل الأنواع']].concat(TYPES.filter(t => t[0] !== 'exp').map(t => [t[0], t[1]])));
+  fill($('#gr'), [['all', 'كل الأقاليم']].concat(REGIONS.map(r => [r, r])));
+}
+function gallery(){
+  if (!$('#gal')) return; galOpts();
+  const m = $('#gm').value, k = $('#gk').value, r = $('#gr').value;
+  const es = S.entries.filter(e => e.ph && e.ph.length && stOf(e) !== 'rejected' && (m === 'all' || monthOf(e) === m) && (k === 'all' || e.k === k) && (r === 'all' || e.reg === r)).sort((a,b) => b.d.localeCompare(a.d));
+  const items = []; es.forEach(e => e.ph.forEach(id => items.push({id, e})));
+  const pubIds = new Set(((PUBPH || {}).list || []).map(x => x.id));
+  $('#gNote').textContent = items.length ? `${cnt(items.length, 'صورة واحدة', 'صور')} من ${cnt(es.length, 'نشاط واحد', 'أنشطة')}.` + (isFin() ? ' «للتقرير» تُدرج الصورة في التقرير الشهري، و«للعامة» تنشرها في الصفحة العامة (6 صور على الأكثر).' : '') : 'لا صور بهذه التصفية.';
+  $('#gal').innerHTML = items.slice(0, GN).map(({id, e}) => { const rp = ((MST[monthOf(e)] || {}).pics || []).includes(id);
+    return `<figure><div class="im" data-gid="${esc(id)}" role="button" aria-label="تكبير الصورة">${PHCACHE[id] ? `<img src="${PHCACHE[id]}" alt="">` : 'جارٍ التحميل…'}</div>
+    <figcaption><b>${esc(tName(e.k))}</b>${e.t ? ': ' + esc(e.t.slice(0, 60)) : ''}<br><span class="note">${esc(fmtD(e.d))} ${e.d.slice(0,4)}${e.p ? ' – ' + esc(e.p.slice(0, 40)) : ''}</span></figcaption>
+    ${isFin() ? `<div class="gb"><button type="button" data-grep="${esc(id)}" data-gm="${monthOf(e)}" class="${rp ? 'on' : ''}">${rp ? '✓ ' : ''}للتقرير</button><button type="button" data-gpub="${esc(id)}" data-ge="${esc(e.id)}" class="${pubIds.has(id) ? 'on' : ''}">${pubIds.has(id) ? '✓ ' : ''}للعامة</button></div>` : ''}</figure>`; }).join('');
+  $('#gMore').classList.toggle('hide', items.length <= GN);
+  if (GOBS) GOBS.disconnect();
+  GOBS = 'IntersectionObserver' in window ? new IntersectionObserver(ents => ents.forEach(async x => { if (!x.isIntersecting) return; GOBS.unobserve(x.target); const id = x.target.dataset.gid, src = await loadPhoto(id);
+    x.target.innerHTML = src ? `<img src="${src}" alt="">` : 'تعذّر التحميل'; }), {rootMargin: '200px'}) : null;
+  document.querySelectorAll('#gal .im').forEach(el => { if (!el.querySelector('img')) GOBS ? GOBS.observe(el) : loadPhoto(el.dataset.gid).then(src => el.innerHTML = src ? `<img src="${src}" alt="">` : ''); });
+}
+['#gm','#gk','#gr'].forEach(x => $(x).addEventListener('change', () => { GN = 40; gallery(); }));
+$('#gMore').addEventListener('click', () => { GN += 40; gallery(); });
+async function shrink(src, max, q){ return new Promise(ok => { const im = new Image(); im.onload = () => { const r = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+  c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', q)); }; im.onerror = () => ok(''); im.src = src; }); }
+document.addEventListener('click', async ev => {
+  const im = ev.target.closest('#gal .im'); if (im && PHCACHE[im.dataset.gid]) return openViewer(PHCACHE[im.dataset.gid]);
+  const b = ev.target.closest('[data-grep],[data-gpub]'); if (!b || !isFin()) return;
+  if (b.dataset.grep) {
+    const id = b.dataset.grep, m = b.dataset.gm, cur = (MST[m] || {}).pics || [], on = cur.includes(id);
+    if (!on && cur.length >= 8) return saveState('ثماني صور على الأكثر في التقرير الشهري');
+    const nx = on ? cur.filter(x => x !== id) : cur.concat(id);
+    if (!fs) { MST[m] = Object.assign({}, MST[m], {pics: nx}); return gallery(); }
+    try { await fsw(fs.collection('months').doc(m).set({pics: nx}, {merge: true})); saveState(on ? 'أُزيلت من التقرير' : 'أُضيفت إلى التقرير ✓'); } catch(x) { saveState('تعذّر الحفظ: ' + (x.code === 'permission-denied' ? 'الشهر معتمد أو لا صلاحية' : (x.code || ''))); }
+  } else {
+    const id = b.dataset.gpub, e = S.entries.find(x => x.id === b.dataset.ge), cur = ((PUBPH || {}).list || []).slice(), i = cur.findIndex(x => x.id === id);
+    if (i >= 0) cur.splice(i, 1); else {
+      if (cur.length >= 6) return saveState('ست صور على الأكثر في الصفحة العامة؛ أزل واحدة أولاً');
+      const img = await shrink(await loadPhoto(id), 720, .72); if (!img) return saveState('تعذّر تجهيز الصورة');
+      cur.push({id, img, cap: `${tName(e.k)}${e.t ? ': ' + e.t.slice(0, 70) : ''} – ${fmtD(e.d)} ${e.d.slice(0,4)}${e.reg ? ' – ' + e.reg : ''}`}); }
+    if (JSON.stringify(cur).length > 950000) return saveState('حجم الصور كبير؛ أزل صورة أولاً');
+    if (!fs) { PUBPH = {list: cur}; return gallery(); }
+    try { await fs.collection('public').doc('photos').set({list: cur, at: today}); PUBPH = {list: cur}; gallery(); saveState(i >= 0 ? 'أُزيلت من الصفحة العامة' : 'نُشرت في الصفحة العامة ✓'); audit('pubphoto', e, i >= 0 ? 'إزالة صورة من الصفحة العامة' : 'نشر صورة في الصفحة العامة'); }
+    catch(x) { saveState('تعذّر النشر: ' + (x.code || '')); }
+  }
+});
+
+// --- volunteer recognition: monthly ranking and thank-you certificates ---
+function vrank(m){
+  const t = {};
+  S.entries.filter(e => isOK(e) && !e.imp && e.k !== 'exp' && monthOf(e) === m).forEach(e => (e.byu && e.byu.length ? e.byu : [e.by_user]).filter(Boolean).forEach(u => {
+    const o = t[u] = t[u] || {u, n: 0, att: 0, ev: 0}; o.n++; o.att += +e.a || 0; if ((e.ph && e.ph.length) || e.u || (e.vid && e.vid.length)) o.ev++; }));
+  return Object.values(t).sort((a,b) => b.n - a.n || b.att - a.att);
+}
+function vrecog(){
+  if (!$('#vrM')) return;
+  const ms = Y().months.filter(m => m <= today.slice(0,7)).reverse(), sel = $('#vrM'), cur = sel.value;
+  sel.innerHTML = ms.map(m => `<option value="${m}">${mName(m)}</option>`).join(''); if (ms.includes(cur)) sel.value = cur;
+  const m = sel.value, r = m ? vrank(m) : [], MED = ['🥇','🥈','🥉'];
+  $('#vrT').innerHTML = r.length ? `<table class="rk"><tr><th>الترتيب</th><th>المتطوع</th><th>الأنشطة المعتمدة</th><th>الحضور</th><th>موثّق بصورة أو رابط</th><th></th></tr>${r.map((o, i) =>
+    `<tr><td>${MED[i] || i + 1}</td><td>${esc(who(o.u))}</td><td class="n">${o.n}</td><td class="n">${o.att || '—'}</td><td class="n">${Math.round(o.ev / o.n * 100)}%</td><td><button class="b b2" type="button" data-thx="${esc(o.u)}">🎖 شهادة شكر</button></td></tr>`).join('')}</table>`
+    : '<div class="empty">لا أنشطة معتمدة مسجلة بأسماء المتطوعين في هذا الشهر.</div>';
+  if (user && $('#mRank')) { const mm = today.slice(0,7), rr = vrank(mm), i = rr.findIndex(o => o.u === user.email);
+    $('#mRank').classList.toggle('hide', i < 0); if (i >= 0) $('#mRank').textContent = `${MED[i] || '🎯'} ترتيبك هذا الشهر: ${i + 1} من ${rr.length}، بـ${cnt(rr[i].n, 'نشاط معتمد واحد', 'أنشطة معتمدة')}. بارك الله في جهدك.`; }
+}
+function thxPage(u, m){ const o = vrank(m).find(x => x.u === u) || {n: 0};
+  return `<section class="cert"><div class="in"><img src="${LOGO}" alt=""><div class="h">شهادة شكر وتقدير</div>
+    <p>يتقدم برنامج الاحتساب في جمهورية مالي بالشكر والتقدير إلى</p><div class="nm">${esc(who(u))}</div>
+    <p>لما بذله من جهد مبارك في الدعوة إلى الخير والأمر بالمعروف والنهي عن المنكر خلال شهر ${esc(mName(m))}م،</p><p>إذ أسهم في ${o.n} من الأنشطة المعتمدة.</p>
+    <p class="dua">جزاه الله خيراً، ونفع به، وجعل ذلك في موازين حسناته.</p>
+    <div class="sg"><div>مسؤول الحسبة<br><span>.............................</span></div><div>الختم</div></div></div></section>`; }
+$('#vrM').addEventListener('change', vrecog);
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-thx]'); if (b) printCerts('شهادة شكر وتقدير', thxPage(b.dataset.thx, $('#vrM').value)); });
+$('#vrTop').addEventListener('click', () => { const m = $('#vrM').value, r = vrank(m).slice(0, 3); if (!r.length) return saveState('لا متطوعين في هذا الشهر'); printCerts('شهادات الشكر والتقدير', r.map(o => thxPage(o.u, m)).join('')); });
 
 // --- monthly calendar ---
 let PV = 'list';
@@ -1157,6 +1259,8 @@ function repStatus(r){
 function report(){
   const r = repData(); if (!r) return;
   repStatus(r);
+  const pics = ((MST[r.m] || {}).pics) || []; pics.forEach(id => { if (!PHCACHE[id]) loadPhoto(id); });
+  $('#repPics').textContent = pics.length ? `📷 ${cnt(pics.length, 'صورة واحدة مختارة', 'صور مختارة')} من «معرض الصور» تُدرج في نسخة PDF.` : 'لإدراج صور في التقرير اخترها من «معرض الصور» بزر «للتقرير».';
   $('#repHij').textContent = r.hij;
   $('#repTable').innerHTML = r.rows.length ? `<table><tr><th>البند</th><th>العدد</th></tr>${r.rows.map(x => `<tr><td>${x[0]}</td><td class="n">${x[1]}</td></tr>`).join('')}</table>` : '<div class="empty">لا أنشطة مسجلة في هذا الشهر.</div>';
   let s = `بسم الله الرحمن الرحيم\n\n*التقرير الشهري لأعمال الاحتساب – جمهورية مالي*\n*شهر ${r.name}*${r.hij ? '\n' + r.hij : ''}\n\n*أولاً: الأعمال المنفذة*\n`;
@@ -1177,6 +1281,8 @@ function repDoc(){
   const ON = ['ثانياً','ثالثاً','رابعاً','خامساً']; let oi = r.ev.length ? 1 : 0;
   if (r.late.length) b += `<h2>${ON[oi++]}: مواعيد لم تُنفَّذ</h2><ul>${r.late.map(p => `<li>${esc(tName(p.k))}: ${esc(p.t)}</li>`).join('')}</ul>`;
   if (r.chg.length) b += `<h2>${ON[oi++]}: مواعيد أُجّلت أو أُلغيت</h2><ul>${r.chg.map(c => `<li>${esc(chgLine(c))}</li>`).join('')}</ul>`;
+  const pics = (((MST[r.m] || {}).pics) || []).map(id => PHCACHE[id]).filter(Boolean);
+  if (pics.length) b += `<h2>صور من الأنشطة</h2><table style="table-layout:fixed;border:0"><tr>${pics.map((src, i) => `${i && i % 2 === 0 ? '</tr><tr>' : ''}<td style="border:0;padding:4px"><img src="${src}" style="width:100%;max-height:70mm;object-fit:cover;border-radius:4px" alt=""></td>`).join('')}</tr></table>`;
   b += '<p>والله ولي التوفيق.</p><p class="sig">مسؤول الحسبة – جمهورية مالي<br>محمد حماي نياغادو</p>';
   b += r.st.status === 'approved' ? `<p class="c" style="color:#1b5e20">اعتمده المشرف: ${esc(who(r.st.ap_by))} – ${esc(r.st.ap_at || '')}</p>` : `<p class="c" style="color:#a87a06">حالة التقرير: ${RSN[r.st.status || 'draft']}</p>`;
   return {title: 'التقرير الشهري ' + r.name, body: b, fname: 'تقرير_الاحتساب_' + r.m};
@@ -1288,7 +1394,7 @@ function users(){
     const roleCell = adm && u !== OWNER && USERS[u] ? `<select data-urole="${esc(u)}">${Object.entries(ROLES).map(([k, n]) => `<option value="${k}" ${k === r ? 'selected' : ''}>${n}</option>`).join('')}</select>` : (r ? ROLES[r] : 'محذوف');
     return `<tr><td>${esc(who(u))}<br><span class="note" dir="ltr">${esc(u)}</span></td><td>${roleCell}</td><td class="n">${l.length}</td><td class="n">${last ? fmtD(last) + ' ' + last.slice(0,4) : '—'}</td>${adm ? `<td>${u !== OWNER && USERS[u] ? `<button class="del" data-udel="${esc(u)}">حذف</button>` : ''}</td>` : ''}</tr>`; }).join('')}</table>`;
 }
-function renderAll(){ computeStatus(); alerts(); ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); userOpts(); logList(); monthOpts($('#rm'), false); report(); finance(); review(); perf(); trend(); mine(); users(); contacts(); vols(); topics(); annual(); updPushBtn(); clearTimeout(PUBT); PUBT = setTimeout(() => pubWrite(false), 4000); if (!editing && $('#fByBox') && !$('#v-add').classList.contains('on')) drawBy(); }
+function renderAll(){ computeStatus(); alerts(); ring(); stats(); next(); axes(); planList(); monthOpts($('#lm'), true); userOpts(); logList(); monthOpts($('#rm'), false); report(); finance(); review(); perf(); trend(); mine(); vrecog(); gallery(); users(); contacts(); vols(); topics(); annual(); updPushBtn(); clearTimeout(PUBT); PUBT = setTimeout(() => pubWrite(false), 4000); if (!editing && $('#fByBox') && !$('#v-add').classList.contains('on')) drawBy(); }
 
 function show(v){
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
@@ -2013,7 +2119,7 @@ function pubData(){
   const plan = Y().plan.filter(p => STM[p.id] !== 'cancel' && pd(p) <= today), done = plan.filter(p => STM[p.id] === 'done').length;
   const regs = [...new Set(y.filter(e => e.reg).map(e => e.reg))];
   return {label: Y().label, year: CUR, pct, exp: Math.round(frac() * 100), acts: y.filter(e => e.k !== 'exp').length, att: y.reduce((a,e) => a + (+e.a || 0), 0),
-    planPct: plan.length ? Math.round(done / plan.length * 100) : null, mid: (() => { const d = midData(); return {m: d.m, pl: d.pl.length, done: d.done.length + d.wait.length, late: d.late.length, todo: d.todo.length, acts: d.acts, pend: d.pend, at: today}; })(), regions: regs, axes, months: Y().months.map(m => ({m: mName(m), n: y.filter(e => monthOf(e) === m && e.k !== 'exp').length})), updated: new Date().toISOString().slice(0,16).replace('T', ' ')};
+    planPct: plan.length ? Math.round(done / plan.length * 100) : null, regN: regs.map(r => ({r, n: y.filter(e => e.reg === r && e.k !== 'exp').length})).sort((a,b) => b.n - a.n), mid: (() => { const d = midData(); return {m: d.m, pl: d.pl.length, done: d.done.length + d.wait.length, late: d.late.length, todo: d.todo.length, acts: d.acts, pend: d.pend, at: today}; })(), regions: regs, axes, months: Y().months.map(m => ({m: mName(m), n: y.filter(e => monthOf(e) === m && e.k !== 'exp').length})), updated: new Date().toISOString().slice(0,16).replace('T', ' ')};
 }
 async function pubWrite(force){
   if (!fs || !user || !isFin()) return;
@@ -2148,7 +2254,7 @@ window.addEventListener('hashchange', () => { const v = location.hash.slice(1); 
 
 
 // --- French interface for volunteers (text-level translation of the shared screens) ---
-const FR = {"لوحة المتابعة": "Tableau de bord", "مواعيد الخطة": "Calendrier du plan", "تسجيل نشاط": "Enregistrer une activité", "أعمالي": "Mes activités", "السجل": "Journal", "التقرير الشهري": "Rapport mensuel", "المالية": "Finances", "التقرير السنوي": "Rapport annuel", "المراجعة الشهرية": "Revue mensuelle", "السجلات": "Registres", "الأداء والتدقيق": "Performance et contrôle", "المستخدمون": "Utilisateurs", "النسخ الاحتياطي": "Sauvegarde", "الرئيسية": "Accueil", "الخطة": "Plan", "تسجيل": "Ajouter", "المزيد": "Plus", "كل الأقسام": "Toutes les sections", "إغلاق": "Fermer", "خروج": "Déconnexion", "متابعة أعمال الاحتساب": "Suivi des activités de Hisba", "جمهورية مالي": "République du Mali", "الدخول بحساب Google": "Se connecter avec Google", "سجّل الدخول بحساب Google المأذون له لترى البيانات وتحدّثها مباشرة على كل أجهزتك.": "Connectez-vous avec le compte Google autorisé pour voir et mettre à jour les données sur tous vos appareils.", "🔔 تفعيل الإشعارات": "🔔 Activer les notifications", "محفوظ في هذا الجهاز": "Enregistré sur cet appareil", "حُفظ واعتُمد ✓": "Enregistré et validé ✓", "مشرف": "Superviseur", "رائد": "Responsable", "إداري": "Administratif", "متطوع": "Bénévole", "تسجيل سريع": "Saisie rapide", "تعديل نشاط": "Modifier l’activité", "التاريخ": "Date", "نوع النشاط": "Type d’activité", "العنوان أو الموضوع": "Titre ou sujet", "الإقليم أو المنطقة": "Région ou cercle", "المكان (المسجد أو الحي)": "Lieu (mosquée ou quartier)", "العدد": "Nombre", "عدد الحاضرين": "Nombre de participants", "الصور (حتى 4)": "Photos (4 max.)", "📷 التقاط صورة": "📷 Prendre une photo", "🖼 اختيار من الجهاز": "🖼 Choisir sur l’appareil", "الصور تحتاج الدخول بحساب Google.": "Les photos exigent une connexion Google.", "ملاحظات": "Remarques", "حفظ النشاط": "Enregistrer", "إلغاء": "Annuler", "المنفذون": "Exécutants", "المتطوعون الحاضرون": "Bénévoles présents", "رابط آخر للتوثيق (اختياري)": "Autre lien de preuve (facultatif)", "الفيديو (حتى 2، يُحفظ في Google Drive)": "Vidéo (2 max., enregistrée sur Google Drive)", "🎥 تصوير فيديو": "🎥 Filmer", "📁 اختيار فيديو": "📁 Choisir une vidéo", "الشخصية أو الجهة (من سجل الشخصيات)": "Personnalité ou organisme (registre)", "مثال: الاحتساب في الإسلام": "Ex. : La Hisba en islam", "مثال: مسجد التقوى – جيليبوغو": "Ex. : Mosquée At-Taqwa – Djélibougou", "إلزامي للمحاضرات والندوات والدورات": "Obligatoire pour conférences, séminaires et formations", "نتائج، ملاحظات...": "Résultats, remarques…", "منفذون آخرون من خارج المستخدمين (اختياري)": "Autres exécutants (facultatif)", "رابط YouTube أو Facebook": "Lien YouTube ou Facebook", "اختر الإقليم أو المنطقة.": "Choisissez la région.", "اختر التاريخ.": "Choisissez la date.", "اكتب العنوان أو الموضوع.": "Écrivez le titre ou le sujet.", "حدّد المنفذين.": "Indiquez les exécutants.", "لا يُسجَّل نشاط بتاريخ لم يأتِ بعد.": "Une date future n’est pas permise.", "انتظر حتى يكتمل رفع الفيديو.": "Attendez la fin de l’envoi de la vidéo.", "هذا النشاط في شهر مقفل.": "Ce mois est clôturé.", "الرابط يجب أن يبدأ بـ https://": "Le lien doit commencer par https://", "جارٍ تجهيز الصور…": "Préparation des photos…", "— اختر —": "— Choisir —", "منفذ": "Réalisé", "بانتظار الاعتماد": "En attente de validation", "متأخر": "En retard", "قادم": "À venir", "مؤجل": "Reporté", "ملغى": "Annulé", "معتمد": "Validé", "مردود": "Refusé", "لم يبدأ": "Non commencé", "قيد التجهيز": "En préparation", "جاهز": "Prêt", "مهامي القادمة": "Mes prochaines tâches", "مردود يحتاج تعديلاً": "Refusé, à corriger", "آخر ما سجّلتُ": "Mes derniers enregistrements", "معتمد هذا الشهر": "Validé ce mois", "مهام قادمة": "Tâches à venir", "لا شيء.": "Rien.", "لا مواعيد مكلَّف بها الآن. يكلّفك المشرف أو الرائد من «مواعيد الخطة» أو المراجعة الشهرية.": "Aucune tâche assignée pour l’instant. Le superviseur ou le responsable vous en assigne depuis le calendrier ou la revue mensuelle.", "تسجيل التنفيذ": "Enregistrer la réalisation", "تعديل": "Modifier", "حذف": "Supprimer", "تأكيد الحذف؟": "Confirmer ?", "👥 المشاركون": "👥 Participants", "👤 تكليف": "👤 Assigner", "اعتماد": "Valider", "رد": "Refuser", "القائمة": "Liste", "التقويم الشهري": "Calendrier mensuel", "طباعة التقويم": "Imprimer le calendrier", "الاثنين": "Lundi", "الثلاثاء": "Mardi", "الأربعاء": "Mercredi", "الخميس": "Jeudi", "الجمعة": "Vendredi", "السبت": "Samedi", "الأحد": "Dimanche", "سجل المشاركين": "Liste des participants", "حفظ": "Enregistrer", "🎓 شهادات الحضور PDF": "🎓 Attestations PDF", "تنزيل القائمة": "Télécharger la liste", "محاضرة": "Conférence", "ندوة": "Séminaire", "لقاء الحسبة النسائية": "Rencontre Hisba féminine", "دورة تدريبية": "Formation", "حصة مادة الاحتساب بجامعة التعاون": "Cours de Hisba – Université At-Taâwun", "كتاب مقروء ملخَّص": "Livre lu et résumé", "حملة احتسابية": "Campagne", "نصيحة مباشرة": "Conseil direct", "نزول ميداني": "Sortie de terrain", "بلاغ ضد صفحة فاسدة": "Signalement d’une page nuisible", "برنامج إذاعي": "Émission radio", "إعادة بث خطبة أو محاضرة في إذاعة": "Rediffusion radio", "مطوية": "Dépliant", "منشور إلكتروني أو بطاقة توعوية": "Publication en ligne ou carte", "مقال": "Article", "مادة صوتية أو مرئية": "Audio ou vidéo", "زيارة أو لقاء بشخصية مؤثرة": "Visite à une personnalité", "تواصل مع جهة رسمية أو تطوعية": "Contact avec un organisme", "شراكة": "Partenariat", "خطبة جمعة احتسابية": "Sermon du vendredi", "درس علمي": "Cours", "لقاء مع المتطوعين": "Réunion des bénévoles", "اجتماع إداري": "Réunion administrative", "أعضاء جدد في المجموعات": "Nouveaux membres des groupes", "مستقطبون للعمل الاحتسابي": "Personnes recrutées", "مصروف إداري (مكافأة أو رصيد)": "Dépense administrative", "بماكو – البلدية الأولى": "Bamako – Commune I", "بماكو – البلدية الثانية": "Bamako – Commune II", "بماكو – البلدية الثالثة": "Bamako – Commune III", "بماكو – البلدية الرابعة": "Bamako – Commune IV", "بماكو – البلدية الخامسة": "Bamako – Commune V", "بماكو – البلدية السادسة": "Bamako – Commune VI", "كاتي": "Kati", "كوليكورو": "Koulikoro", "كاي": "Kayes", "سيكاسو": "Sikasso", "سيقو": "Ségou", "موبتي": "Mopti", "تمبكتو": "Tombouctou", "غاو": "Gao", "كيدال": "Kidal", "تاوديني": "Taoudéni", "ميناكا": "Ménaka", "نيورو": "Nioro", "كيتا": "Kita", "ديويلا": "Dioïla", "نارا": "Nara", "بوغوني": "Bougouni", "كوتيالا": "Koutiala", "سان": "San", "دوينتزا": "Douentza", "بندياغارا": "Bandiagara", "أخرى": "Autre"};
+const FR = {"لوحة المتابعة": "Tableau de bord", "مواعيد الخطة": "Calendrier du plan", "تسجيل نشاط": "Enregistrer une activité", "أعمالي": "Mes activités", "السجل": "Journal", "التقرير الشهري": "Rapport mensuel", "المالية": "Finances", "التقرير السنوي": "Rapport annuel", "المراجعة الشهرية": "Revue mensuelle", "السجلات": "Registres", "الأداء والتدقيق": "Performance et contrôle", "المستخدمون": "Utilisateurs", "النسخ الاحتياطي": "Sauvegarde", "الرئيسية": "Accueil", "الخطة": "Plan", "تسجيل": "Ajouter", "المزيد": "Plus", "كل الأقسام": "Toutes les sections", "إغلاق": "Fermer", "خروج": "Déconnexion", "متابعة أعمال الاحتساب": "Suivi des activités de Hisba", "جمهورية مالي": "République du Mali", "الدخول بحساب Google": "Se connecter avec Google", "سجّل الدخول بحساب Google المأذون له لترى البيانات وتحدّثها مباشرة على كل أجهزتك.": "Connectez-vous avec le compte Google autorisé pour voir et mettre à jour les données sur tous vos appareils.", "🔔 تفعيل الإشعارات": "🔔 Activer les notifications", "محفوظ في هذا الجهاز": "Enregistré sur cet appareil", "حُفظ واعتُمد ✓": "Enregistré et validé ✓", "مشرف": "Superviseur", "رائد": "Responsable", "إداري": "Administratif", "متطوع": "Bénévole", "تسجيل سريع": "Saisie rapide", "تعديل نشاط": "Modifier l’activité", "التاريخ": "Date", "نوع النشاط": "Type d’activité", "العنوان أو الموضوع": "Titre ou sujet", "الإقليم أو المنطقة": "Région ou cercle", "المكان (المسجد أو الحي)": "Lieu (mosquée ou quartier)", "العدد": "Nombre", "عدد الحاضرين": "Nombre de participants", "الصور (حتى 4)": "Photos (4 max.)", "📷 التقاط صورة": "📷 Prendre une photo", "🖼 اختيار من الجهاز": "🖼 Choisir sur l’appareil", "الصور تحتاج الدخول بحساب Google.": "Les photos exigent une connexion Google.", "ملاحظات": "Remarques", "حفظ النشاط": "Enregistrer", "إلغاء": "Annuler", "المنفذون": "Exécutants", "المتطوعون الحاضرون": "Bénévoles présents", "رابط آخر للتوثيق (اختياري)": "Autre lien de preuve (facultatif)", "الفيديو (حتى 2، يُحفظ في Google Drive)": "Vidéo (2 max., enregistrée sur Google Drive)", "🎥 تصوير فيديو": "🎥 Filmer", "📁 اختيار فيديو": "📁 Choisir une vidéo", "الشخصية أو الجهة (من سجل الشخصيات)": "Personnalité ou organisme (registre)", "مثال: الاحتساب في الإسلام": "Ex. : La Hisba en islam", "مثال: مسجد التقوى – جيليبوغو": "Ex. : Mosquée At-Taqwa – Djélibougou", "إلزامي للمحاضرات والندوات والدورات": "Obligatoire pour conférences, séminaires et formations", "نتائج، ملاحظات...": "Résultats, remarques…", "منفذون آخرون من خارج المستخدمين (اختياري)": "Autres exécutants (facultatif)", "رابط YouTube أو Facebook": "Lien YouTube ou Facebook", "اختر الإقليم أو المنطقة.": "Choisissez la région.", "اختر التاريخ.": "Choisissez la date.", "اكتب العنوان أو الموضوع.": "Écrivez le titre ou le sujet.", "حدّد المنفذين.": "Indiquez les exécutants.", "لا يُسجَّل نشاط بتاريخ لم يأتِ بعد.": "Une date future n’est pas permise.", "انتظر حتى يكتمل رفع الفيديو.": "Attendez la fin de l’envoi de la vidéo.", "هذا النشاط في شهر مقفل.": "Ce mois est clôturé.", "الرابط يجب أن يبدأ بـ https://": "Le lien doit commencer par https://", "جارٍ تجهيز الصور…": "Préparation des photos…", "— اختر —": "— Choisir —", "منفذ": "Réalisé", "بانتظار الاعتماد": "En attente de validation", "متأخر": "En retard", "قادم": "À venir", "مؤجل": "Reporté", "ملغى": "Annulé", "معتمد": "Validé", "مردود": "Refusé", "لم يبدأ": "Non commencé", "قيد التجهيز": "En préparation", "جاهز": "Prêt", "مهامي القادمة": "Mes prochaines tâches", "مردود يحتاج تعديلاً": "Refusé, à corriger", "آخر ما سجّلتُ": "Mes derniers enregistrements", "معتمد هذا الشهر": "Validé ce mois", "مهام قادمة": "Tâches à venir", "لا شيء.": "Rien.", "لا مواعيد مكلَّف بها الآن. يكلّفك المشرف أو الرائد من «مواعيد الخطة» أو المراجعة الشهرية.": "Aucune tâche assignée pour l’instant. Le superviseur ou le responsable vous en assigne depuis le calendrier ou la revue mensuelle.", "تسجيل التنفيذ": "Enregistrer la réalisation", "معرض الصور": "Galerie photos", "كل الأشهر": "Tous les mois", "كل الأنواع": "Tous les types", "كل الأقاليم": "Toutes les régions", "عرض المزيد": "Voir plus", "تعديل": "Modifier", "حذف": "Supprimer", "تأكيد الحذف؟": "Confirmer ?", "👥 المشاركون": "👥 Participants", "👤 تكليف": "👤 Assigner", "اعتماد": "Valider", "رد": "Refuser", "القائمة": "Liste", "التقويم الشهري": "Calendrier mensuel", "طباعة التقويم": "Imprimer le calendrier", "الاثنين": "Lundi", "الثلاثاء": "Mardi", "الأربعاء": "Mercredi", "الخميس": "Jeudi", "الجمعة": "Vendredi", "السبت": "Samedi", "الأحد": "Dimanche", "سجل المشاركين": "Liste des participants", "حفظ": "Enregistrer", "🎓 شهادات الحضور PDF": "🎓 Attestations PDF", "تنزيل القائمة": "Télécharger la liste", "محاضرة": "Conférence", "ندوة": "Séminaire", "لقاء الحسبة النسائية": "Rencontre Hisba féminine", "دورة تدريبية": "Formation", "حصة مادة الاحتساب بجامعة التعاون": "Cours de Hisba – Université At-Taâwun", "كتاب مقروء ملخَّص": "Livre lu et résumé", "حملة احتسابية": "Campagne", "نصيحة مباشرة": "Conseil direct", "نزول ميداني": "Sortie de terrain", "بلاغ ضد صفحة فاسدة": "Signalement d’une page nuisible", "برنامج إذاعي": "Émission radio", "إعادة بث خطبة أو محاضرة في إذاعة": "Rediffusion radio", "مطوية": "Dépliant", "منشور إلكتروني أو بطاقة توعوية": "Publication en ligne ou carte", "مقال": "Article", "مادة صوتية أو مرئية": "Audio ou vidéo", "زيارة أو لقاء بشخصية مؤثرة": "Visite à une personnalité", "تواصل مع جهة رسمية أو تطوعية": "Contact avec un organisme", "شراكة": "Partenariat", "خطبة جمعة احتسابية": "Sermon du vendredi", "درس علمي": "Cours", "لقاء مع المتطوعين": "Réunion des bénévoles", "اجتماع إداري": "Réunion administrative", "أعضاء جدد في المجموعات": "Nouveaux membres des groupes", "مستقطبون للعمل الاحتسابي": "Personnes recrutées", "مصروف إداري (مكافأة أو رصيد)": "Dépense administrative", "بماكو – البلدية الأولى": "Bamako – Commune I", "بماكو – البلدية الثانية": "Bamako – Commune II", "بماكو – البلدية الثالثة": "Bamako – Commune III", "بماكو – البلدية الرابعة": "Bamako – Commune IV", "بماكو – البلدية الخامسة": "Bamako – Commune V", "بماكو – البلدية السادسة": "Bamako – Commune VI", "كاتي": "Kati", "كوليكورو": "Koulikoro", "كاي": "Kayes", "سيكاسو": "Sikasso", "سيقو": "Ségou", "موبتي": "Mopti", "تمبكتو": "Tombouctou", "غاو": "Gao", "كيدال": "Kidal", "تاوديني": "Taoudéni", "ميناكا": "Ménaka", "نيورو": "Nioro", "كيتا": "Kita", "ديويلا": "Dioïla", "نارا": "Nara", "بوغوني": "Bougouni", "كوتيالا": "Koutiala", "سان": "San", "دوينتزا": "Douentza", "بندياغارا": "Bandiagara", "أخرى": "Autre"};
 const FRM = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 let LANG = (() => { try { return localStorage.getItem('ih_lang') || 'ar'; } catch(x) { return 'ar'; } })();
 function frText(t){
@@ -2174,6 +2280,7 @@ function applyLang(){
 }
 $('#langBtn').addEventListener('click', () => { try { localStorage.setItem('ih_lang', LANG === 'fr' ? 'ar' : 'fr'); } catch(x) {} location.reload(); });
 
+if (location.hostname === 'localhost') window.__T = {PHCACHE, S};   // test hook, local only
 renderAll(); applyRole(); applyLang();
 const h = location.hash.slice(1); if (h === 'q') quickForm(); else if (document.getElementById('v-' + h)) show(h); else STARTHOME = true;
 saveState('');
