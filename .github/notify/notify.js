@@ -51,6 +51,16 @@ const st = e => e.st || 'approved';
   cs.forEach(d => { const c = d.data(), n = c.next || {}; if (!n.d || n.done) return; const left = days(n.d, today); if (left > 1) return;
     const to = c.owner ? [c.owner] : fins; to.forEach(t => push(t, left < 0 ? 'متابعة متأخرة' : 'متابعة مستحقة', `${c.name}${n.what ? ' — ' + n.what : ''} (${fmtD(n.d)})`, [`fu_${d.id}_${n.d}_${left < 0 ? 'late' : 'due'}_${t}`])); });
 
+  // 8) تقرير منتصف الشهر (يوم 15 و16) من آخر ملخص نشره المشرف أو الرائد
+  const dom = +today.slice(8), curM = today.slice(0, 7);
+  if (dom === 15 || dom === 16) {
+    let mid = null; try { const pd = await db.collection('public').doc('summary').get(); mid = pd.exists ? (JSON.parse(pd.data().json || '{}').mid || null) : null; } catch (x) {}
+    if (mid && mid.m === curM && mid.at >= curM + '-14') {
+      const body = `من ${mid.pl} موعداً في الخطة: نُفّذ ${mid.done}، تأخر ${mid.late}، بقي ${mid.todo}. الأنشطة المسجلة: ${mid.acts}.` + (mid.late ? ' راجع المتأخر في «مواعيد الخطة».' : '');
+      Object.keys(U).filter(u => U[u].role).forEach(u => push(u, `منتصف ${mName(curM)}`, body, [`mid_${curM}_${u}`]));
+    } else if (dom === 15) fins.forEach(f => push(f, 'تقرير منتصف الشهر', 'افتح التطبيق ليُحدَّث تقرير منتصف الشهر ويصل إلى الفريق.', [`midask_${curM}_${f}`]));
+  }
+
   // 7) التذكير الأسبوعي والملخص (الخميس، الدفعة المسائية)
   const now = new Date();
   if (now.getUTCDay() === 4 && now.getUTCHours() >= 16) {

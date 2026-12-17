@@ -76,6 +76,20 @@ service cloud.firestore {
       allow read: if manager();
       allow create: if member() && request.resource.data.by == me();
     }
+    match /regopen/{id} {
+      allow read: if true;
+      allow write: if manager();
+    }
+    match /reg/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['eid', 'n', 'ph', 'at'])
+          && request.resource.data.eid is string && request.resource.data.n is string && request.resource.data.ph is string && request.resource.data.at is string
+          && request.resource.data.n.size() >= 3 && request.resource.data.n.size() <= 80
+          && request.resource.data.ph.size() <= 30 && request.resource.data.at.size() <= 30
+          && exists(/databases/$(database)/documents/regopen/$(request.resource.data.eid))
+          && get(/databases/$(database)/documents/regopen/$(request.resource.data.eid)).data.open == true;
+      allow read, delete: if manager();
+      allow update: if false;
+    }
     match /parts/{id} {
       allow read: if manager() || (member() && resource.data.owner == me());
       allow create: if member() && request.resource.data.by == me() && request.resource.data.list.size() <= 500
