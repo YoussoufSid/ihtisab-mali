@@ -1,4 +1,4 @@
-const C = 'ihtisab-v17';
+const C = 'ihtisab-v18';
 const FILES = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo-seal.svg', './logo-seal-white.svg', './qr-quick.png', './qr.js', './logo-seal-400.png'];
 // مكتبة Firebase تُحفظ على الهاتف ليعمل التطبيق ويسجّل دون إنترنت
 const SDK = ['app', 'auth', 'firestore', 'messaging'].map(n => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`);
