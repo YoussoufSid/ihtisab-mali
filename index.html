@@ -126,6 +126,17 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
 .gal .im{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:13px;cursor:zoom-in}.gal img{width:100%;height:100%;object-fit:cover;display:block}
 .gal figcaption{padding:6px 8px;font-size:12.5px;line-height:1.5;flex:1}.gal .gb{display:flex;gap:4px;padding:0 6px 6px}.gal .gb button{flex:1;font:inherit;font-size:12px;padding:5px 2px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;color:var(--ink)}.gal .gb button.on{background:var(--g);color:#fff;border-color:var(--g)}
 .rk td:first-child{font-size:18px;text-align:center}
+details.sec>summary{list-style:none;cursor:pointer}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary h2{display:inline}details.sec>summary::after{content:' ▾';color:var(--mute)}details.sec[open]>summary::after{content:' ▴'}
+details.mact{display:inline-block}details.mact>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--g);font-weight:600}details.mact>summary::-webkit-details-marker{display:none}details.mact[open]>summary{background:var(--g);color:#fff}details.mact>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+details.fmore{border:1px dashed var(--line);border-radius:12px;padding:10px 12px}details.fmore>summary{cursor:pointer;font-weight:600;color:var(--g)}details.fmore>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}
+details.rules>summary{cursor:pointer;color:var(--g)}details.rules{margin-top:12px}
+.req{color:var(--red)}
+.ev .t,.list .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ev .t.open,.list .t.open{-webkit-line-clamp:unset}
+.compact .ev{padding:10px 12px}.allbtn{display:block;text-align:center;margin:8px 0 18px}
+#moreGrid h4{grid-column:1/-1;margin:8px 0 0;color:var(--mute);font-size:13px;font-weight:600}#moreGrid button span{display:block;font-size:22px;margin-bottom:2px}
+.help ol{padding-inline-start:22px;margin:6px 0}.help li{margin:6px 0;line-height:1.8}.help .card{margin-bottom:14px}
+.tip{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+@media(max-width:700px){.ring{grid-template-columns:120px minmax(0,1fr);display:grid;text-align:start;gap:14px;align-items:center}.ring svg{width:120px;height:120px}.ring b{font-size:34px}}
 .pendw{background:#fff4d6;color:#7a5200;border-radius:8px 8px 0 0;padding:4px 10px;font-size:13px;margin-bottom:-4px}
 :root{--c1:light-dark(#2e7d32,#388e3c);--c2:light-dark(#b8860b,#c69526)}
 #bnav{display:none}
@@ -136,7 +147,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
  #bnav .bplus span{background:var(--g);color:#fff;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-top:-20px;box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:26px}
  main{padding-bottom:96px}}
 #moreSheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end}#moreSheet.hide{display:none}
-#moreSheet .sh{background:var(--bg);width:100%;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#moreSheet .sh{max-height:88vh;overflow:auto;background:var(--bg);width:100%;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 #moreGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}#moreGrid button{padding:14px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}#moreGrid button[aria-selected=true]{border-color:var(--g);color:var(--g);font-weight:700}
 .trend svg{width:100%;height:auto;display:block}.trend .bar:hover{opacity:.8}.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:6px 0}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 #partBox{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:flex;align-items:center;justify-content:center;padding:12px}#partBox.hide{display:none}
@@ -189,6 +200,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <button role="tab" data-v="perf" aria-selected="false" class="mgrx">الأداء والتدقيق</button>
     <button role="tab" data-v="usr" aria-selected="false" class="mgrx">المستخدمون</button>
     <button role="tab" data-v="bak" aria-selected="false" class="mgrx">النسخ الاحتياطي</button>
+    <button role="tab" data-v="help" aria-selected="false">دليل الاستخدام</button>
   </nav>
 </header>
 <nav id="bnav" aria-label="التنقل السريع"><button data-v="dash"><span>🏠</span>الرئيسية</button><button data-v="plan"><span>📅</span>الخطة</button><button data-v="add" class="bplus"><span>+</span>تسجيل</button><button data-v="mine"><span>👤</span>أعمالي</button><button id="bMore" type="button"><span>☰</span>المزيد</button></nav>
@@ -206,16 +218,18 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
 <div id="viewer"><button class="vb" id="vClose">إغلاق</button><img id="vImg" alt="صورة النشاط"></div>
 <main>
   <section class="view on" id="v-dash">
+    <div class="tip hide" id="tip"><span>👋 جديد في التطبيق؟ اقرأ «دليل الاستخدام» في دقيقة.</span><span><button class="b" type="button" data-v="help">الدليل</button> <button class="b b2" type="button" id="tipX" aria-label="إخفاء">✕</button></span></div>
     <div class="alerts" id="alerts"></div>
     <div class="hero">
       <div class="card ring" id="ring"></div>
       <div class="card"><h3>أرقام سريعة</h3><div class="stats" id="stats"></div></div>
     </div>
     <h2>القادم في الخطة</h2>
-    <div class="list" id="next"></div>
-    <h2>التقدم حسب المحاور</h2>
+    <div class="list compact" id="next"></div>
+    <button class="b b2 allbtn" type="button" data-v="plan">كل مواعيد الخطة ←</button>
+    <details class="sec"><summary><h2>التقدم حسب المحاور</h2></summary>
     <p class="note">الخط الرأسي على كل شريط يبيّن المطلوب إنجازه حتى اليوم بحسب سير الخطة؛ والشريط الذهبي يعني أن البند متأخر عنه.</p>
-    <div class="axes" id="axes"></div>
+    <div class="axes" id="axes"></div></details>
   </section>
 
   <section class="view" id="v-plan">
@@ -272,9 +286,9 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="qt hide" id="qTypes"></div>
     <div class="msg" id="dupMsg"></div>
     <form id="f">
-      <label>التاريخ<input type="date" id="fDate" required><span class="note" id="fHij"></span></label>
-      <label>نوع النشاط<select id="fType" required></select></label>
-      <label class="full">العنوان أو الموضوع<input id="fTitle" placeholder="مثال: الاحتساب في الإسلام"><span class="hint" id="fTopic"></span></label>
+      <label><span>التاريخ <span class="req">*</span></span><input type="date" id="fDate" required><span class="note" id="fHij"></span></label>
+      <label><span>نوع النشاط <span class="req">*</span></span><select id="fType" required></select></label>
+      <label class="full"><span>العنوان أو الموضوع <span class="req">*</span></span><input id="fTitle" placeholder="مثال: الاحتساب في الإسلام"><span class="hint" id="fTopic"></span></label>
       <label class="qx full hide" id="fConL">الشخصية أو الجهة (من سجل الشخصيات)<select id="fCon"></select></label>
       <div class="qx full hide" id="fVattL"><span style="font-weight:500;font-size:15px">المتطوعون الحاضرون</span><div class="chips" id="fVatt"></div></div>
       <label>الإقليم أو المنطقة<select id="fReg"></select></label>
@@ -283,29 +297,32 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
         <input id="fBy" placeholder="منفذون آخرون من خارج المستخدمين (اختياري)"></div>
       <label>العدد<input type="number" id="fCount" min="1" value="1"></label>
       <label>عدد الحاضرين<input type="number" id="fAtt" min="0" placeholder="إلزامي للمحاضرات والندوات والدورات"></label>
-      <label class="qx mgr">التكلفة بالدولار<input type="number" id="fCost" min="0" step="any" placeholder="اتركه فارغاً إن لم يكن هناك صرف"></label>
-      <label class="qx mgr">بند الموازنة<select id="fLine"></select></label>
       <div class="full"><span style="font-weight:500;font-size:15px">الصور (حتى 4)</span>
         <div class="filters" style="margin:6px 0 0">
           <label class="b b2" style="display:inline-flex;align-items:center;cursor:pointer">📷 التقاط صورة<input type="file" id="fCam" accept="image/*" capture="environment" hidden></label>
           <label class="b b2" style="display:inline-flex;align-items:center;cursor:pointer">🖼 اختيار من الجهاز<input type="file" id="fPick" accept="image/*" multiple hidden></label>
         </div>
         <div class="ph" id="fPh"></div><span class="note" id="fPhNote"></span></div>
-      <div class="qx full"><span style="font-weight:500;font-size:15px">الفيديو (حتى 2، يُحفظ في Google Drive)</span>
+      <details class="full fmore qx" id="fMore"><summary>خيارات إضافية: الفيديو، رابط التوثيق، التكلفة</summary><div>
+      <div class="full"><span style="font-weight:500;font-size:15px">الفيديو (حتى 2، يُحفظ في Google Drive)</span>
         <div class="filters" style="margin:6px 0 0">
           <label class="b b2">🎥 تصوير فيديو<input type="file" id="vCam" accept="video/*" capture="environment" hidden></label>
           <label class="b b2">📁 اختيار فيديو<input type="file" id="vPick" accept="video/*" hidden></label>
         </div>
         <div id="fVid"></div><span class="note" id="fVidNote"></span></div>
-      <label class="qx full">رابط آخر للتوثيق (اختياري)<input type="url" id="fUrl" placeholder="رابط YouTube أو Facebook" dir="ltr"></label>
+      <label class="full">رابط آخر للتوثيق (اختياري)<input type="url" id="fUrl" placeholder="رابط YouTube أو Facebook" dir="ltr"></label>
+      <label class="mgr">التكلفة بالدولار<input type="number" id="fCost" min="0" step="any" placeholder="اتركه فارغاً إن لم يكن هناك صرف"></label>
+      <label class="mgr">بند الموازنة<select id="fLine"></select></label>
+      </div></details>
       <label class="full">ملاحظات<textarea id="fNote" placeholder="نتائج، ملاحظات..."></textarea></label>
       <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="b" type="submit" id="fSubmit">حفظ النشاط</button>
         <button class="b b2" type="button" id="fCancel">إلغاء</button>
       </div>
     </form>
-    <p class="note qn">المحاضرة والندوة والدورة ولقاء الحسبة النسائية والحملة لا تُعتمد إلا بصورة أو فيديو أو رابط، مع عدد الحاضرين والمكان والإقليم. ويُحفظ النشاط الناقص «بانتظار الاعتماد» حتى يُستكمل.</p>
-    <p class="note qn">«العدد» للأعمال التي تتكرر في اليوم نفسه، مثل 3 منشورات أو 15 عضواً جديداً. العمل الواحد يُسجَّل مرة واحدة ولو نُشر بصيغ متعددة. والمكافآت الشهرية ورصيد الصفحات تُسجَّل بنوع «مصروف إداري».</p>
+    <details class="rules qn"><summary>ℹ️ متى يُعتمد النشاط؟</summary>
+    <p class="note">المحاضرة والندوة والدورة ولقاء الحسبة النسائية والحملة لا تُعتمد إلا بصورة أو فيديو أو رابط، مع عدد الحاضرين والمكان والإقليم. ويُحفظ النشاط الناقص «بانتظار الاعتماد» حتى يُستكمل.</p>
+    <p class="note qn">«العدد» للأعمال التي تتكرر في اليوم نفسه، مثل 3 منشورات أو 15 عضواً جديداً. العمل الواحد يُسجَّل مرة واحدة ولو نُشر بصيغ متعددة. والمكافآت الشهرية ورصيد الصفحات تُسجَّل بنوع «مصروف إداري».</p></details>
   </section>
 
   <section class="view" id="v-log">
@@ -451,6 +468,25 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <pre id="rvText"></pre>
   </section>
 
+  <section class="view help" id="v-help">
+    <h2>دليل الاستخدام</h2>
+    <div class="card"><h3>👤 للمتطوع: خمس خطوات</h3><ol>
+      <li>بعد كل نشاط اضغط <b>＋ تسجيل</b> أسفل الشاشة.</li>
+      <li>اختر <b>نوع النشاط</b>، واكتب <b>العنوان</b> و<b>المكان</b> والإقليم، وعدد الحاضرين.</li>
+      <li>التقط <b>صورة</b> من النشاط، فالمحاضرة والندوة والدورة لا تُعتمد دون صورة أو رابط.</li>
+      <li>اضغط <b>حفظ النشاط</b>. يراجعه المشرف أو الرائد ويعتمده.</li>
+      <li>افتح <b>أعمالي</b> لترى مهامك القادمة، وما رُدّ عليك مع سببه لتعدّله.</li></ol>
+      <p class="note">لا إنترنت؟ سجّل كالمعتاد، ويُحفظ على الهاتف ويُرفع وحده عند عودة الاتصال (عدا الفيديو).</p></div>
+    <div class="card mgr"><h3>🧭 للمشرف والرائد</h3><ol>
+      <li><b>الاعتماد:</b> من تنبيه «بانتظار اعتمادك» في الرئيسية، أو من «السجل».</li>
+      <li><b>التكليف:</b> في «مواعيد الخطة» اضغط «⋯ خيارات» ثم «👤 تكليف»؛ ويصل المكلَّف تذكير قبل الموعد.</li>
+      <li><b>منتصف الشهر:</b> يوم 15 انسخ نص الواتساب من الرئيسية وأرسله للفريق.</li>
+      <li><b>نهاية الشهر:</b> «المراجعة الشهرية» ثم «التقرير الشهري» قبل يوم 5، واختر له صوراً من «معرض الصور».</li>
+      <li><b>الدورات:</b> في السجل «👥 المشاركون» ← «رابط تسجيل الحضور» ← «جلب المسجلين» ← «شهادات الحضور».</li></ol></div>
+    <div class="card"><h3>🎨 معاني الألوان</h3><p><span class="tag done">منفذ</span> <span class="tag wait">بانتظار الاعتماد</span> <span class="tag late">متأخر</span> <span class="tag">قادم</span> <span class="tag post">مؤجل</span> <span class="tag cancel">ملغى</span></p>
+      <p class="note">النشاط «معتمد» يدخل في التقارير والأرقام، و«بانتظار الاعتماد» لا يدخل حتى يُعتمد، و«المردود» يُعدَّل ثم يُعاد.</p></div>
+    <div class="card"><h3>🔤 اللغة</h3><p>زر <b>FR</b> أعلى الشاشة يحوّل الواجهة إلى الفرنسية، وزر <b>عربي</b> يعيدها.</p></div>
+  </section>
   <section class="view" id="v-gal">
     <h2>معرض الصور</h2>
     <div class="filters"><select id="gm" aria-label="الشهر"></select><select id="gk" aria-label="النوع"></select><select id="gr" aria-label="الإقليم"></select></div>
@@ -539,7 +575,7 @@ label.b{display:inline-flex;align-items:center;gap:6px;font-weight:600;border-ra
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 16 — ديسمبر 2026م</p>
+    <p class="note">الإصدار 17 — ديسمبر 2026م</p>
   </section>
 </main>
 <script>
@@ -814,14 +850,14 @@ function stats(){
   const y = AP.filter(inY), plan = Y().plan.filter(p => STM[p.id] !== 'cancel'), tg = Y().targets;
   const done = plan.filter(p => STM[p.id] === 'done').length, late = plan.filter(p => STM[p.id] === 'late').length;
   const pend = S.entries.filter(e => inY(e) && stOf(e) === 'pending' && e.k !== 'exp').length;
-  const items = [['أنشطة معتمدة', y.filter(e => e.k !== 'exp').length], ['بانتظار الاعتماد', pend, pend ? 'warn' : ''], ['مواعيد منفذة', done + ' / ' + plan.length], ['مواعيد متأخرة', late, late ? 'warn' : '']];
-  if (Y().trainees) items.push(['متدربو الدورات', y.filter(e => e.k === 'crs').reduce((a,e) => a + (+e.a || 0), 0) + ' / ' + Y().trainees]);
-  const ls = (tg.lec || 0) + (tg.sem || 0); if (ls) items.push(['المحاضرات والندوات', sumOf('lec', y) + sumOf('sem', y) + ' / ' + ls]);
+  const items = [['أنشطة معتمدة', y.filter(e => e.k !== 'exp').length], ['بانتظار الاعتماد', pend, pend ? 'warn' : ''], ['مواعيد منفذة', `${done} من ${plan.length}`], ['مواعيد متأخرة', late, late ? 'warn' : '']];
+  if (Y().trainees) items.push(['متدربو الدورات', y.filter(e => e.k === 'crs').reduce((a,e) => a + (+e.a || 0), 0) + ' من ' + Y().trainees]);
+  const ls = (tg.lec || 0) + (tg.sem || 0); if (ls) items.push(['المحاضرات والندوات', sumOf('lec', y) + sumOf('sem', y) + ' من ' + ls]);
   const bTotal = Object.values(bud()).reduce((a,b) => a + b, 0), sp = costOf(y);
-  if (isFin()) items.push(['المصروف من الموازنة ($)', `${Math.round(sp)} / ${bTotal}`, sp > bTotal ? 'warn' : '']);
+  if (isFin()) items.push(['المصروف من الموازنة ($)', `${Math.round(sp)} من ${bTotal}`, sp > bTotal ? 'warn' : '']);
   $('#stats').innerHTML = items.map(i => `<div class="stat ${i[2]||''}"><small>${i[0]}</small><strong>${i[1]}</strong></div>`).join('');
 }
-function evRow(p){
+function evRow(p, compact){
   const st = STM[p.id], x = PX[p.id], d = pd(p);
   const xs = x ? `<div class="p"><span class="tag ${x.act === 'cancel' ? 'cancel' : 'post'}">${x.act === 'cancel' ? 'أُلغي' : 'أُجّل من ' + fmtD(p.d)}</span> السبب: ${esc(x.why)} <span class="note">(${esc(who(x.by))})</span></div>` : '';
   const btns = [];
@@ -831,12 +867,14 @@ function evRow(p){
     if (!x) btns.push(`<button class="b b2" data-pxp="${p.id}">تأجيل</button><button class="del" data-pxc="${p.id}">إلغاء</button><button class="b b2" data-pe="${p.id}">تعديل</button>`);
     else btns.push(`<button class="b b2" data-pxr="${p.id}">استعادة الموعد الأصلي</button>`);
   }
+  const main = btns.length && btns[0].includes('data-pid') ? btns.shift() : '', more = compact ? '' : btns.join('');
+  const actions = main + (more ? `<details class="mact"><summary>⋯ خيارات</summary><div>${more}</div></details>` : '');
   return `<div class="ev"><time>${fmtD(d)}<span class="h">${esc(hij(d))}</span></time><div><span class="tag ${st}">${ST[st]}</span><span class="tag">${esc(tName(p.k))}</span><div class="t">${esc(p.t)}</div><div class="p">${esc(p.p)}</div>${prepOf(p).who ? `<div class="p">👤 المسؤول: <b>${esc(who(prepOf(p).who))}</b>${prepOf(p).st ? ' · ' + PREPN[prepOf(p).st] : ''}</div>` : ''}${xs}</div>
-   <div class="act">${btns.join('')}</div></div>`;
+   <div class="act">${actions}</div></div>`;
 }
 function next(){
-  const up = Y().plan.filter(p => ['todo','late','post'].includes(STM[p.id])).sort((a,b) => pd(a).localeCompare(pd(b))).slice(0,4);
-  $('#next').innerHTML = up.length ? up.map(evRow).join('') : '<div class="empty">نُفّذت كل مواعيد الخطة.</div>';
+  const up = Y().plan.filter(p => ['todo','late','post'].includes(STM[p.id])).sort((a,b) => pd(a).localeCompare(pd(b))).slice(0,3);
+  $('#next').innerHTML = up.length ? up.map(p => evRow(p, true)).join('') : '<div class="empty">نُفّذت كل مواعيد الخطة.</div>';
 }
 function axes(){
   const y = AP.filter(inY), exp = frac(), tg = Y().targets;
@@ -856,12 +894,17 @@ function planList(){
 
 
 // --- role-based navigation: bottom bar & "more" sheet ---
+const NAVG = [['العمل اليومي', ['dash','plan','add','mine','log','gal']], ['التقارير', ['rep','rev','ann']], ['الإدارة', ['fin','perf','rec','usr','bak']], ['مساعدة', ['help']]];
+const NAVI = {dash:'🏠', plan:'📅', add:'➕', mine:'👤', log:'📋', gal:'🖼', rep:'📝', rev:'🔁', ann:'📊', fin:'💰', perf:'📈', rec:'🗂', usr:'👥', bak:'💾', help:'❓'};
 function moreSheet(){
-  const vis = [...document.querySelectorAll('header nav[role=tablist] button[data-v]')].filter(b => !b.classList.contains('hide'));
-  $('#moreGrid').innerHTML = vis.map(b => `<button type="button" data-v="${b.dataset.v}" aria-selected="${b.getAttribute('aria-selected')}">${esc(b.textContent)}</button>`).join('');
+  const nb = v => document.querySelector(`header nav[role=tablist] button[data-v="${v}"]`), ok = v => nb(v) && !nb(v).classList.contains('hide');
+  $('#moreGrid').innerHTML = NAVG.map(([h, vs]) => { const l = vs.filter(ok); return l.length ? `<h4>${h}</h4>` + l.map(v => `<button type="button" data-v="${v}" aria-selected="${nb(v).getAttribute('aria-selected')}"><span>${NAVI[v] || ''}</span>${esc(nb(v).textContent)}</button>`).join('') : ''; }).join('');
   $('#moreSheet').classList.remove('hide');
 }
 $('#bMore').addEventListener('click', moreSheet);
+try { if (!localStorage.getItem('ih_tip')) $('#tip').classList.remove('hide'); } catch(x) {}
+$('#tipX').addEventListener('click', () => { $('#tip').classList.add('hide'); try { localStorage.setItem('ih_tip', '1'); } catch(x) {} });
+document.addEventListener('click', ev => { if (ev.target.closest('[data-v="help"]')) { $('#tip').classList.add('hide'); try { localStorage.setItem('ih_tip', '1'); } catch(x) {} } });
 $('#moreClose').addEventListener('click', () => $('#moreSheet').classList.add('hide'));
 $('#moreSheet').addEventListener('click', ev => { if (ev.target.id === 'moreSheet' || ev.target.closest('[data-v]')) $('#moreSheet').classList.add('hide'); });
 const homeView = () => myRole() === 'volunteer' ? 'mine' : 'dash';
@@ -883,6 +926,7 @@ function mine(){
 }
 
 // --- assign a person to a plan item (stored in months/{m}.prep, used by reminders) ---
+document.addEventListener('click', ev => { const t = ev.target.closest('.list .t, .ev .t'); if (t && t.scrollHeight > t.clientHeight + 2 || t && t.classList.contains('open')) t.classList.toggle('open'); });
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-pas]'); if (!b) return;
   const pl = ALLPLAN.find(q => q.id === b.dataset.pas); if (!pl) return;
@@ -1202,7 +1246,7 @@ const PARTK = ['crs','sem','wom','lec'];
 function entCard(e){ const url = safeUrl(e.u);
     return (PENDW.has(e.id) ? '<div class="pendw">⏳ محفوظ على الهاتف، يُرفع عند عودة الإنترنت</div>' : '') + `<div class="ev"><time>${fmtD(e.d)}<span class="h">${e.d.slice(0,4)}</span></time>
     <div><span class="tag ${stOf(e)}">${STN[stOf(e)]}</span>${locked(monthOf(e)) ? '<span class="tag">🔒 شهر مقفل</span>' : ''}<span class="tag">${esc(tName(e.k))}</span>${+e.n > 1 ? `<span class="tag">× ${esc(e.n)}</span>` : ''}${e.a ? `<span class="tag">${esc(e.a)} حاضراً</span>` : ''}${+e.c > 0 && isFin() ? `<span class="tag cost">${esc(money(+e.c))}${e.l ? ' · ' + esc(lineName(e.l)) : ''}</span>` : ''}
-    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.reg, e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${(e.vid || []).map(v => safeUrl(v.url) ? `<br><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name || 'فيديو')}</a>` : '').join('')}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}${stOf(e) === 'rejected' && e.rj ? `<br><span class="miss">سبب الرد: ${esc(e.rj)}</span>` : ''}${stOf(e) !== 'approved' && missing(e).length ? `<br><span class="miss">ينقصه: ${esc(missing(e).join('، '))}</span>` : ''}<br><span class="note">${e.imp ? 'مستورد من التقارير الشهرية' : 'سجّله: ' + esc(who(e.by_user))}${e.upd_by ? ' · آخر تعديل: ' + esc(who(e.upd_by)) + ' ' + esc(e.upd_at || '') : ''}${e.ap_by ? ' · اعتمده: ' + esc(who(e.ap_by)) + ' ' + esc(e.ap_at || '') : ''}</span></div></div>
+    <div class="t">${esc(e.t || '—')}</div><div class="p">${esc([e.reg, e.p, e.by].filter(Boolean).join(' · '))}${e.note ? '<br>' + esc(e.note) : ''}${url ? `<br><a href="${esc(url)}" target="_blank" rel="noopener">رابط الفيديو أو التوثيق</a>` : ''}${(e.vid || []).map(v => safeUrl(v.url) ? `<br><a href="${esc(v.url)}" target="_blank" rel="noopener">🎥 ${esc(v.name || 'فيديو')}</a>` : '').join('')}${e.ph && e.ph.length ? `<br><button class="b b2" style="min-height:34px;padding:4px 12px;margin-top:6px" data-phshow="${esc(e.id)}">📷 ${e.ph.length} صور</button><div class="ph" id="ph-${esc(e.id)}"></div>` : ''}${stOf(e) === 'rejected' && e.rj ? `<br><span class="miss">سبب الرد: ${esc(e.rj)}</span>` : ''}${stOf(e) !== 'approved' && missing(e).length ? `<br><span class="miss">ينقصه: ${esc(missing(e).join('، '))}</span>` : ''}<br><span class="note">${e.imp ? (String(e.note || '').startsWith('مستورد') ? '' : 'مستورد') : 'سجّله: ' + esc(who(e.by_user))}${e.upd_by ? ' · آخر تعديل: ' + esc(who(e.upd_by)) + ' ' + esc(e.upd_at || '') : ''}${e.ap_by ? ' · اعتمده: ' + esc(who(e.ap_by)) + ' ' + esc(e.ap_at || '') : ''}</span></div></div>
     <div class="act">${canApprove() && stOf(e) === 'pending' && !locked(monthOf(e)) ? (missing(e).length ? '' : `<button class="b" data-apv="${esc(e.id)}">اعتماد</button>`) + `<button class="b b2" data-rej="${esc(e.id)}">رد</button>` : ''}${PARTK.includes(e.k) && (isMgr() || !user || e.by_user === user.email) ? `<button class="b b2" data-parts="${esc(e.id)}">👥 المشاركون</button>` : ''}${canEdit(e) ? `<button class="b b2" data-edit="${esc(e.id)}">تعديل</button><button class="del" data-del="${esc(e.id)}" aria-label="حذف">حذف</button>` : ''}</div></div>`; }
 function logList(){
   const m = $('#lm').value, t = $('#lt').value, u = $('#lu').value, q = $('#lq').value.trim(), sf = $('#ls').value;
@@ -1401,6 +1445,7 @@ function show(v){
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
   window.scrollTo(0, 0);
+  if (v === 'add' && !editing && $('#fDate') && !$('#fDate').value) { $('#fDate').value = today; fHij(); }
   const nb = document.querySelector(`nav button[data-v="${v}"]`); if (nb && nb.scrollIntoView) nb.scrollIntoView({block:'nearest', inline:'center'});
 }
 // --- photos: compressed JPEG in Firestore collection "media", loaded on demand ---
@@ -1552,7 +1597,7 @@ $('#bReset').addEventListener('click', async () => {
 });
 
 function openForm(e, plan){
-  editing = e ? e.id : null; lineTouched = false; $('#f').classList.remove('quick'); $('#qTypes').classList.add('hide');
+  editing = e ? e.id : null; lineTouched = false; $('#f').classList.remove('quick'); $('#fMore').open = !!(e && (+e.c > 0 || e.u || (e.vid && e.vid.length))); $('#qTypes').classList.add('hide');
   $('#formTitle').textContent = e ? 'تعديل نشاط' : 'تسجيل نشاط';
   $('#fDate').value = e ? e.d : plan ? (plan.d < today ? plan.d : today) : today;
   $('#fType').value = e ? e.k : plan ? plan.k : 'lec';
@@ -2159,7 +2204,8 @@ function alerts(){
   }
   if (user && isMgr()) Object.values(CONS).forEach(c => { const du = dueOf(c); if (['late','soon'].includes(du) && (!c.owner || c.owner === user.email || isFin()))
     A.push([du === 'late' ? 'r' : 'w', `📌 متابعة ${du === 'late' ? 'متأخرة' : 'قريبة'}: ${c.name}${c.next.what ? ' — ' + c.next.what : ''} (${fmtD(c.next.d)})`, `<button class="b b2" data-cv="${esc(c.id)}" data-go="rec">تسجيل زيارة</button>`]); });
-  $('#alerts').innerHTML = A.slice(0, 8).map(a => `<div class="alert ${a[0]}"><span>${esc(a[1])}</span>${a[2]}</div>`).join('');
+  const AL = a => `<div class="alert ${a[0]}"><span>${esc(a[1])}</span>${a[2]}</div>`;
+  $('#alerts').innerHTML = A.slice(0, 3).map(AL).join('') + (A.length > 3 ? `<details class="sec"><summary><span class="note">تنبيهات أخرى (${A.length - 3})</span></summary>${A.slice(3, 10).map(AL).join('')}</details>` : '');
 }
 document.addEventListener('click', ev => {
   const g = ev.target.closest('[data-go]'); if (!g) return;
@@ -2254,7 +2300,7 @@ window.addEventListener('hashchange', () => { const v = location.hash.slice(1); 
 
 
 // --- French interface for volunteers (text-level translation of the shared screens) ---
-const FR = {"لوحة المتابعة": "Tableau de bord", "مواعيد الخطة": "Calendrier du plan", "تسجيل نشاط": "Enregistrer une activité", "أعمالي": "Mes activités", "السجل": "Journal", "التقرير الشهري": "Rapport mensuel", "المالية": "Finances", "التقرير السنوي": "Rapport annuel", "المراجعة الشهرية": "Revue mensuelle", "السجلات": "Registres", "الأداء والتدقيق": "Performance et contrôle", "المستخدمون": "Utilisateurs", "النسخ الاحتياطي": "Sauvegarde", "الرئيسية": "Accueil", "الخطة": "Plan", "تسجيل": "Ajouter", "المزيد": "Plus", "كل الأقسام": "Toutes les sections", "إغلاق": "Fermer", "خروج": "Déconnexion", "متابعة أعمال الاحتساب": "Suivi des activités de Hisba", "جمهورية مالي": "République du Mali", "الدخول بحساب Google": "Se connecter avec Google", "سجّل الدخول بحساب Google المأذون له لترى البيانات وتحدّثها مباشرة على كل أجهزتك.": "Connectez-vous avec le compte Google autorisé pour voir et mettre à jour les données sur tous vos appareils.", "🔔 تفعيل الإشعارات": "🔔 Activer les notifications", "محفوظ في هذا الجهاز": "Enregistré sur cet appareil", "حُفظ واعتُمد ✓": "Enregistré et validé ✓", "مشرف": "Superviseur", "رائد": "Responsable", "إداري": "Administratif", "متطوع": "Bénévole", "تسجيل سريع": "Saisie rapide", "تعديل نشاط": "Modifier l’activité", "التاريخ": "Date", "نوع النشاط": "Type d’activité", "العنوان أو الموضوع": "Titre ou sujet", "الإقليم أو المنطقة": "Région ou cercle", "المكان (المسجد أو الحي)": "Lieu (mosquée ou quartier)", "العدد": "Nombre", "عدد الحاضرين": "Nombre de participants", "الصور (حتى 4)": "Photos (4 max.)", "📷 التقاط صورة": "📷 Prendre une photo", "🖼 اختيار من الجهاز": "🖼 Choisir sur l’appareil", "الصور تحتاج الدخول بحساب Google.": "Les photos exigent une connexion Google.", "ملاحظات": "Remarques", "حفظ النشاط": "Enregistrer", "إلغاء": "Annuler", "المنفذون": "Exécutants", "المتطوعون الحاضرون": "Bénévoles présents", "رابط آخر للتوثيق (اختياري)": "Autre lien de preuve (facultatif)", "الفيديو (حتى 2، يُحفظ في Google Drive)": "Vidéo (2 max., enregistrée sur Google Drive)", "🎥 تصوير فيديو": "🎥 Filmer", "📁 اختيار فيديو": "📁 Choisir une vidéo", "الشخصية أو الجهة (من سجل الشخصيات)": "Personnalité ou organisme (registre)", "مثال: الاحتساب في الإسلام": "Ex. : La Hisba en islam", "مثال: مسجد التقوى – جيليبوغو": "Ex. : Mosquée At-Taqwa – Djélibougou", "إلزامي للمحاضرات والندوات والدورات": "Obligatoire pour conférences, séminaires et formations", "نتائج، ملاحظات...": "Résultats, remarques…", "منفذون آخرون من خارج المستخدمين (اختياري)": "Autres exécutants (facultatif)", "رابط YouTube أو Facebook": "Lien YouTube ou Facebook", "اختر الإقليم أو المنطقة.": "Choisissez la région.", "اختر التاريخ.": "Choisissez la date.", "اكتب العنوان أو الموضوع.": "Écrivez le titre ou le sujet.", "حدّد المنفذين.": "Indiquez les exécutants.", "لا يُسجَّل نشاط بتاريخ لم يأتِ بعد.": "Une date future n’est pas permise.", "انتظر حتى يكتمل رفع الفيديو.": "Attendez la fin de l’envoi de la vidéo.", "هذا النشاط في شهر مقفل.": "Ce mois est clôturé.", "الرابط يجب أن يبدأ بـ https://": "Le lien doit commencer par https://", "جارٍ تجهيز الصور…": "Préparation des photos…", "— اختر —": "— Choisir —", "منفذ": "Réalisé", "بانتظار الاعتماد": "En attente de validation", "متأخر": "En retard", "قادم": "À venir", "مؤجل": "Reporté", "ملغى": "Annulé", "معتمد": "Validé", "مردود": "Refusé", "لم يبدأ": "Non commencé", "قيد التجهيز": "En préparation", "جاهز": "Prêt", "مهامي القادمة": "Mes prochaines tâches", "مردود يحتاج تعديلاً": "Refusé, à corriger", "آخر ما سجّلتُ": "Mes derniers enregistrements", "معتمد هذا الشهر": "Validé ce mois", "مهام قادمة": "Tâches à venir", "لا شيء.": "Rien.", "لا مواعيد مكلَّف بها الآن. يكلّفك المشرف أو الرائد من «مواعيد الخطة» أو المراجعة الشهرية.": "Aucune tâche assignée pour l’instant. Le superviseur ou le responsable vous en assigne depuis le calendrier ou la revue mensuelle.", "تسجيل التنفيذ": "Enregistrer la réalisation", "معرض الصور": "Galerie photos", "كل الأشهر": "Tous les mois", "كل الأنواع": "Tous les types", "كل الأقاليم": "Toutes les régions", "عرض المزيد": "Voir plus", "تعديل": "Modifier", "حذف": "Supprimer", "تأكيد الحذف؟": "Confirmer ?", "👥 المشاركون": "👥 Participants", "👤 تكليف": "👤 Assigner", "اعتماد": "Valider", "رد": "Refuser", "القائمة": "Liste", "التقويم الشهري": "Calendrier mensuel", "طباعة التقويم": "Imprimer le calendrier", "الاثنين": "Lundi", "الثلاثاء": "Mardi", "الأربعاء": "Mercredi", "الخميس": "Jeudi", "الجمعة": "Vendredi", "السبت": "Samedi", "الأحد": "Dimanche", "سجل المشاركين": "Liste des participants", "حفظ": "Enregistrer", "🎓 شهادات الحضور PDF": "🎓 Attestations PDF", "تنزيل القائمة": "Télécharger la liste", "محاضرة": "Conférence", "ندوة": "Séminaire", "لقاء الحسبة النسائية": "Rencontre Hisba féminine", "دورة تدريبية": "Formation", "حصة مادة الاحتساب بجامعة التعاون": "Cours de Hisba – Université At-Taâwun", "كتاب مقروء ملخَّص": "Livre lu et résumé", "حملة احتسابية": "Campagne", "نصيحة مباشرة": "Conseil direct", "نزول ميداني": "Sortie de terrain", "بلاغ ضد صفحة فاسدة": "Signalement d’une page nuisible", "برنامج إذاعي": "Émission radio", "إعادة بث خطبة أو محاضرة في إذاعة": "Rediffusion radio", "مطوية": "Dépliant", "منشور إلكتروني أو بطاقة توعوية": "Publication en ligne ou carte", "مقال": "Article", "مادة صوتية أو مرئية": "Audio ou vidéo", "زيارة أو لقاء بشخصية مؤثرة": "Visite à une personnalité", "تواصل مع جهة رسمية أو تطوعية": "Contact avec un organisme", "شراكة": "Partenariat", "خطبة جمعة احتسابية": "Sermon du vendredi", "درس علمي": "Cours", "لقاء مع المتطوعين": "Réunion des bénévoles", "اجتماع إداري": "Réunion administrative", "أعضاء جدد في المجموعات": "Nouveaux membres des groupes", "مستقطبون للعمل الاحتسابي": "Personnes recrutées", "مصروف إداري (مكافأة أو رصيد)": "Dépense administrative", "بماكو – البلدية الأولى": "Bamako – Commune I", "بماكو – البلدية الثانية": "Bamako – Commune II", "بماكو – البلدية الثالثة": "Bamako – Commune III", "بماكو – البلدية الرابعة": "Bamako – Commune IV", "بماكو – البلدية الخامسة": "Bamako – Commune V", "بماكو – البلدية السادسة": "Bamako – Commune VI", "كاتي": "Kati", "كوليكورو": "Koulikoro", "كاي": "Kayes", "سيكاسو": "Sikasso", "سيقو": "Ségou", "موبتي": "Mopti", "تمبكتو": "Tombouctou", "غاو": "Gao", "كيدال": "Kidal", "تاوديني": "Taoudéni", "ميناكا": "Ménaka", "نيورو": "Nioro", "كيتا": "Kita", "ديويلا": "Dioïla", "نارا": "Nara", "بوغوني": "Bougouni", "كوتيالا": "Koutiala", "سان": "San", "دوينتزا": "Douentza", "بندياغارا": "Bandiagara", "أخرى": "Autre"};
+const FR = {"لوحة المتابعة": "Tableau de bord", "مواعيد الخطة": "Calendrier du plan", "تسجيل نشاط": "Enregistrer une activité", "أعمالي": "Mes activités", "السجل": "Journal", "التقرير الشهري": "Rapport mensuel", "المالية": "Finances", "التقرير السنوي": "Rapport annuel", "المراجعة الشهرية": "Revue mensuelle", "السجلات": "Registres", "الأداء والتدقيق": "Performance et contrôle", "المستخدمون": "Utilisateurs", "النسخ الاحتياطي": "Sauvegarde", "الرئيسية": "Accueil", "الخطة": "Plan", "تسجيل": "Ajouter", "المزيد": "Plus", "كل الأقسام": "Toutes les sections", "إغلاق": "Fermer", "خروج": "Déconnexion", "متابعة أعمال الاحتساب": "Suivi des activités de Hisba", "جمهورية مالي": "République du Mali", "الدخول بحساب Google": "Se connecter avec Google", "سجّل الدخول بحساب Google المأذون له لترى البيانات وتحدّثها مباشرة على كل أجهزتك.": "Connectez-vous avec le compte Google autorisé pour voir et mettre à jour les données sur tous vos appareils.", "🔔 تفعيل الإشعارات": "🔔 Activer les notifications", "محفوظ في هذا الجهاز": "Enregistré sur cet appareil", "حُفظ واعتُمد ✓": "Enregistré et validé ✓", "مشرف": "Superviseur", "رائد": "Responsable", "إداري": "Administratif", "متطوع": "Bénévole", "تسجيل سريع": "Saisie rapide", "تعديل نشاط": "Modifier l’activité", "التاريخ": "Date", "نوع النشاط": "Type d’activité", "العنوان أو الموضوع": "Titre ou sujet", "الإقليم أو المنطقة": "Région ou cercle", "المكان (المسجد أو الحي)": "Lieu (mosquée ou quartier)", "العدد": "Nombre", "عدد الحاضرين": "Nombre de participants", "الصور (حتى 4)": "Photos (4 max.)", "📷 التقاط صورة": "📷 Prendre une photo", "🖼 اختيار من الجهاز": "🖼 Choisir sur l’appareil", "الصور تحتاج الدخول بحساب Google.": "Les photos exigent une connexion Google.", "ملاحظات": "Remarques", "حفظ النشاط": "Enregistrer", "إلغاء": "Annuler", "المنفذون": "Exécutants", "المتطوعون الحاضرون": "Bénévoles présents", "رابط آخر للتوثيق (اختياري)": "Autre lien de preuve (facultatif)", "الفيديو (حتى 2، يُحفظ في Google Drive)": "Vidéo (2 max., enregistrée sur Google Drive)", "🎥 تصوير فيديو": "🎥 Filmer", "📁 اختيار فيديو": "📁 Choisir une vidéo", "الشخصية أو الجهة (من سجل الشخصيات)": "Personnalité ou organisme (registre)", "مثال: الاحتساب في الإسلام": "Ex. : La Hisba en islam", "مثال: مسجد التقوى – جيليبوغو": "Ex. : Mosquée At-Taqwa – Djélibougou", "إلزامي للمحاضرات والندوات والدورات": "Obligatoire pour conférences, séminaires et formations", "نتائج، ملاحظات...": "Résultats, remarques…", "منفذون آخرون من خارج المستخدمين (اختياري)": "Autres exécutants (facultatif)", "رابط YouTube أو Facebook": "Lien YouTube ou Facebook", "اختر الإقليم أو المنطقة.": "Choisissez la région.", "اختر التاريخ.": "Choisissez la date.", "اكتب العنوان أو الموضوع.": "Écrivez le titre ou le sujet.", "حدّد المنفذين.": "Indiquez les exécutants.", "لا يُسجَّل نشاط بتاريخ لم يأتِ بعد.": "Une date future n’est pas permise.", "انتظر حتى يكتمل رفع الفيديو.": "Attendez la fin de l’envoi de la vidéo.", "هذا النشاط في شهر مقفل.": "Ce mois est clôturé.", "الرابط يجب أن يبدأ بـ https://": "Le lien doit commencer par https://", "جارٍ تجهيز الصور…": "Préparation des photos…", "— اختر —": "— Choisir —", "منفذ": "Réalisé", "بانتظار الاعتماد": "En attente de validation", "متأخر": "En retard", "قادم": "À venir", "مؤجل": "Reporté", "ملغى": "Annulé", "معتمد": "Validé", "مردود": "Refusé", "لم يبدأ": "Non commencé", "قيد التجهيز": "En préparation", "جاهز": "Prêt", "مهامي القادمة": "Mes prochaines tâches", "مردود يحتاج تعديلاً": "Refusé, à corriger", "آخر ما سجّلتُ": "Mes derniers enregistrements", "معتمد هذا الشهر": "Validé ce mois", "مهام قادمة": "Tâches à venir", "لا شيء.": "Rien.", "لا مواعيد مكلَّف بها الآن. يكلّفك المشرف أو الرائد من «مواعيد الخطة» أو المراجعة الشهرية.": "Aucune tâche assignée pour l’instant. Le superviseur ou le responsable vous en assigne depuis le calendrier ou la revue mensuelle.", "تسجيل التنفيذ": "Enregistrer la réalisation", "دليل الاستخدام": "Guide d’utilisation", "العمل اليومي": "Travail quotidien", "التقارير": "Rapports", "الإدارة": "Administration", "مساعدة": "Aide", "⋯ خيارات": "⋯ Options", "خيارات إضافية: الفيديو، رابط التوثيق، التكلفة": "Options : vidéo, lien de preuve, coût", "ℹ️ متى يُعتمد النشاط؟": "ℹ️ Quand une activité est-elle validée ?", "كل مواعيد الخطة ←": "Tout le calendrier →", "التقدم حسب المحاور": "Progression par axe", "القادم في الخطة": "Prochainement", "أرقام سريعة": "Chiffres clés", "الدليل": "Guide", "👋 جديد في التطبيق؟ اقرأ «دليل الاستخدام» في دقيقة.": "👋 Nouveau ? Lisez le guide en une minute.", "👤 للمتطوع: خمس خطوات": "👤 Bénévole : cinq étapes", "🎨 معاني الألوان": "🎨 Les couleurs", "🔤 اللغة": "🔤 Langue", "معرض الصور": "Galerie photos", "كل الأشهر": "Tous les mois", "كل الأنواع": "Tous les types", "كل الأقاليم": "Toutes les régions", "عرض المزيد": "Voir plus", "تعديل": "Modifier", "حذف": "Supprimer", "تأكيد الحذف؟": "Confirmer ?", "👥 المشاركون": "👥 Participants", "👤 تكليف": "👤 Assigner", "اعتماد": "Valider", "رد": "Refuser", "القائمة": "Liste", "التقويم الشهري": "Calendrier mensuel", "طباعة التقويم": "Imprimer le calendrier", "الاثنين": "Lundi", "الثلاثاء": "Mardi", "الأربعاء": "Mercredi", "الخميس": "Jeudi", "الجمعة": "Vendredi", "السبت": "Samedi", "الأحد": "Dimanche", "سجل المشاركين": "Liste des participants", "حفظ": "Enregistrer", "🎓 شهادات الحضور PDF": "🎓 Attestations PDF", "تنزيل القائمة": "Télécharger la liste", "محاضرة": "Conférence", "ندوة": "Séminaire", "لقاء الحسبة النسائية": "Rencontre Hisba féminine", "دورة تدريبية": "Formation", "حصة مادة الاحتساب بجامعة التعاون": "Cours de Hisba – Université At-Taâwun", "كتاب مقروء ملخَّص": "Livre lu et résumé", "حملة احتسابية": "Campagne", "نصيحة مباشرة": "Conseil direct", "نزول ميداني": "Sortie de terrain", "بلاغ ضد صفحة فاسدة": "Signalement d’une page nuisible", "برنامج إذاعي": "Émission radio", "إعادة بث خطبة أو محاضرة في إذاعة": "Rediffusion radio", "مطوية": "Dépliant", "منشور إلكتروني أو بطاقة توعوية": "Publication en ligne ou carte", "مقال": "Article", "مادة صوتية أو مرئية": "Audio ou vidéo", "زيارة أو لقاء بشخصية مؤثرة": "Visite à une personnalité", "تواصل مع جهة رسمية أو تطوعية": "Contact avec un organisme", "شراكة": "Partenariat", "خطبة جمعة احتسابية": "Sermon du vendredi", "درس علمي": "Cours", "لقاء مع المتطوعين": "Réunion des bénévoles", "اجتماع إداري": "Réunion administrative", "أعضاء جدد في المجموعات": "Nouveaux membres des groupes", "مستقطبون للعمل الاحتسابي": "Personnes recrutées", "مصروف إداري (مكافأة أو رصيد)": "Dépense administrative", "بماكو – البلدية الأولى": "Bamako – Commune I", "بماكو – البلدية الثانية": "Bamako – Commune II", "بماكو – البلدية الثالثة": "Bamako – Commune III", "بماكو – البلدية الرابعة": "Bamako – Commune IV", "بماكو – البلدية الخامسة": "Bamako – Commune V", "بماكو – البلدية السادسة": "Bamako – Commune VI", "كاتي": "Kati", "كوليكورو": "Koulikoro", "كاي": "Kayes", "سيكاسو": "Sikasso", "سيقو": "Ségou", "موبتي": "Mopti", "تمبكتو": "Tombouctou", "غاو": "Gao", "كيدال": "Kidal", "تاوديني": "Taoudéni", "ميناكا": "Ménaka", "نيورو": "Nioro", "كيتا": "Kita", "ديويلا": "Dioïla", "نارا": "Nara", "بوغوني": "Bougouni", "كوتيالا": "Koutiala", "سان": "San", "دوينتزا": "Douentza", "بندياغارا": "Bandiagara", "أخرى": "Autre"};
 const FRM = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 let LANG = (() => { try { return localStorage.getItem('ih_lang') || 'ar'; } catch(x) { return 'ar'; } })();
 function frText(t){
