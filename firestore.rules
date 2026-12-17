@@ -90,6 +90,15 @@ service cloud.firestore {
       allow read, delete: if manager();
       allow update: if false;
     }
+    match /kh/{id} {
+      allow read: if member();
+      allow create, update: if fin() && request.resource.data.keys().hasOnly(['q', 's', 'r', 'd', 'by', 'at'])
+        && request.resource.data.q is string && request.resource.data.q.size() <= 1000
+        && request.resource.data.s is string && request.resource.data.s.size() <= 200
+        && request.resource.data.r is string && request.resource.data.r.size() <= 1000
+        && request.resource.data.d is string && request.resource.data.d.size() <= 10;
+      allow delete: if fin();
+    }
     match /parts/{id} {
       allow read: if manager() || (member() && resource.data.owner == me());
       allow create: if member() && request.resource.data.by == me() && request.resource.data.list.size() <= 500

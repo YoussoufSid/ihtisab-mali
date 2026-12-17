@@ -51,6 +51,17 @@ const st = e => e.st || 'approved';
   cs.forEach(d => { const c = d.data(), n = c.next || {}; if (!n.d || n.done) return; const left = days(n.d, today); if (left > 1) return;
     const to = c.owner ? [c.owner] : fins; to.forEach(t => push(t, left < 0 ? 'متابعة متأخرة' : 'متابعة مستحقة', `${c.name}${n.what ? ' — ' + n.what : ''} (${fmtD(n.d)})`, [`fu_${d.id}_${n.d}_${left < 0 ? 'late' : 'due'}_${t}`])); });
 
+  // 9) خاطرة اليوم — صباحاً، بالاختيار نفسه الذي يعرضه التطبيق
+  if (new Date().getUTCHours() < 10) {
+    let KHB = []; try { KHB = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../khawatir.json'), 'utf8')); } catch (x) {}
+    let KHC = []; try { KHC = (await db.collection('kh').get()).docs.map(d => Object.assign({id: d.id}, d.data())); } catch (x) {}
+    const dayNo = d => Math.floor(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 864e5);
+    const list = KHB.concat(KHC.filter(k => !k.d).sort((a, b) => String(a.at).localeCompare(String(b.at)) || String(a.id).localeCompare(String(b.id))));
+    const k = KHC.find(c => c.d === today) || (list.length ? list[dayNo(today) % list.length] : null);
+    if (k) { const q = k.q.length > 110 ? k.q.slice(0, 108) + '…' : k.q;
+      Object.keys(U).filter(u => U[u].role).forEach(u => push(u, '💡 خاطرة اليوم', `${q} [${k.s}]`, [`kh_${today}_${u}`])); }
+  }
+
   // 8) تقرير منتصف الشهر (يوم 15 و16) من آخر ملخص نشره المشرف أو الرائد
   const dom = +today.slice(8), curM = today.slice(0, 7);
   if (dom === 15 || dom === 16) {
