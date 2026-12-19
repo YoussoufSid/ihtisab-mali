@@ -92,7 +92,10 @@ service cloud.firestore {
     }
     match /kh/{id} {
       allow read: if member();
-      allow create, update: if fin() && request.resource.data.keys().hasOnly(['q', 's', 'r', 'd', 'by', 'at'])
+      allow create, update: if fin() && request.resource.data.keys().hasOnly(['q', 's', 'r', 'd', 'by', 'at', 'qf', 'sf', 'rf'])
+        && (!('qf' in request.resource.data) || (request.resource.data.qf is string && request.resource.data.qf.size() <= 1200))
+        && (!('sf' in request.resource.data) || (request.resource.data.sf is string && request.resource.data.sf.size() <= 250))
+        && (!('rf' in request.resource.data) || (request.resource.data.rf is string && request.resource.data.rf.size() <= 1200))
         && request.resource.data.q is string && request.resource.data.q.size() <= 1000
         && request.resource.data.s is string && request.resource.data.s.size() <= 200
         && request.resource.data.r is string && request.resource.data.r.size() <= 1000
