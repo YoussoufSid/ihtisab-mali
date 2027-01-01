@@ -25,12 +25,14 @@ const MSG = {
   ap: (l, m) => ({ar: ['اعتُمد التقرير ✓', `اعتُمد تقرير ${mName(m, l)}. جزاكم الله خيراً.`], en: ['Report approved ✓', `The ${mName(m, l)} report is approved. May Allah reward you.`], fr: ['Rapport approuvé ✓', `Le rapport de ${mName(m, l)} est approuvé. Qu'Allah vous récompense.`]}[l]),
   sub: (l, c, m) => ({ar: ['تقرير بانتظار اعتمادك', `${cName(c, l)} — ${mName(m, l)}`], en: ['Report awaiting your approval', `${cName(c, l)} — ${mName(m, l)}`], fr: ['Rapport à approuver', `${cName(c, l)} — ${mName(m, l)}`]}[l]),
   actp: (l, n, who) => ({ar: ['نشاط بانتظار اعتمادك', n > 1 ? `${n} أنشطة جديدة من المتطوعين` : `نشاط جديد من ${who}`], en: ['Activity awaiting approval', n > 1 ? `${n} new activities from volunteers` : `New activity from ${who}`], fr: ['Activité à approuver', n > 1 ? `${n} nouvelles activités des bénévoles` : `Nouvelle activité de ${who}`]}[l]),
+  apa: (l, n) => ({ar: ['اعتُمد نشاطك ✓', n > 1 ? `اعتمد الرائد ${n} من أنشطتك. جزاك الله خيراً.` : 'اعتمد الرائد نشاطك. جزاك الله خيراً.'], en: ['Activity approved ✓', n > 1 ? `The pioneer approved ${n} of your activities. May Allah reward you.` : 'The pioneer approved your activity. May Allah reward you.'], fr: ['Activité approuvée ✓', n > 1 ? `Le pionnier a approuvé ${n} de vos activités. Qu'Allah vous récompense.` : "Le pionnier a approuvé votre activité. Qu'Allah vous récompense."]}[l]),
   lateGS: (l, m, cs) => ({ar: ['دول لم ترفع تقريرها', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join('، ')}`], en: ['Countries without a report', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join(', ')}`], fr: ['Pays sans rapport', `${mName(m, l)} : ${cs.map(c => cName(c, l)).join(', ')}`]}[l])
 };
 
 (async () => {
   const [us, cs, rs, ts, ss, ns] = await Promise.all([db.collection('rw_users').get(), db.collection('rw_countries').get(), db.collection('rw_reports').get(),
     db.collection('rw_tokens').get(), db.collection('rw_settings').doc('main').get(), db.collection('rw_notif').where('at', '>=', addM(today.slice(0, 7), -3)).get()]);
+  const AA = (await db.collection('rw_acts').where('m', '>=', addM(today.slice(0, 7), -1)).get()).docs.map(d => Object.assign({id: d.id}, d.data())).filter(a => a.st === 'approved');
   const AP = (await db.collection('rw_acts').where('st', '==', 'pending').get()).docs.map(d => Object.assign({id: d.id}, d.data()));
   const U = {}; us.forEach(d => U[d.id] = d.data());
   const C = []; cs.forEach(d => { if (d.data().on !== false) C.push(d.id); });
@@ -63,6 +65,11 @@ const MSG = {
   // 5) أنشطة المتطوعين الجديدة → رائد الدولة
   C.forEach(c => { const l = AP.filter(a => a.c === c && !sent.has(`actp_${a.id}`)); if (!l.length) return;
     l.forEach(a => marks.add(`actp_${a.id}`)); cls(c).forEach(u => out.push({to: u, fn: lg => MSG.actp(lg, l.length, l[0].byName || '')})); });
+
+  // 6) نشاط المتطوع اعتُمد → المتطوع
+  const byVol = {};
+  AA.forEach(a => { if (U[a.by] && U[a.by].role === 'vol' && !sent.has(`apa_${a.id}`)) { marks.add(`apa_${a.id}`); (byVol[a.by] = byVol[a.by] || []).push(a); } });
+  Object.entries(byVol).forEach(([v, l]) => out.push({to: v, fn: lg => MSG.apa(lg, l.length)}));
 
   // الإرسال بلغة كل جهاز
   let ok = 0; const bad = [];
