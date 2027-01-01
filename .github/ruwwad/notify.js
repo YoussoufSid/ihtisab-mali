@@ -12,7 +12,8 @@ const MN = {ar: ['يناير','فبراير','مارس','أبريل','مايو',
 const CN = {NG: ["نيجيريا", "Nigeria", "Nigeria"], ML: ["مالي", "Mali", "Mali"], NE: ["النيجر", "Niger", "Niger"], SN: ["السنغال", "Senegal", "Sénégal"], GN: ["غينيا", "Guinea", "Guinée"], BF: ["بوركينا فاسو", "Burkina Faso", "Burkina Faso"], CI: ["ساحل العاج", "Côte d’Ivoire", "Côte d’Ivoire"], GH: ["غانا", "Ghana", "Ghana"], TD: ["تشاد", "Chad", "Tchad"], CM: ["الكاميرون", "Cameroon", "Cameroun"], BJ: ["بنين", "Benin", "Bénin"], TG: ["توغو", "Togo", "Togo"], MR: ["موريتانيا", "Mauritania", "Mauritanie"], GM: ["غامبيا", "Gambia", "Gambie"], SL: ["سيراليون", "Sierra Leone", "Sierra Leone"], LR: ["ليبيريا", "Liberia", "Libéria"], GW: ["غينيا بيساو", "Guinea-Bissau", "Guinée-Bissau"], CF: ["إفريقيا الوسطى", "Central African Rep.", "Centrafrique"], SD: ["السودان", "Sudan", "Soudan"], ET: ["إثيوبيا", "Ethiopia", "Éthiopie"], SO: ["الصومال", "Somalia", "Somalie"], DJ: ["جيبوتي", "Djibouti", "Djibouti"], KE: ["كينيا", "Kenya", "Kenya"], TZ: ["تنزانيا", "Tanzania", "Tanzanie"], UG: ["أوغندا", "Uganda", "Ouganda"], MZ: ["موزمبيق", "Mozambique", "Mozambique"], MG: ["مدغشقر", "Madagascar", "Madagascar"], KM: ["جزر القمر", "Comoros", "Comores"], CD: ["الكونغو الديمقراطية", "DR Congo", "RD Congo"], CG: ["الكونغو", "Congo", "Congo"], GA: ["الغابون", "Gabon", "Gabon"], ZA: ["جنوب إفريقيا", "South Africa", "Afrique du Sud"], MW: ["ملاوي", "Malawi", "Malawi"], RW: ["رواندا", "Rwanda", "Rwanda"], BI: ["بوروندي", "Burundi", "Burundi"]};
 const LI = {ar: 0, en: 1, fr: 2};
 const mName = (m, l) => `${MN[l][+m.slice(5) - 1]} ${m.slice(0, 4)}`;
-const cName = (c, l) => (CN[c] || [c, c, c])[LI[l]];
+let CD = {};
+const cName = (c, l) => (CD[c] && CD[c].name) || (CN[c] || [c, c, c])[LI[l]];
 // نصوص الإشعارات بثلاث لغات
 const MSG = {
   due: (l, m, d) => ({ar: ['تذكير: التقرير الشهري', `تقرير ${mName(m, l)} لم يُرفع بعد. آخر موعد ${d}.`],
@@ -35,7 +36,7 @@ const MSG = {
   const AA = (await db.collection('rw_acts').where('m', '>=', addM(today.slice(0, 7), -1)).get()).docs.map(d => Object.assign({id: d.id}, d.data())).filter(a => a.st === 'approved');
   const AP = (await db.collection('rw_acts').where('st', '==', 'pending').get()).docs.map(d => Object.assign({id: d.id}, d.data()));
   const U = {}; us.forEach(d => U[d.id] = d.data());
-  const C = []; cs.forEach(d => { if (d.data().on !== false) C.push(d.id); });
+  const C = []; cs.forEach(d => { CD[d.id] = d.data(); if (d.data().on !== false) C.push(d.id); });
   const R = {}; rs.forEach(d => R[d.id] = d.data());
   const T = {}; ts.forEach(d => { const x = d.data(); (T[x.email] = T[x.email] || []).push({tk: d.id, lang: LI[x.lang] != null ? x.lang : 'ar'}); });
   const due = (ss.exists && ss.data().due) || 5, sent = new Set(ns.docs.map(d => d.id));
@@ -45,11 +46,11 @@ const MSG = {
   const push = (to, key, fn) => { if (sent.has(key) || marks.has(key)) return; marks.add(key); out.push({to, fn}); };
 
   // 1) تذكير الرائد قبل آخر موعد بيومين، ويوم الموعد، ثم بعده إن تأخر
-  const pm = addM(today.slice(0, 7), -1), dueD = `${today.slice(0, 7)}-${String(due).padStart(2, '0')}`;
-  C.forEach(c => { const r = R[`${c}_${pm}`], st = r ? (r.st || 'draft') : 'none';
+  const pm = addM(today.slice(0, 7), -1), dueC = c => CD[c].due || due, dueD = c => `${today.slice(0, 7)}-${String(dueC(c)).padStart(2, '0')}`;
+  C.forEach(c => { const r = R[`${c}_${pm}`], st = r ? (r.st || 'draft') : 'none', due = dueC(c);
     if (['submitted', 'approved'].includes(st)) return;
     const when = day === due - 2 ? 'b2' : day === due ? 'd0' : day === due + 1 ? 'late' : null; if (!when) return;
-    cls(c).forEach(u => push(u, `due_${c}_${pm}_${when}_${u}`, l => when === 'late' ? MSG.late(l, pm) : MSG.due(l, pm, dueD)));
+    cls(c).forEach(u => push(u, `due_${c}_${pm}_${when}_${u}`, l => when === 'late' ? MSG.late(l, pm) : MSG.due(l, pm, dueD(c))));
   });
   // 2) إعادة التقرير أو اعتماده → الرائد
   Object.entries(R).forEach(([id, r]) => {
@@ -59,8 +60,8 @@ const MSG = {
     if (r.st === 'submitted' && r.sub) gss.forEach(g => push(g, `sub_${id}_${r.sub}_${g}`, l => MSG.sub(l, r.c, r.m)));
   });
   // 4) قائمة الدول المتأخرة للمشرف العام، مرة بعد آخر موعد
-  if (day === due + 1) { const late = C.filter(c => !['submitted', 'approved'].includes((R[`${c}_${pm}`] || {}).st));
-    if (late.length) gss.forEach(g => push(g, `lategs_${pm}_${g}`, l => MSG.lateGS(l, pm, late))); }
+  { const late = C.filter(c => day > dueC(c) && !['submitted', 'approved'].includes((R[`${c}_${pm}`] || {}).st));
+    if (late.length) gss.forEach(g => push(g, `lategs_${pm}_${late.join("")}_${g}`, l => MSG.lateGS(l, pm, late))); }
 
   // 5) أنشطة المتطوعين الجديدة → رائد الدولة
   C.forEach(c => { const l = AP.filter(a => a.c === c && !sent.has(`actp_${a.id}`)); if (!l.length) return;
