@@ -614,7 +614,7 @@ details.rules>summary{cursor:pointer;color:var(--g)}details.rules{margin-top:12p
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 26 — يناير 2027م</p>
+    <p class="note">الإصدار 27 — يناير 2027م</p>
   </section>
 </main>
 <script>
@@ -1473,12 +1473,17 @@ document.addEventListener('click', async ev => {
   catch(x) { return saveState('تعذّر الوصول إلى «رواد إفريقيا»: تأكد أن حسابك مسجّل فيه رائداً لمالي'); }
   if (cur && ['submitted', 'approved'].includes(cur.st)) return saveState(`تقرير ${mName(m)} مرفوع في «رواد إفريقيا» ولا يُستبدل`);
   if (!confirm(`إرسال إجابات ${mName(m)} إلى «رواد إفريقيا» مسودةً؟${cur ? ' ستحل محل المسودة الموجودة هناك.' : ''}\nتراجعها هناك ثم ترفعها للاعتماد.`)) return;
+  // تحويل الإجابات إلى استمارة «رواد إفريقيا» المطوّرة: الأرقام كما هي، والأسئلة المدموجة تُجمع نصوصها
+  const V = n => { const v = String((L[n - 1] || {}).a == null ? '' : L[n - 1].a).trim(); return v === '0' ? '' : v; };
+  const join = ns => ns.map(V).filter(Boolean).join('\n');
   const a = {};
-  L.forEach((x, i) => { const n = i + 1; let v = String(x.a == null ? '' : x.a).trim();
-    if (n === 50) v = /^نعم/.test(v) ? 'yes' : /^لا/.test(v) ? 'no' : '';
-    else if (RW_NUM.includes(n)) v = String(parseInt(v, 10) || 0);
-    else if (v === '0') v = '';
-    a['q' + n] = v.slice(0, 3000); });
+  RW_NUM.forEach(n => { a['q' + n] = String(parseInt(V(n), 10) || 0); });
+  [20, 23, 38, 47, 49, 51, 53].forEach(n => { a['q' + n] = V(n); });
+  const yn = v => /^نعم/.test(v) ? 'yes' : /^لا/.test(v) ? 'no' : '';
+  a.q8 = yn(V(8)); a.q50 = yn(V(50));
+  a.q62 = join([2, 6, 9, 11]); a.q65 = join([4, 21]); a.q63 = join([30, 33]); a.q64 = join([43, 44]);
+  a.q66 = join([13, 14, 18, 27, 29, 32, 36, 40]);
+  Object.keys(a).forEach(k => { a[k] = a[k].slice(0, 3000); });
   try {
     await fsw(ref.set({c: 'ML', m, y: m.slice(0, 4), a, st: cur && cur.st === 'returned' ? 'returned' : 'draft', by: user.email, byName: who(user.email), at: new Date().toISOString(), src: 'ihtisab-mali'}, {merge: true}));
     saveState(`أُرسل تقرير ${mName(m)} إلى «رواد إفريقيا» مسودةً ✓ افتح ruwwad-africa.web.app لمراجعته ورفعه`);

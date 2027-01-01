@@ -242,6 +242,7 @@ const TX = {
   wel_cl: ['أهلاً بك رائداً لدولتك. سجّل أنشطتك وأنشطة متطوعيك في «الأنشطة» طوال الشهر، وضع مواعيدك في «الخطة». في آخر الشهر افتح «التقرير» واضغط «املأ الأرقام من الأنشطة»، ثم راجعه وارفعه قبل الموعد.', 'Welcome, country pioneer. Record your and your volunteers’ activities in “Activities” during the month, and set your dates in “Plan”. At month end open “Report”, tap “Fill numbers from activities”, review and submit before the deadline.', 'Bienvenue, pionnier. Enregistrez les activités dans « Activités » pendant le mois et vos dates dans « Plan ». En fin de mois, ouvrez « Rapport », touchez « Remplir depuis les activités », vérifiez et envoyez avant la date limite.'],
   wel_vol: ['أهلاً بك متطوعاً. سجّل كل نشاط تقوم به بزر «＋ سجّل نشاطاً»، ويعتمده رائد دولتك.', 'Welcome, volunteer. Record each activity with “＋ Record an activity”; your country pioneer approves it.', 'Bienvenue, bénévole. Enregistrez chaque activité avec « ＋ Enregistrer une activité » ; le pionnier l’approuve.'],
   wel_gs: ['أهلاً بك مشرفاً عاماً. «اللوحة» تعرض حالة تقارير الدول كل شهر، فافتح التقرير المرفوع واعتمده أو أعده بملاحظة. «السنوي» للتقرير الموحد، و«الإدارة» للدول والمستخدمين وإعدادات كل دولة.', 'Welcome, general supervisor. “Dashboard” shows each country’s report status; open a submitted report to approve or return it. “Annual” holds the unified report, and “Admin” the countries, users and country settings.', 'Bienvenue, superviseur. « Tableau » montre l’état des rapports ; ouvrez un rapport envoyé pour l’approuver ou le renvoyer. « Annuel » : rapport unifié ; « Gestion » : pays, utilisateurs et paramètres.'],
+  legacy: ['إجابات من الاستمارة السابقة', 'Answers from the previous form', 'Réponses de l’ancien formulaire'],
   addQ: ['سؤال إضافي', 'Additional', 'Supplémentaire'],
   writeAr: ['✍️ اكتب بالعربية، والأرقام باللاتينية (0-9).', '✍️ Please write in Arabic, with Latin digits (0-9).', '✍️ Écrivez en arabe, avec des chiffres latins (0-9).'],
   notStarted: ['لم يبدأ هذا التقرير بعد.', 'This report has not been started yet.', "Ce rapport n'est pas encore commencé."],
@@ -296,9 +297,9 @@ const NOW = new Date(), THISM = `${NOW.getFullYear()}-${String(NOW.getMonth() + 
 const DEFM = NOW.getDate() >= 21 ? THISM : addM(THISM, -1);
 // ترتيب العرض: حسب القسم ثم الترتيب، ورقم العرض ثابت لكل الدول
 QS.sort((a, b) => a.s - b.s || a.o - b.o);
-const DNO = Object.fromEntries(QS.map((q, i) => [q.id, i + 1]));
+const QA = QS.filter(q => !q.old), DNO = Object.fromEntries(QA.map((q, i) => [q.id, i + 1]));
 const qNo = q => q.custom ? '★' + q.id.slice(1) : String(DNO[q.id]);
-const NUMQ = QS.filter(q => q.t === 'n');
+const NUMQ = QA.filter(q => q.t === 'n');
 const latin = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const num = v => { const n = parseInt(latin(v), 10); return isFinite(n) && n > 0 ? n : 0; };
 const fmt = n => Number(n || 0).toLocaleString('en-US');
@@ -318,15 +319,17 @@ const cName = c => { const k = (typeof S !== 'undefined' && S.C[c]) || {}; if (k
 const cFlag = c => (CLM[c] || {}).f || '🌍';
 
 // --- أنواع الأنشطة وربطها بأسئلة التقرير ---
-const ATY = [['field',1,2,'نزول ميداني','Field outing','Sortie terrain'],['adv',5,6,'نصيحة مباشرة','Direct advice','Conseil direct'],['off',7,9,'شكوى أو بلاغ لجهة رسمية','Official complaint','Plainte officielle'],
-  ['rep',10,11,'بلاغ ضد صفحة إلكترونية','Online page report','Signalement de page'],['post',12,14,'منشور إلكتروني','Online post','Publication en ligne'],['leaf',15,13,'منشور ورقي','Printed leaflet','Dépliant papier'],
-  ['media',16,18,'مادة صوتية أو كتاب','Audio or book','Audio ou livre'],['video',17,18,'مقطع فيديو','Video','Vidéo'],['vis',19,20,'لقاء أو زيارة','Meeting or visit','Rencontre ou visite'],
+// أنواع الأنشطة: [المفتاح، سؤال العدد، سؤال النص، عربي، إنجليزي، فرنسي]
+const ATY = [['field',1,62,'نزول ميداني','Field outing','Sortie terrain'],['adv',5,62,'نصيحة مباشرة','Direct advice','Conseil direct'],['off',7,62,'شكوى أو بلاغ لجهة رسمية','Official complaint','Plainte officielle'],
+  ['rep',10,62,'بلاغ ضد صفحة إلكترونية','Online page report','Signalement de page'],['post',12,66,'منشور إلكتروني','Online post','Publication en ligne'],['leaf',15,66,'منشور ورقي','Printed leaflet','Dépliant papier'],
+  ['media',16,66,'مادة صوتية','Audio material','Contenu audio'],['book',60,66,'كتاب أو كتيّب','Book or booklet','Livre ou livret'],['video',17,66,'مقطع فيديو (إعدادنا)','Video (produced)','Vidéo (produite)'],
+  ['rvid',61,0,'مقطع فيديو أُعيد نشره','Video reshared','Vidéo repartagée'],['vis',19,20,'لقاء أو زيارة','Meeting or visit','Rencontre ou visite'],
   ['part',22,23,'شراكة','Partnership','Partenariat'],['recr',24,0,'مستقطب للعمل الميداني','Field recruit','Recrue terrain'],['infl',25,0,'مؤثر مستقطب','Influencer recruited','Influenceur recruté'],
-  ['camp',26,27,'حملة','Campaign','Campagne'],['lec',28,29,'محاضرة','Lecture','Conférence'],['crs',31,32,'دورة أو ندوة','Course or seminar','Formation ou séminaire'],
-  ['radio',34,0,'برنامج إذاعي أو تلفزيوني','Radio or TV programme','Émission radio ou TV'],['art',35,36,'مقال','Article','Article'],['less',37,38,'درس علمي','Lesson','Cours'],
-  ['khut',39,40,'خطبة','Sermon','Sermon'],['newm',41,0,'أعضاء أضيفوا للمجموعات','People added to groups','Ajoutés aux groupes'],['read',42,43,'كتاب مقروء','Book read','Livre lu'],
+  ['camp',26,66,'حملة','Campaign','Campagne'],['lec',28,66,'محاضرة','Lecture','Conférence'],['crs',31,66,'دورة أو ندوة','Course or seminar','Formation ou séminaire'],
+  ['radio',34,66,'برنامج إذاعي أو تلفزيوني','Radio or TV programme','Émission radio ou TV'],['art',35,66,'مقال','Article','Article'],['less',37,38,'درس علمي','Lesson','Cours'],
+  ['khut',39,66,'خطبة','Sermon','Sermon'],['newm',41,0,'أعضاء جدد أضيفوا للمجموعات','People added to groups','Ajoutés aux groupes'],['read',42,64,'كتاب مقروء','Book read','Livre lu'],
   ['admin',45,0,'اجتماع إداري','Admin meeting','Réunion administrative'],['vmeet',46,47,'اجتماع المتطوعين','Volunteer meeting','Réunion des bénévoles'],
-  ['wom',0,49,'نشاط الحسبة النسائية','Women’s hisba activity','Activité de hisba féminine'],['oth',0,51,'نشاط آخر','Other activity','Autre activité']];
+  ['wom',55,49,'نشاط الحسبة النسائية','Women’s hisba activity','Activité de hisba féminine'],['oth',0,51,'نشاط آخر','Other activity','Autre activité']];
 const ATM = Object.fromEntries(ATY.map(x => [x[0], x]));
 const aName = k => { const x = ATM[k]; return x ? x[3 + LANGS.indexOf(L)] : k; };
 const today = () => new Date().toISOString().slice(0, 10);
@@ -343,11 +346,11 @@ const cfg = c => (c && S.C[c]) || {};
 const dueOf = (m, c) => `${addM(m, 1)}-${String(cfg(c).due || S.set.due || 5).padStart(2, '0')}`;
 const isLate = (r, m, c) => !['submitted', 'approved'].includes(stOf(r)) && new Date().toISOString().slice(0, 10) > dueOf(m, c || (r && r.c));
 // أسئلة دولة: الأساسية ناقص ما لا ينطبق، زائد أسئلتها الخاصة (قسم 9)
-const QSof = c => QS.filter(q => !(cfg(c).hide || []).includes(q.id)).concat((cfg(c).extra || []).map((x, i) => ({id: 'x' + (i + 1), t: 't', s: SECS.length, ar: x, en: x, fr: x, custom: true})));
+const QSof = (c, m) => QA.filter(q => !(cfg(c).hide || []).includes(q.id) && !(q.yearly && m && !m.endsWith('-12'))).concat((cfg(c).extra || []).map((x, i) => ({id: 'x' + (i + 1), t: 't', s: SECS.length, ar: x, en: x, fr: x, custom: true})));
 const SECSof = c => (cfg(c).extra || []).length ? SECS.concat({ar: TX.secX[0], en: TX.secX[1], fr: TX.secX[2]}) : SECS;
 const activeC = () => Object.keys(S.C).filter(c => S.C[c].on !== false).sort((a, b) => cName(a).localeCompare(cName(b), L));
 const pill = r => `<span class="pill st-${stOf(r)}">${t('st_' + stOf(r))}</span>`;
-const answeredN = r => r ? QSof(r.c).filter(q => r.a && String(r.a[q.id] == null ? '' : r.a[q.id]).trim() !== '').length : 0;
+const answeredN = r => r ? QSof(r.c, r.m).filter(q => r.a && String(r.a[q.id] == null ? '' : r.a[q.id]).trim() !== '').length : 0;
 
 // --- طبقة البيانات (Firebase، أو بيانات تجريبية على الجهاز عند الاختبار) ---
 const TEST = location.hostname === 'localhost' && new URLSearchParams(location.search).get('test');
@@ -444,7 +447,7 @@ function clView(){
   clRep(head);
 }
 function clRep(head){
-  const c = S.u.c, m = V.m, r = S.R[rid(c, m)], st = stOf(r), n = answeredN(r), NQ = QSof(c).length;
+  const c = S.u.c, m = V.m, r = S.R[rid(c, m)], st = stOf(r), n = answeredN(r || {c, m}), NQ = QSof(c, m).length;
   const months = []; for (let i = 0; i < 12; i++) months.push(addM(DEFM, -i));
   const past = Object.values(S.R).filter(x => x.c === c && x.m !== m).sort((a, b) => b.m.localeCompare(a.m));
   $('#app').innerHTML = `${head}
@@ -466,7 +469,7 @@ function reportView(c, m){
   const r = S.R[rid(c, m)], st = stOf(r), a = Object.assign({}, (r && r.a) || {}, DRAFT || {});
   render.key = rid(c, m) + st.replace('none', 'draft');
   const canEdit = role() === 'cl' && S.u.c === c && ['none', 'draft', 'returned'].includes(st);
-  const n = answeredN(r || {c}), QC = QSof(c);
+  const n = answeredN(r || {c, m}), QC = QSof(c, m);
   const secs = SECSof(c).map((s, si) => { const qs = QC.filter(q => q.s === si); if (!qs.length) return ''; const done = qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
     return `<details class="sec" data-si="${si}"${si === 0 || !canEdit ? ' open' : ''}><summary><span>${si + 1}. ${esc(tq(s))}</span><span class="cnt">${done}/${qs.length}</span></summary>
     ${qs.map(q => qHtml(q, a[q.id], canEdit)).join('')}</details>`; }).join('');
@@ -483,6 +486,7 @@ function reportView(c, m){
     <div class="prog"><i id="pg" style="width:${Math.round(n / QC.length * 100)}%"></i></div><div class="mut" id="pgT">${t('answered')} ${n} ${t('of')} ${QC.length}${canEdit ? ' · ' + t('autosave') : ''}</div>
   </div>
   ${histBox(r)}
+  ${legacyBox(r)}
   ${gsCountryBox(c, m)}
   ${st === 'none' && !canEdit ? `<div class="card"><p class="mut" style="margin:0">${t('notStarted')}</p></div>` : `<div id="form">${secs}</div>`}
   ${canEdit || gsAct ? `<div class="bar"><div class="in">
@@ -571,7 +575,7 @@ function cSetHtml(c){
     <label>${t('cDue')}</label><input id="csDue" inputmode="numeric" maxlength="2" style="max-width:90px" value="${esc(k.due || '')}">
     <label>${t('cRegions')}</label><textarea dir="auto" id="csReg" rows="3">${esc((k.regions || []).join('\n'))}</textarea>
     <details style="margin-top:10px"><summary><b>${t('cTargets')}</b></summary>${NUMQ.map(q => `<div class="tgr"><span>${esc(tq(q.k))}</span><input data-tg="${q.id}" inputmode="numeric" maxlength="6" value="${esc(tg[q.id] || '')}"></div>`).join('')}</details>
-    <details style="margin-top:10px"><summary><b>${t('cHide')}</b> (${(k.hide || []).length})</summary>${QS.map(q => `<label class="hq"><input type="checkbox" data-hq="${q.id}"${(k.hide || []).includes(q.id) ? ' checked' : ''}><span>${qNo(q)}. ${esc(tq(q))}${q.add ? ' (' + t('addQ') + ')' : ''}</span></label>`).join('')}</details>
+    <details style="margin-top:10px"><summary><b>${t('cHide')}</b> (${(k.hide || []).length})</summary>${QA.map(q => `<label class="hq"><input type="checkbox" data-hq="${q.id}"${(k.hide || []).includes(q.id) ? ' checked' : ''}><span>${qNo(q)}. ${esc(tq(q))}${q.add ? ' (' + t('addQ') + ')' : ''}</span></label>`).join('')}</details>
     <label>${t('cExtra')}</label><textarea dir="auto" id="csExtra" rows="3">${esc((k.extra || []).join('\n'))}</textarea>
     <p></p><div class="row"><button class="b b2" id="csCancel" type="button">${t('cancel')}</button><button class="b" id="csSave" type="button">${t('save')}</button></div></div>`;
 }
@@ -657,6 +661,12 @@ function volsHtml(){
 }
 const hAdd = (r, s, note) => ((r && r.h) || []).concat(Object.assign({s, by: S.me, at: new Date().toISOString()}, note ? {note} : {})).slice(-50);
 const uName = e => (S.U[e] && S.U[e].name) || (S.u && e === S.me && S.u.name) || (e ? e.split('@')[0] : '');
+// إجابات أسئلة أُلغيت بالدمج (تقارير قديمة أو مرسلة من تطبيق مالي)
+function legacyBox(r){
+  const l = r && r.a ? QS.filter(q => q.old && String(r.a[q.id] || '').trim()) : [];
+  if (!l.length) return '';
+  return `<details class="sec"><summary><span>${t('legacy')}</span><span class="cnt">${l.length}</span></summary>${l.map(q => `<div class="q"><div class="qt"><span>${esc(q.ar)}</span></div><div class="ro">${esc(r.a[q.id])}</div></div>`).join('')}</details>`;
+}
 function histBox(r){
   if (!r || !(r.h || []).length) return '';
   return `<details class="sec"><summary><span>${t('hist')}</span><span class="cnt">${r.h.length}</span></summary><div class="clist" style="padding:0 16px 10px">${r.h.slice().reverse().map(x =>
@@ -679,8 +689,8 @@ function welcome(){
 function exportExcel(){
   const y = V.y, reps = Object.values(S.R).filter(r => r.m.startsWith(y)).sort((a, b) => cName(a.c).localeCompare(cName(b.c), 'ar') || a.m.localeCompare(b.m));
   const cell = v => { v = String(v == null ? '' : v).replace(/\r?\n/g, ' / '); return /[",;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const head = [t('country'), t('month'), L === 'ar' ? 'الحالة' : L === 'fr' ? 'Statut' : 'Status'].concat(QS.map(q => qNo(q) + '. ' + (q.k ? tq(q.k) : tq(q).slice(0, 60))), [t('secX')]);
-  const rows = reps.map(r => [cName(r.c), r.m, t('st_' + stOf(r))].concat(QS.map(q => q.t === 'yn' ? (r.a && r.a[q.id] ? t(r.a[q.id]) : '') : (r.a || {})[q.id]),
+  const head = [t('country'), t('month'), L === 'ar' ? 'الحالة' : L === 'fr' ? 'Statut' : 'Status'].concat(QA.map(q => qNo(q) + '. ' + (q.k ? tq(q.k) : tq(q).slice(0, 60))), [t('secX')]);
+  const rows = reps.map(r => [cName(r.c), r.m, t('st_' + stOf(r))].concat(QA.map(q => q.t === 'yn' ? (r.a && r.a[q.id] ? t(r.a[q.id]) : '') : (r.a || {})[q.id]),
     [(cfg(r.c).extra || []).map((x, i) => x + ': ' + ((r.a || {})['x' + (i + 1)] || '')).join(' | ')]));
   const csv = '\ufeff' + [head].concat(rows).map(l => l.map(cell).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'})); a.download = `ruwwad-africa-${y}.csv`;
@@ -716,7 +726,7 @@ function fillFromActs(){
   DRAFT = DRAFT || Object.assign({}, (S.R[rid(c, m)] || {}).a || {});
   const nums = {}, txt = {};
   l.forEach(a => { const x = ATM[a.k]; if (!x) return; if (x[1]) nums[x[1]] = (nums[x[1]] || 0) + (+a.n || 1);
-    if (x[2]) (txt[x[2]] = txt[x[2]] || []).push(`${a.t || aName(a.k)}${a.p ? ' – ' + a.p : ''}${a.note && [2, 20, 23, 27, 47, 49, 51].includes(x[2]) ? ' (' + a.note + ')' : ''}`); });
+    if (x[2]) (txt[x[2]] = txt[x[2]] || []).push(`${[62, 66].includes(x[2]) ? aName(a.k) + ': ' : ''}${a.t || aName(a.k)}${a.p ? ' – ' + a.p : ''}${a.note && [20, 23, 47, 49, 51, 62].includes(x[2]) ? ' (' + a.note + ')' : ''}`); });
   // نكتب فقط الأرقام التي لها أنشطة، ولا نمس ما كتبه الرائد بيده لغيرها
   Object.entries(nums).forEach(([q, v]) => { DRAFT['q' + q] = String(v); });
   Object.entries(txt).forEach(([q, v]) => { if (!String(DRAFT['q' + q] || '').trim()) DRAFT['q' + q] = [...new Set(v)].join('\n'); });
@@ -727,7 +737,7 @@ function fillFromActs(){
 // --- الطباعة ---
 const printHead = (title, sub) => `<div class="ph"><img src="logo.png" alt=""><div><div class="po">${t('org')} — ${t('app')}</div><h1>${title}</h1><div>${sub}</div></div></div>`;
 function printReport(c, m){
-  const r = S.R[rid(c, m)] || {}, a = r.a || {}, QC = QSof(c);
+  const r = S.R[rid(c, m)] || {}, a = r.a || {}, QC = QSof(c, m);
   const nums = QC.filter(q => q.t === 'n');
   $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}">${printHead(`${t('report')} — ${esc(cName(c))}`, `${mName(m)} · ${t('st_' + stOf(r))}`)}
   <h2>${t('summary')}</h2><table><tbody>${nums.map(q => `<tr><td>${esc(tq(q.k))}</td><td class="n"><b>${fmt(num(a[q.id]))}</b></td></tr>`).join('')}</tbody></table>
@@ -764,7 +774,7 @@ function flush(extra){
   return write(DB.set('rw_reports', id, o, true));
 }
 function updProg(){
-  const QC = QSof(V.open.c), a = DRAFT || {}, n = QC.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
+  const QC = QSof(V.open.c, V.open.m), a = DRAFT || {}, n = QC.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
   if ($('#pg')) { $('#pg').style.width = Math.round(n / QC.length * 100) + '%'; $('#pgT').textContent = `${t('answered')} ${n} ${t('of')} ${QC.length} · ${t('autosave')}`; }
   document.querySelectorAll('#form details.sec').forEach(d => { const si = +d.dataset.si, qs = QC.filter(q => q.s === si); d.querySelector('.cnt').textContent = `${qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length}/${qs.length}`; });
 }
@@ -791,7 +801,7 @@ document.addEventListener('click', async ev => {
   const yn = g('#form [data-yn]'); if (yn) { const box = yn.parentElement; box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === yn)); DRAFT = DRAFT || Object.assign({}, (S.R[rid(V.open.c, V.open.m)] || {}).a || {}); DRAFT[box.dataset.q] = yn.dataset.yn; queueSave(); return; }
   if (g('#subBtn')) {
     queueSave(); const a = DRAFT || {};
-    const NQ = QSof(V.open.c).filter(q => q.t === 'n'), empty = NQ.some(q => String(a[q.id] || '').trim() === '');
+    const NQ = QSof(V.open.c, V.open.m).filter(q => q.t === 'n'), empty = NQ.some(q => String(a[q.id] || '').trim() === '');
     if (!confirm((empty ? t('emptyQ').replace(/[؟?]\s*$/, '.') + '\n\n' : '') + t('submitQ'))) return;
     NQ.forEach(q => { if (String(a[q.id] || '').trim() === '') a[q.id] = '0'; }); DRAFT = a;
     await flush({st: 'submitted', sub: new Date().toISOString(), subBy: S.me, h: hAdd(S.R[rid(V.open.c, V.open.m)], 'submitted')}).catch(() => {});
