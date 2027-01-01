@@ -98,4 +98,14 @@ window.QS = [
    ar: 'كم عدد ساعات العمل التي عملت فيها خلال هذا الشهر؟', fr: 'Combien d\'heures de travail ce mois-ci ?', en: 'How many working hours this month?'},
   {s: 7, t: 't', ar: 'اكتب ما تود طرحه من نصح أو مقترحات أو عقبات أو أفكار', fr: 'Conseils, suggestions, obstacles ou idées', en: 'Advice, suggestions, obstacles or ideas'}
 ];
-QS.forEach((q, i) => q.id = 'q' + (i + 1));
+QS.forEach((q, i) => { q.id = 'q' + (i + 1); q.o = i; });
+// ترتيب العرض فقط (تبقى أرقام الأسئلة كما في الاستمارة): كل عدد ثم عناوينه
+QS[13].o = 11.3; QS[14].o = 11.6; QS[12].o = 11.9;
+// أسئلة إضافية مقترحة (ليست في الاستمارة الرسمية، ويمكن إخفاؤها لأي دولة)
+[{s: 4, t: 'n', o: 32.5, add: true, k: {ar: 'الحضور والمستفيدون', fr: 'Participants et bénéficiaires', en: 'Attendees and beneficiaries'},
+  ar: 'كم عدد الحاضرين أو المستفيدين من المحاضرات والدورات والندوات والخطب في هذا الشهر (تقريباً)؟', fr: 'Combien de participants ou bénéficiaires aux conférences, formations, séminaires et sermons ce mois-ci (environ) ?', en: 'How many attendees or beneficiaries of lectures, courses, seminars and sermons this month (approximately)?'},
+ {s: 7, t: 'n', o: 47.5, add: true, k: {ar: 'أنشطة الحسبة النسائية', fr: 'Activités de hisba féminine', en: 'Women’s hisba activities'},
+  ar: 'كم عدد أنشطة الحسبة النسائية التي نُفذت في هذا الشهر؟', fr: 'Combien d’activités de hisba féminine ce mois-ci ?', en: 'How many women’s hisba activities were carried out this month?'},
+ {s: 7, t: 't', o: 51.5, add: true,
+  ar: 'ما العقبات والصعوبات التي واجهتكم في هذا الشهر؟', fr: 'Quels obstacles et difficultés avez-vous rencontrés ce mois-ci ?', en: 'What obstacles and difficulties did you face this month?'}
+].forEach((q, i) => { q.id = 'q' + (54 + i); QS.push(q); });

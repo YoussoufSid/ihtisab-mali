@@ -241,6 +241,7 @@ const TX = {
   wel_cl: ['أهلاً بك رائداً لدولتك. سجّل أنشطتك وأنشطة متطوعيك في «الأنشطة» طوال الشهر، وضع مواعيدك في «الخطة». في آخر الشهر افتح «التقرير» واضغط «املأ الأرقام من الأنشطة»، ثم راجعه وارفعه قبل الموعد.', 'Welcome, country pioneer. Record your and your volunteers’ activities in “Activities” during the month, and set your dates in “Plan”. At month end open “Report”, tap “Fill numbers from activities”, review and submit before the deadline.', 'Bienvenue, pionnier. Enregistrez les activités dans « Activités » pendant le mois et vos dates dans « Plan ». En fin de mois, ouvrez « Rapport », touchez « Remplir depuis les activités », vérifiez et envoyez avant la date limite.'],
   wel_vol: ['أهلاً بك متطوعاً. سجّل كل نشاط تقوم به بزر «＋ سجّل نشاطاً»، ويعتمده رائد دولتك.', 'Welcome, volunteer. Record each activity with “＋ Record an activity”; your country pioneer approves it.', 'Bienvenue, bénévole. Enregistrez chaque activité avec « ＋ Enregistrer une activité » ; le pionnier l’approuve.'],
   wel_gs: ['أهلاً بك مشرفاً عاماً. «اللوحة» تعرض حالة تقارير الدول كل شهر، فافتح التقرير المرفوع واعتمده أو أعده بملاحظة. «السنوي» للتقرير الموحد، و«الإدارة» للدول والمستخدمين وإعدادات كل دولة.', 'Welcome, general supervisor. “Dashboard” shows each country’s report status; open a submitted report to approve or return it. “Annual” holds the unified report, and “Admin” the countries, users and country settings.', 'Bienvenue, superviseur. « Tableau » montre l’état des rapports ; ouvrez un rapport envoyé pour l’approuver ou le renvoyer. « Annuel » : rapport unifié ; « Gestion » : pays, utilisateurs et paramètres.'],
+  addQ: ['سؤال إضافي', 'Additional', 'Supplémentaire'],
   writeAr: ['✍️ اكتب بالعربية، والأرقام باللاتينية (0-9).', '✍️ Please write in Arabic, with Latin digits (0-9).', '✍️ Écrivez en arabe, avec des chiffres latins (0-9).'],
   notStarted: ['لم يبدأ هذا التقرير بعد.', 'This report has not been started yet.', "Ce rapport n'est pas encore commencé."],
   delPlanQ: ['حذف هذا الموعد من الخطة؟', 'Delete this plan item?', 'Supprimer cet élément du plan ?'],
@@ -292,6 +293,10 @@ const addM = (m, d) => { let [y, mo] = m.split('-').map(Number); mo += d; while 
 const NOW = new Date(), THISM = `${NOW.getFullYear()}-${String(NOW.getMonth() + 1).padStart(2, '0')}`;
 // الشهر المطلوب تقريره: الشهر الماضي في أول الشهر، ثم الشهر الحالي بعد يوم 20
 const DEFM = NOW.getDate() >= 21 ? THISM : addM(THISM, -1);
+// ترتيب العرض: حسب القسم ثم الترتيب، ورقم العرض ثابت لكل الدول
+QS.sort((a, b) => a.s - b.s || a.o - b.o);
+const DNO = Object.fromEntries(QS.map((q, i) => [q.id, i + 1]));
+const qNo = q => q.custom ? '★' + q.id.slice(1) : String(DNO[q.id]);
 const NUMQ = QS.filter(q => q.t === 'n');
 const latin = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const num = v => { const n = parseInt(latin(v), 10); return isFinite(n) && n > 0 ? n : 0; };
@@ -486,13 +491,13 @@ function reportView(c, m){
   </div></div>` : ''}`;
 }
 function qHtml(q, v, ed){
-  const no = q.custom ? '★' + q.id.slice(1) : q.id.slice(1), val = v == null ? '' : String(v);
+  const no = qNo(q), val = v == null ? '' : String(v);
   let inp;
   if (!ed) inp = q.t === 'n' ? `<div class="ro num">${esc(val || '0')}</div>` : q.t === 'yn' ? `<div class="ro">${val ? t(val) : '—'}</div>` : `<div class="ro">${esc(val) || '—'}</div>`;
   else if (q.t === 'n') inp = `<input class="num" data-q="${q.id}" inputmode="numeric" autocomplete="off" maxlength="6" value="${esc(val)}" placeholder="0">`;
   else if (q.t === 'yn') inp = `<div class="yn" data-q="${q.id}"><button type="button" data-yn="yes" class="${val === 'yes' ? 'on' : ''}">${t('yes')}</button><button type="button" data-yn="no" class="${val === 'no' ? 'on' : ''}">${t('no')}</button></div>`;
   else inp = `<textarea dir="auto" data-q="${q.id}" rows="${Math.min(8, Math.max(2, val.split('\n').length))}" maxlength="3000">${esc(val)}</textarea>`;
-  return `<div class="q"><div class="qt"><b>${no}</b><span>${esc(tq(q))}</span></div>${inp}</div>`;
+  return `<div class="q"><div class="qt"><b>${no}</b><span>${esc(tq(q))}${q.add ? ` <span class="pill st-submitted" style="font-size:11px">${t('addQ')}</span>` : ''}</span></div>${inp}</div>`;
 }
 
 // المشرف العام
@@ -565,7 +570,7 @@ function cSetHtml(c){
     <label>${t('cDue')}</label><input id="csDue" inputmode="numeric" maxlength="2" style="max-width:90px" value="${esc(k.due || '')}">
     <label>${t('cRegions')}</label><textarea dir="auto" id="csReg" rows="3">${esc((k.regions || []).join('\n'))}</textarea>
     <details style="margin-top:10px"><summary><b>${t('cTargets')}</b></summary>${NUMQ.map(q => `<div class="tgr"><span>${esc(tq(q.k))}</span><input data-tg="${q.id}" inputmode="numeric" maxlength="6" value="${esc(tg[q.id] || '')}"></div>`).join('')}</details>
-    <details style="margin-top:10px"><summary><b>${t('cHide')}</b> (${(k.hide || []).length})</summary>${QS.map(q => `<label class="hq"><input type="checkbox" data-hq="${q.id}"${(k.hide || []).includes(q.id) ? ' checked' : ''}><span>${q.id.slice(1)}. ${esc(tq(q))}</span></label>`).join('')}</details>
+    <details style="margin-top:10px"><summary><b>${t('cHide')}</b> (${(k.hide || []).length})</summary>${QS.map(q => `<label class="hq"><input type="checkbox" data-hq="${q.id}"${(k.hide || []).includes(q.id) ? ' checked' : ''}><span>${qNo(q)}. ${esc(tq(q))}${q.add ? ' (' + t('addQ') + ')' : ''}</span></label>`).join('')}</details>
     <label>${t('cExtra')}</label><textarea dir="auto" id="csExtra" rows="3">${esc((k.extra || []).join('\n'))}</textarea>
     <p></p><div class="row"><button class="b b2" id="csCancel" type="button">${t('cancel')}</button><button class="b" id="csSave" type="button">${t('save')}</button></div></div>`;
 }
@@ -673,7 +678,7 @@ function welcome(){
 function exportExcel(){
   const y = V.y, reps = Object.values(S.R).filter(r => r.m.startsWith(y)).sort((a, b) => cName(a.c).localeCompare(cName(b.c), 'ar') || a.m.localeCompare(b.m));
   const cell = v => { v = String(v == null ? '' : v).replace(/\r?\n/g, ' / '); return /[",;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const head = [t('country'), t('month'), L === 'ar' ? 'الحالة' : L === 'fr' ? 'Statut' : 'Status'].concat(QS.map(q => q.id.slice(1) + '. ' + (q.k ? tq(q.k) : tq(q).slice(0, 60))), [t('secX')]);
+  const head = [t('country'), t('month'), L === 'ar' ? 'الحالة' : L === 'fr' ? 'Statut' : 'Status'].concat(QS.map(q => qNo(q) + '. ' + (q.k ? tq(q.k) : tq(q).slice(0, 60))), [t('secX')]);
   const rows = reps.map(r => [cName(r.c), r.m, t('st_' + stOf(r))].concat(QS.map(q => q.t === 'yn' ? (r.a && r.a[q.id] ? t(r.a[q.id]) : '') : (r.a || {})[q.id]),
     [(cfg(r.c).extra || []).map((x, i) => x + ': ' + ((r.a || {})['x' + (i + 1)] || '')).join(' | ')]));
   const csv = '\ufeff' + [head].concat(rows).map(l => l.map(cell).join(',')).join('\r\n');
@@ -696,7 +701,7 @@ function gsCountryBox(c, m){
   const items = (S.P[rid(c, m)] || {}).items || [], done = items.filter(p => Object.values(S.A).some(a => a.pid === p.id && a.c === c)).length;
   const r = S.R[rid(c, m)], nums = {};
   l.forEach(a => { const x = ATM[a.k]; if (x && x[1]) nums[x[1]] = (nums[x[1]] || 0) + (+a.n || 1); });
-  const diffs = r && r.a && l.length ? Object.entries(nums).filter(([q, v]) => num(r.a['q' + q]) !== v).map(([q, v]) => { const Q = QS[q - 1]; return `<tr><td>${esc(tq(Q.k))}</td><td class="n">${fmt(num(r.a['q' + q]))}</td><td class="n">${fmt(v)}</td></tr>`; }) : [];
+  const diffs = r && r.a && l.length ? Object.entries(nums).filter(([q, v]) => num(r.a['q' + q]) !== v).map(([q, v]) => { const Q = QS.find(x => x.id === 'q' + q); return `<tr><td>${esc(tq(Q.k))}</td><td class="n">${fmt(num(r.a['q' + q]))}</td><td class="n">${fmt(v)}</td></tr>`; }) : [];
   return `<details class="sec"><summary><span>${t('cActs')}</span><span class="cnt">${l.length} · ${t('tPlan')} ${done}/${items.length}</span></summary><div style="padding:0 16px 14px">
     ${diffs.length ? `<p class="late" style="margin:6px 0">${t('diff')}</p><div class="tw"><table><thead><tr><th></th><th class="n">${t('inRep')}</th><th class="n">${t('inActs')}</th></tr></thead><tbody>${diffs.join('')}</tbody></table></div>` : ''}
     ${(cfg(c).regions || []).length && l.length ? `<p class="mut" style="margin:8px 0">${t('byRegion')}: ${Object.entries(l.reduce((o, a) => (o[a.r || '—'] = (o[a.r || '—'] || 0) + 1, o), {})).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}</p>` : ''}
@@ -726,7 +731,7 @@ function printReport(c, m){
   $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}">${printHead(`${t('report')} — ${esc(cName(c))}`, `${mName(m)} · ${t('st_' + stOf(r))}`)}
   <h2>${t('summary')}</h2><table><tbody>${nums.map(q => `<tr><td>${esc(tq(q.k))}</td><td class="n"><b>${fmt(num(a[q.id]))}</b></td></tr>`).join('')}</tbody></table>
   <h2>${t('details')}</h2>
-  ${SECSof(c).map((s, si) => { const qs = QC.filter(q => q.s === si && q.t !== 'n'); return qs.length ? `<h3>${si + 1}. ${esc(tq(s))}</h3>${qs.map(q => `<div class="pq"><b>${q.custom ? '★' + q.id.slice(1) : q.id.slice(1)}. ${esc(tq(q))}</b><div>${q.t === 'yn' ? (a[q.id] ? t(a[q.id]) : '—') : esc(a[q.id] == null || a[q.id] === '' ? '—' : a[q.id])}</div></div>`).join('')}` : ''; }).join('')}
+  ${SECSof(c).map((s, si) => { const qs = QC.filter(q => q.s === si && q.t !== 'n'); return qs.length ? `<h3>${si + 1}. ${esc(tq(s))}</h3>${qs.map(q => `<div class="pq"><b>${qNo(q)}. ${esc(tq(q))}</b><div>${q.t === 'yn' ? (a[q.id] ? t(a[q.id]) : '—') : esc(a[q.id] == null || a[q.id] === '' ? '—' : a[q.id])}</div></div>`).join('')}` : ''; }).join('')}
   ${(r.h || []).length ? `<h2>${t('hist')}</h2><table><tbody>${r.h.map(x => `<tr><td>${t('h_' + x.s)}</td><td>${esc(uName(x.by))}</td><td dir="ltr">${esc(String(x.at).slice(0, 10))}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</tbody></table>` : ''}
   <div class="sig"><div>${t('by')}: ${esc(r.byName || '')}<br><br>${t('sign')}: ..................</div><div>${t('r_gs')}<br><br>${t('sign')}: ..................</div></div></div>`;
   window.print();

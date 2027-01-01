@@ -1,4 +1,4 @@
-const C = 'ruwwad-v10';
+const C = 'ruwwad-v11';
 const FILES = ['./', './index.html', './config.js', './qs.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.png'];
 const SDK = ['app', 'auth', 'firestore', 'messaging'].map(n => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`);
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES).then(() => Promise.all(SDK.map(u => fetch(u, {mode: 'no-cors'}).then(r => c.put(u, r)).catch(() => {})))))); self.skipWaiting(); });
