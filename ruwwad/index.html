@@ -212,6 +212,30 @@ const TX = {
   none: ['لا شيء', 'None', 'Aucun'],
   ofCountries: ['دولة', 'countries', 'pays'],
   reportOf: ['تقرير', 'Report —', 'Rapport —'],
+  tRep: ['التقرير', 'Report', 'Rapport'], tAct: ['الأنشطة', 'Activities', 'Activités'], tPlan: ['الخطة', 'Plan', 'Plan'], tVol: ['المتطوعون', 'Volunteers', 'Bénévoles'],
+  addAct: ['＋ سجّل نشاطاً', '＋ Record an activity', '＋ Enregistrer une activité'],
+  aType: ['نوع النشاط', 'Activity type', "Type d'activité"], aDate: ['التاريخ', 'Date', 'Date'], aTitle: ['العنوان أو الموضوع', 'Title or topic', 'Titre ou sujet'],
+  aPlace: ['المكان أو الجهة', 'Place or party', 'Lieu ou partie'], aN: ['العدد', 'Count', 'Nombre'], aNote: ['ملاحظة أو نتيجة (اختياري)', 'Note or result (optional)', 'Note ou résultat (facultatif)'],
+  aPlanLink: ['من الخطة', 'From the plan', 'Du plan'], aNone: ['— ليس من الخطة —', '— not in the plan —', '— hors plan —'],
+  pending: ['بانتظار الاعتماد', 'Awaiting approval', 'En attente'], approvedA: ['معتمد', 'Approved', 'Approuvé'],
+  myActs: ['أنشطتي هذا الشهر', 'My activities this month', 'Mes activités ce mois'],
+  noActs: ['لا أنشطة مسجلة في هذا الشهر.', 'No activities recorded this month.', 'Aucune activité ce mois-ci.'],
+  toApprove: ['بانتظار اعتمادك', 'Awaiting your approval', 'À approuver'],
+  delActQ: ['حذف هذا النشاط؟', 'Delete this activity?', 'Supprimer cette activité ?'],
+  needT: ['اكتب العنوان', 'Write the title', 'Écrivez le titre'],
+  fill: ['⟳ املأ الأرقام من الأنشطة المعتمدة', '⟳ Fill numbers from approved activities', '⟳ Remplir depuis les activités approuvées'],
+  fillQ: ['تُكتب الأرقام من الأنشطة المعتمدة لهذا الشهر، وتُملأ خانات العناوين الفارغة فقط. هل تتابع؟', 'Numbers will be written from this month’s approved activities, and only empty title fields will be filled. Continue?', 'Les chiffres seront repris des activités approuvées du mois, et seuls les champs de titres vides seront remplis. Continuer ?'],
+  filled: ['مُلئ التقرير من الأنشطة ✓ راجعه ثم ارفعه', 'Filled from activities ✓ Review it, then submit', 'Rempli depuis les activités ✓ Vérifiez puis envoyez'],
+  planAdd: ['＋ إضافة موعد', '＋ Add an item', '＋ Ajouter'], planEmpty: ['لا مواعيد في خطة هذا الشهر.', 'No items in this month’s plan.', 'Aucun élément dans le plan du mois.'],
+  p_done: ['نُفّذ', 'Done', 'Fait'], p_late: ['متأخر', 'Late', 'En retard'], p_todo: ['قادم', 'Upcoming', 'À venir'],
+  doIt: ['✓ سجّل التنفيذ', '✓ Record it', '✓ Enregistrer'],
+  planSum: ['نُفّذ {d} من {n}', '{d} of {n} done', '{d} sur {n} faits'],
+  volAdd: ['＋ إضافة متطوع', '＋ Add a volunteer', '＋ Ajouter un bénévole'], phone: ['الهاتف', 'Phone', 'Téléphone'], city: ['المدينة', 'City', 'Ville'],
+  volEmail: ['بريد Gmail ليسجّل أنشطته بنفسه (اختياري)', 'Gmail so they can record activities (optional)', 'Gmail pour enregistrer ses activités (facultatif)'],
+  volN: ['عدد المتطوعين', 'Volunteers', 'Bénévoles'], canLog: ['يسجّل', 'records', 'enregistre'],
+  delVolQ: ['حذف هذا المتطوع؟', 'Delete this volunteer?', 'Supprimer ce bénévole ?'],
+  r_vol: ['متطوع', 'Volunteer', 'Bénévole'], cancel: ['إلغاء', 'Cancel', 'Annuler'],
+  actsM: ['أنشطة الشهر', 'Activities this month', 'Activités du mois'],
   fromMali: ['📥 أُرسلت الإجابات من تطبيق متابعة الاحتساب في مالي', '📥 Answers sent from the Mali follow-up app', "📥 Réponses envoyées depuis l'application du Mali"],
   pushOn: ['🔔 فعّل التذكيرات على هذا الهاتف', '🔔 Turn on reminders on this phone', '🔔 Activer les rappels sur ce téléphone'],
   pushHint: ['يصلك تذكير قبل آخر موعد، وعند إعادة التقرير أو اعتماده.', 'You get a reminder before the deadline, and when a report is returned or approved.', 'Vous recevez un rappel avant la date limite et quand un rapport est renvoyé ou approuvé.'],
@@ -248,9 +272,23 @@ const CLM = Object.fromEntries(CL.map(x => [x[0], {f: x[1], ar: x[2], en: x[3], 
 const cName = c => { const x = CLM[c]; return x ? x[L] : c; };
 const cFlag = c => (CLM[c] || {}).f || '🏳️';
 
+// --- أنواع الأنشطة وربطها بأسئلة التقرير ---
+const ATY = [['field',1,2,'نزول ميداني','Field outing','Sortie terrain'],['adv',5,6,'نصيحة مباشرة','Direct advice','Conseil direct'],['off',7,9,'شكوى أو بلاغ لجهة رسمية','Official complaint','Plainte officielle'],
+  ['rep',10,11,'بلاغ ضد صفحة إلكترونية','Online page report','Signalement de page'],['post',12,14,'منشور إلكتروني','Online post','Publication en ligne'],['leaf',15,13,'منشور ورقي','Printed leaflet','Dépliant papier'],
+  ['media',16,18,'مادة صوتية أو كتاب','Audio or book','Audio ou livre'],['video',17,18,'مقطع فيديو','Video','Vidéo'],['vis',19,20,'لقاء أو زيارة','Meeting or visit','Rencontre ou visite'],
+  ['part',22,23,'شراكة','Partnership','Partenariat'],['recr',24,0,'مستقطب للعمل الميداني','Field recruit','Recrue terrain'],['infl',25,0,'مؤثر مستقطب','Influencer recruited','Influenceur recruté'],
+  ['camp',26,27,'حملة','Campaign','Campagne'],['lec',28,29,'محاضرة','Lecture','Conférence'],['crs',31,32,'دورة أو ندوة','Course or seminar','Formation ou séminaire'],
+  ['radio',34,0,'برنامج إذاعي أو تلفزيوني','Radio or TV programme','Émission radio ou TV'],['art',35,36,'مقال','Article','Article'],['less',37,38,'درس علمي','Lesson','Cours'],
+  ['khut',39,40,'خطبة','Sermon','Sermon'],['newm',41,0,'أعضاء أضيفوا للمجموعات','People added to groups','Ajoutés aux groupes'],['read',42,43,'كتاب مقروء','Book read','Livre lu'],
+  ['admin',45,0,'اجتماع إداري','Admin meeting','Réunion administrative'],['vmeet',46,47,'اجتماع المتطوعين','Volunteer meeting','Réunion des bénévoles'],
+  ['wom',0,49,'نشاط الحسبة النسائية','Women’s hisba activity','Activité de hisba féminine'],['oth',0,51,'نشاط آخر','Other activity','Autre activité']];
+const ATM = Object.fromEntries(ATY.map(x => [x[0], x]));
+const aName = k => { const x = ATM[k]; return x ? x[3 + LANGS.indexOf(L)] : k; };
+const today = () => new Date().toISOString().slice(0, 10);
+
 // --- الحالة ---
-const S = {me: null, u: null, C: {}, R: {}, U: {}, set: {due: 5}};
-let V = {tab: 'dash', m: DEFM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: ''};
+const S = {me: null, u: null, C: {}, R: {}, U: {}, A: {}, P: {}, VL: [], set: {due: 5}};
+let V = {tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
 const role = () => S.me === OWNER ? 'dev' : (S.u && S.u.role) || '';
 const isGS = () => ['dev', 'gs'].includes(role());
 const seesAll = () => ['dev', 'gs', 'obs'].includes(role());
@@ -270,7 +308,7 @@ const DB = {
     return fs.collection(col).doc(id).set(o, {merge: !!merge}); },
   del(col, id){ if (TEST) { delete TESTDB[col][id]; setTimeout(onData); return Promise.resolve(); } return fs.collection(col).doc(id).delete(); }
 };
-const TESTDB = {rw_countries: {}, rw_reports: {}, rw_users: {}, rw_settings: {}};
+const TESTDB = {rw_countries: {}, rw_reports: {}, rw_users: {}, rw_settings: {}, rw_acts: {}, rw_plan: {}, rw_vols: {}};
 function write(p){
   // لا ننتظر الخادم حين يكون الهاتف بلا إنترنت: الحفظ على الهاتف فوري ويُرسل لاحقاً
   PEND++; showSave();
@@ -291,9 +329,17 @@ function listen(){
   if (seesAll()) snap(fs.collection('rw_reports'), 'R');
   else if (S.u && S.u.c) snap(fs.collection('rw_reports').where('c', '==', S.u.c), 'R');
   if (isGS()) snap(fs.collection('rw_users'), 'U');
+  if (S.u && S.u.c && ['cl', 'vol'].includes(role())) {
+    snap(fs.collection('rw_acts').where('c', '==', S.u.c), 'A');
+    snap(fs.collection('rw_plan').where('c', '==', S.u.c), 'P');
+    unsub.push(fs.collection('rw_vols').doc(S.u.c).onSnapshot(d => { S.VL = (d.data() || {}).list || []; onData(); }, () => {}));
+    if (role() === 'cl') snap(fs.collection('rw_users').where('c', '==', S.u.c), 'U');
+  }
 }
 function onData(){
-  if (TEST) { S.C = TESTDB.rw_countries; S.R = TESTDB.rw_reports; S.U = TESTDB.rw_users; S.set = Object.assign({due: 5}, TESTDB.rw_settings.main || {}); }
+  if (TEST) { S.C = TESTDB.rw_countries; S.R = TESTDB.rw_reports; S.U = TESTDB.rw_users; S.set = Object.assign({due: 5}, TESTDB.rw_settings.main || {});
+    S.A = TESTDB.rw_acts; S.P = TESTDB.rw_plan; S.VL = ((S.u && TESTDB.rw_vols[S.u.c]) || {}).list || []; }
+  if ($('#actForm') || $('#volForm') || $('#planForm')) return;
   // المطوّر يضيف نيجيريا أول مرة
   if (role() === 'dev' && !Object.keys(S.C).length && !onData.seeded) { onData.seeded = true; DB.set('rw_countries', 'NG', {on: true, at: new Date().toISOString()}); }
   // لا نعيد رسم التقرير أثناء الكتابة إلا إذا تغيّرت حالته (اعتماد أو إعادة)
@@ -310,7 +356,9 @@ function render(){
   if (!S.me) return loginView();
   if (!role()) return notRegView();
   if (V.open) return reportView(V.open.c, V.open.m);
+  if (V.act) return actView();
   if (seesAll()) return gsView();
+  if (role() === 'vol') return volView();
   return clView();
 }
 function loginView(){
@@ -337,10 +385,18 @@ async function pushToken(ask){
   return true;
 }
 function clView(){
+  const tabs = [['rep', t('tRep')], ['act', t('tAct') + (pendN() ? ` (${pendN()})` : '')], ['plan', t('tPlan')], ['vol', t('tVol')]];
+  const head = `${pushCard()}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-ctab="${k}" class="${V.ctab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  if (V.ctab === 'act') return $('#app').innerHTML = head + actsHtml(true);
+  if (V.ctab === 'plan') return $('#app').innerHTML = head + planHtml();
+  if (V.ctab === 'vol') return $('#app').innerHTML = head + volsHtml();
+  clRep(head);
+}
+function clRep(head){
   const c = S.u.c, m = V.m, r = S.R[rid(c, m)], st = stOf(r), n = answeredN(r);
   const months = []; for (let i = 0; i < 12; i++) months.push(addM(DEFM, -i));
   const past = Object.values(S.R).filter(x => x.c === c && x.m !== m).sort((a, b) => b.m.localeCompare(a.m));
-  $('#app').innerHTML = `${pushCard()}
+  $('#app').innerHTML = `${head}
   <div class="card">
     <div class="row" style="margin-bottom:6px"><div style="flex:0 0 auto" class="flag">${cFlag(c)}</div><h2 style="margin:0">${esc(cName(c))}</h2></div>
     <label>${t('month')}</label><select id="mSel">${months.map(x => `<option value="${x}"${x === m ? ' selected' : ''}>${mName(x)}</option>`).join('')}</select>
@@ -370,6 +426,7 @@ function reportView(c, m){
     ${r && r.st === 'returned' && r.note ? `<p></p><div class="note"><b>${t('retNote')}</b> ${esc(r.note)}</div>` : ''}
     ${st === 'approved' ? `<p></p><div class="ok">${t('approvedMsg')}</div>` : st === 'submitted' && !isGS() ? `<p></p><div class="ok">${t('waitMsg')}</div>` : ''}
     ${r && r.byName ? `<div class="mut">${t('by')}: ${esc(r.byName)}</div>` : ''}${r && r.src === 'ihtisab-mali' ? `<div class="mut">${t('fromMali')}</div>` : ''}
+ ${canEdit ? `<p></p><button class="b b2 w" id="fillBtn" type="button">${t('fill')}</button>` : ''}
     <div class="prog"><i id="pg" style="width:${Math.round(n / QS.length * 100)}%"></i></div><div class="mut" id="pgT">${t('answered')} ${n} ${t('of')} ${QS.length}${canEdit ? ' · ' + t('autosave') : ''}</div>
   </div>
   <div id="form">${secs}</div>
@@ -468,6 +525,75 @@ function setView(){
   <div class="card"><label>${t('dueDay')}</label><div class="row"><input id="dueIn" inputmode="numeric" value="${S.set.due || 5}" maxlength="2" style="max-width:90px"><button class="b b2" style="flex:0 0 auto" id="dueSave" type="button">${t('save')}</button></div></div>`;
 }
 
+// ===== المرحلة الثانية: الأنشطة والخطة والمتطوعون =====
+const myC = () => S.u && S.u.c;
+const actsOf = m => Object.entries(S.A).map(([id, a]) => Object.assign({id}, a)).filter(a => a.c === myC() && a.m === m).sort((a, b) => b.d.localeCompare(a.d) || String(b.at).localeCompare(String(a.at)));
+const pendN = () => Object.values(S.A).filter(a => a.c === myC() && a.st === 'pending').length;
+const amOpts = sel => { const o = []; for (let i = 0; i < 12; i++) { const x = addM(THISM, -i); o.push(`<option value="${x}"${x === sel ? ' selected' : ''}>${mName(x)}</option>`); } return o.join(''); };
+function actRow(a, canAp){
+  const mine = a.by === S.me, canDel = role() === 'cl' || (mine && a.st === 'pending');
+  return `<div class="it"><span class="nm">${esc(aName(a.k))}${+a.n > 1 ? ' ×' + esc(a.n) : ''}${a.t ? ': ' + esc(a.t) : ''}<br><span class="mut">${esc(a.d)}${a.p ? ' · ' + esc(a.p) : ''}${a.byName && !mine ? ' · ' + esc(a.byName) : ''}</span></span>
+    ${a.st === 'pending' ? (canAp ? `<button class="b" style="flex:0 0 auto;padding:7px 12px" data-aap="${a.id}" type="button">✓</button>` : `<span class="pill st-draft">${t('pending')}</span>`) : `<span class="pill st-approved">${t('approvedA')}</span>`}
+    ${canDel ? `<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-adel="${a.id}" type="button" aria-label="${t('del')}">×</button>` : ''}</div>`;
+}
+function actsHtml(isCl){
+  const m = V.am, l = actsOf(m), pend = isCl ? Object.entries(S.A).map(([id, a]) => Object.assign({id}, a)).filter(a => a.c === myC() && a.st === 'pending') : [];
+  const rest = isCl ? l.filter(a => a.st !== 'pending') : l.filter(a => a.by === S.me);
+  return `<button class="b w" id="newAct" type="button">${t('addAct')}</button><p></p>
+  ${pend.length ? `<div class="card"><h3>${t('toApprove')} (${pend.length})</h3><div class="clist">${pend.map(a => actRow(a, true)).join('')}</div></div>` : ''}
+  <div class="card"><div class="row"><h3 style="margin:0">${isCl ? t('actsM') : t('myActs')}</h3><select id="amSel" style="flex:0 0 auto;width:auto">${amOpts(m)}</select></div>
+  <div class="clist" style="margin-top:8px">${rest.map(a => actRow(a, false)).join('') || `<p class="mut">${t('noActs')}</p>`}</div></div>`;
+}
+function volView(){
+  $('#app').innerHTML = `${pushCard()}<div class="card"><div class="row"><div style="flex:0 0 auto" class="flag">${cFlag(myC())}</div><h2 style="margin:0">${esc(cName(myC()))}</h2></div><p class="mut" style="margin:4px 0 0">${esc((S.u && S.u.name) || S.me)} · ${t('r_vol')}</p></div>${actsHtml(false)}`;
+}
+function actView(){
+  const a = V.act, m = (a.d || today()).slice(0, 7), plan = ((S.P[rid(myC(), m)] || {}).items || []);
+  $('#app').innerHTML = `<div class="card" id="actForm"><h2>${a.id ? '✎' : t('addAct')}</h2>
+    ${plan.length ? `<label>${t('aPlanLink')}</label><select id="aPid"><option value="">${t('aNone')}</option>${plan.map(p => `<option value="${p.id}"${p.id === a.pid ? ' selected' : ''}>${esc(p.d)} — ${esc(aName(p.k))}${p.t ? ': ' + esc(p.t) : ''}</option>`).join('')}</select>` : ''}
+    <label>${t('aType')}</label><select id="aK">${ATY.map(x => `<option value="${x[0]}"${x[0] === a.k ? ' selected' : ''}>${esc(aName(x[0]))}</option>`).join('')}</select>
+    <div class="row"><div><label>${t('aDate')}</label><input id="aD" type="date" value="${esc(a.d || today())}" max="${today()}" dir="ltr"></div><div style="flex:0 0 110px"><label>${t('aN')}</label><input id="aN" inputmode="numeric" value="${esc(a.n || 1)}" maxlength="5" style="text-align:center;direction:ltr"></div></div>
+    <label>${t('aTitle')}</label><input id="aT" maxlength="200" value="${esc(a.t || '')}">
+    <label>${t('aPlace')}</label><input id="aP" maxlength="120" value="${esc(a.p || '')}">
+    <label>${t('aNote')}</label><textarea id="aNo" maxlength="1000" rows="2">${esc(a.note || '')}</textarea>
+    <p></p><div class="row"><button class="b b2" id="aCancel" type="button">${t('cancel')}</button><button class="b" id="aSave" type="button">${t('save')}</button></div></div>`;
+}
+function planHtml(){
+  const c = myC(), m = V.am, pl = S.P[rid(c, m)] || {}, items = (pl.items || []).slice().sort((a, b) => a.d.localeCompare(b.d));
+  const done = id => Object.values(S.A).some(a => a.pid === id && a.c === c);
+  const st = p => done(p.id) ? 'done' : p.d < today() ? 'late' : 'todo', pc = {done: 'st-approved', late: 'st-returned', todo: 'st-none'};
+  const dn = items.filter(p => done(p.id)).length;
+  return `<div class="card"><div class="row"><h3 style="margin:0">${t('tPlan')}</h3><select id="amSel" style="flex:0 0 auto;width:auto">${amOpts(m).replace(/<option value="(\d{4}-\d\d)"/g, '<option value="$1"')}${[1, 2].map(i => { const x = addM(THISM, i); return `<option value="${x}"${x === m ? ' selected' : ''}>${mName(x)}</option>`; }).join('')}</select></div>
+    ${items.length ? `<p class="mut">${t('planSum').replace('{d}', dn).replace('{n}', items.length)}</p><div class="clist">${items.map(p => `<div class="it"><span class="nm">${esc(aName(p.k))}${p.t ? ': ' + esc(p.t) : ''}<br><span class="mut" dir="ltr">${esc(p.d)}</span></span>
+      <span class="pill ${pc[st(p)]}">${t('p_' + st(p))}</span>${st(p) !== 'done' ? `<button class="b" style="flex:0 0 auto;padding:7px 10px" data-pdo="${p.id}" type="button">${t('doIt')}</button>` : ''}<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-pdel="${p.id}" type="button" aria-label="${t('del')}">×</button></div>`).join('')}</div>` : `<p class="mut">${t('planEmpty')}</p>`}
+    ${V.pAdd ? `<div id="planForm" style="margin-top:12px"><label>${t('aType')}</label><select id="pK">${ATY.map(x => `<option value="${x[0]}">${esc(aName(x[0]))}</option>`).join('')}</select>
+      <div class="row"><div><label>${t('aDate')}</label><input id="pD" type="date" dir="ltr" value="${m === THISM ? today() : m + '-01'}" min="${m}-01" max="${m}-31"></div></div>
+      <label>${t('aTitle')}</label><input id="pT" maxlength="200"><p></p><div class="row"><button class="b b2" id="pCancel" type="button">${t('cancel')}</button><button class="b" id="pSave" type="button">${t('save')}</button></div></div>`
+      : `<p></p><button class="b b2 w" id="pAddBtn" type="button">${t('planAdd')}</button>`}</div>`;
+}
+function volsHtml(){
+  const L2 = S.VL, e = V.vEdit;
+  const f = e != null ? (L2[e] || {}) : null;
+  return `<div class="card"><h3>${t('volN')}: ${L2.length}</h3>
+    <div class="clist">${L2.map((v, i) => `<div class="it" data-vi="${i}"><span class="nm">${esc(v.n)}<br><span class="mut">${esc(v.city || '')}${v.ph ? ' · <span dir="ltr">' + esc(v.ph) + '</span>' : ''}</span></span>${v.e ? `<span class="pill st-submitted">${t('canLog')}</span>` : ''}</div>`).join('')}</div>
+    ${f ? `<div id="volForm" style="margin-top:12px"><label>${t('name')}</label><input id="vN" maxlength="80" value="${esc(f.n || '')}">
+      <div class="row"><div><label>${t('phone')}</label><input id="vPh" maxlength="30" dir="ltr" inputmode="tel" value="${esc(f.ph || '')}"></div><div><label>${t('city')}</label><input id="vC" maxlength="60" value="${esc(f.city || '')}"></div></div>
+      <label>${t('volEmail')}</label><input id="vE" type="email" dir="ltr" maxlength="120" value="${esc(f.e || '')}"${f.e ? ' readonly' : ''}>
+      <p></p><div class="row"><button class="b b2" id="vCancel" type="button">${t('cancel')}</button>${e < L2.length ? `<button class="b b3" id="vDel" type="button">${t('del')}</button>` : ''}<button class="b" id="vSave" type="button">${t('save')}</button></div></div>`
+      : `<p></p><button class="b b2 w" id="vAddBtn" type="button">${t('volAdd')}</button>`}</div>`;
+}
+function fillFromActs(){
+  const {c, m} = V.open, l = Object.values(S.A).filter(a => a.c === c && a.m === m && a.st === 'approved');
+  DRAFT = DRAFT || Object.assign({}, (S.R[rid(c, m)] || {}).a || {});
+  const nums = {}, txt = {};
+  l.forEach(a => { const x = ATM[a.k]; if (!x) return; if (x[1]) nums[x[1]] = (nums[x[1]] || 0) + (+a.n || 1);
+    if (x[2]) (txt[x[2]] = txt[x[2]] || []).push(`${a.t || aName(a.k)}${a.p ? ' – ' + a.p : ''}${a.note && [2, 20, 23, 27, 47, 49, 51].includes(x[2]) ? ' (' + a.note + ')' : ''}`); });
+  ATY.forEach(x => { if (x[1]) DRAFT['q' + x[1]] = String(nums[x[1]] || 0); });
+  Object.entries(txt).forEach(([q, v]) => { if (!String(DRAFT['q' + q] || '').trim()) DRAFT['q' + q] = [...new Set(v)].join('\n'); });
+  if (S.VL.length && !num(DRAFT.q48)) DRAFT.q48 = String(S.VL.length);
+  render.key = ''; render(); flush(); toast(t('filled'));
+}
+
 // --- الطباعة ---
 function printReport(c, m){
   const r = S.R[rid(c, m)] || {}, a = r.a || {};
@@ -540,6 +666,48 @@ document.addEventListener('click', async ev => {
     if (!g('#unBtn')) V.open = null; render(); scrollTo(0, 0); return;
   }
   const tb = g('[data-tab]'); if (tb) { V.tab = tb.dataset.tab; return render(); }
+  const ctb = g('[data-ctab]'); if (ctb) { V.ctab = ctb.dataset.ctab; V.pAdd = false; V.vEdit = null; return render(); }
+  if (g('#fillBtn')) { if (confirm(t('fillQ'))) fillFromActs(); return; }
+  // الأنشطة
+  if (g('#newAct')) { V.act = {k: 'lec', d: today(), n: 1}; render(); scrollTo(0, 0); return; }
+  const pdo = g('[data-pdo]'); if (pdo) { const p = ((S.P[rid(myC(), V.am)] || {}).items || []).find(x => x.id === pdo.dataset.pdo); if (p) { V.act = {k: p.k, t: p.t, d: p.d <= today() ? p.d : today(), n: 1, pid: p.id}; render(); scrollTo(0, 0); } return; }
+  if (g('#aCancel')) { V.act = null; render(); return; }
+  if (g('#aSave')) {
+    const d = $('#aD').value, o = {c: myC(), m: d.slice(0, 7), d, k: $('#aK').value, t: $('#aT').value.trim().slice(0, 200), p: $('#aP').value.trim().slice(0, 120),
+      n: Math.min(10000, Math.max(1, num($('#aN').value) || 1)), note: $('#aNo').value.trim().slice(0, 1000), pid: ($('#aPid') && $('#aPid').value) || '', at: new Date().toISOString()};
+    if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast(t('aDate'));
+    if (!o.t && !['newm', 'recr', 'infl', 'admin'].includes(o.k)) return toast(t('needT'));
+    const old = V.act.id ? S.A[V.act.id] : null;
+    Object.assign(o, old ? {by: old.by, byName: old.byName, st: old.st} : {by: S.me, byName: (S.u && S.u.name) || S.me, st: role() === 'cl' ? 'approved' : 'pending'});
+    if (o.st === 'approved' && role() === 'cl') o.ap = S.me;
+    const id = V.act.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    write(DB.set('rw_acts', id, o)); S.A[id] = o; V.act = null; V.am = o.m; toast(t('saved')); render(); return;
+  }
+  const aap = g('[data-aap]'); if (aap) { const id = aap.dataset.aap; write(DB.set('rw_acts', id, {st: 'approved', ap: S.me}, true)); S.A[id].st = 'approved'; render(); return; }
+  const adel = g('[data-adel]'); if (adel) { if (confirm(t('delActQ'))) { const id = adel.dataset.adel; write(DB.del('rw_acts', id)); delete S.A[id]; render(); } return; }
+  // الخطة
+  if (g('#pAddBtn')) { V.pAdd = true; render(); $('#pT') && $('#pT').focus(); return; }
+  if (g('#pCancel')) { V.pAdd = false; render(); return; }
+  if (g('#pSave')) {
+    const c = myC(), m = V.am, d = $('#pD').value; if (!d.startsWith(m)) return toast(t('aDate'));
+    const pl = S.P[rid(c, m)] || {}, items = (pl.items || []).concat({id: Date.now().toString(36), k: $('#pK').value, t: $('#pT').value.trim().slice(0, 200), d});
+    const o = {c, m, items, at: new Date().toISOString(), by: S.me}; write(DB.set('rw_plan', rid(c, m), o)); S.P[rid(c, m)] = o; V.pAdd = false; render(); return;
+  }
+  const pdel = g('[data-pdel]'); if (pdel) { if (!confirm(t('del') + '?')) return; const c = myC(), m = V.am, pl = S.P[rid(c, m)] || {}, items = (pl.items || []).filter(x => x.id !== pdel.dataset.pdel);
+    const o = {c, m, items, at: new Date().toISOString(), by: S.me}; write(DB.set('rw_plan', rid(c, m), o)); S.P[rid(c, m)] = o; render(); return; }
+  // المتطوعون
+  if (g('#vAddBtn')) { V.vEdit = S.VL.length; render(); $('#vN') && $('#vN').focus(); return; }
+  const vi = g('[data-vi]'); if (vi && !$('#volForm')) { V.vEdit = +vi.dataset.vi; render(); return; }
+  if (g('#vCancel')) { V.vEdit = null; render(); return; }
+  if (g('#vSave') || g('#vDel')) {
+    const c = myC(), L2 = S.VL.slice(), i = V.vEdit, old = L2[i] || {};
+    if (g('#vDel')) { if (!confirm(t('delVolQ'))) return; L2.splice(i, 1); if (old.e) write(DB.del('rw_users', old.e)); }
+    else { const v = {n: $('#vN').value.trim().slice(0, 80), ph: $('#vPh').value.trim().slice(0, 30), city: $('#vC').value.trim().slice(0, 60), e: $('#vE').value.trim().toLowerCase()};
+      if (!v.n) return toast(t('name')); if (v.e && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v.e)) return toast(t('badEmail'));
+      if (v.e && S.U[v.e] && S.U[v.e].role !== 'vol') return toast(t('noPerm'));
+      L2[i] = v; if (v.e && !old.e) write(DB.set('rw_users', v.e, {name: v.n, role: 'vol', c, at: new Date().toISOString(), by: S.me})); }
+    write(DB.set('rw_vols', c, {list: L2, at: new Date().toISOString(), by: S.me})); S.VL = L2; if (TEST) TESTDB.rw_vols[c] = {list: L2}; V.vEdit = null; render(); return;
+  }
   if (g('#yPr')) return printYear();
   // الإدارة
   const ue = g('[data-ue]'); if (ue) { const e = ue.dataset.ue, u = S.U[e], box = $('#uBox'); box.open = true; $('#uE').value = e; $('#uE').readOnly = true; $('#uN').value = u.name || ''; $('#uR').value = u.role; $('#uC').value = u.c || ''; $('#uDel').hidden = u.role === 'gs' && role() !== 'dev'; box.scrollIntoView({block: 'center'}); return; }
@@ -559,6 +727,8 @@ document.addEventListener('click', async ev => {
 document.addEventListener('change', ev => {
   const el = ev.target;
   if (el.id === 'mSel') { V.m = el.value; render(); }
+  else if (el.id === 'amSel') { V.am = el.value; render(); }
+  else if (el.id === 'aPid') { const p = ((S.P[rid(myC(), ($('#aD').value || today()).slice(0, 7))] || {}).items || []).find(x => x.id === el.value); if (p) { $('#aK').value = p.k; if (!$('#aT').value) $('#aT').value = p.t || ''; } }
   else if (el.id === 'ySel') { V.y = el.value; render(); }
   else if (el.id === 'indSel') { V.ind = el.value; render(); }
   else if (el.id === 'cSel') { V.c = el.value; render(); }
@@ -580,8 +750,8 @@ function setUser(email){
 }
 if (TEST) {
   window.TESTDB = TESTDB;
-  const who = {dev: OWNER, gs: 'gs@test.ng', cl: 'cl@test.ng', obs: 'obs@test.org', none: 'x@test.org'}[TEST] || OWNER;
-  Object.assign(TESTDB.rw_users, {'gs@test.ng': {name: 'المشرف العام', role: 'gs', c: 'NG'}, 'cl@test.ng': {name: 'Abdullahi Musa', role: 'cl', c: 'NG'}, 'cl2@test.ml': {name: 'Oumar', role: 'cl', c: 'ML'}, 'obs@test.org': {name: 'مطلع', role: 'obs', c: ''}});
+  const who = {dev: OWNER, gs: 'gs@test.ng', cl: 'cl@test.ng', obs: 'obs@test.org', vol: 'vol@test.ng', none: 'x@test.org'}[TEST] || OWNER;
+  Object.assign(TESTDB.rw_users, {'gs@test.ng': {name: 'المشرف العام', role: 'gs', c: 'NG'}, 'cl@test.ng': {name: 'Abdullahi Musa', role: 'cl', c: 'NG'}, 'cl2@test.ml': {name: 'Oumar', role: 'cl', c: 'ML'}, 'obs@test.org': {name: 'مطلع', role: 'obs', c: ''}, 'vol@test.ng': {name: 'Musa Bala', role: 'vol', c: 'NG'}});
   Object.assign(TESTDB.rw_countries, {NG: {on: true}, ML: {on: true}, NE: {on: true}});
   window.__S = S; window.__V = V; window.__setUser = setUser; setUser(who);
 } else {

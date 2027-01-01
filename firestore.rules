@@ -121,6 +121,15 @@ service cloud.firestore {
     function rwGS() { return owner() || (rwIn() && rwU().role == 'gs'); }
     function rwAll() { return rwGS() || (rwIn() && rwU().role == 'obs'); }
     function rwCL(c) { return rwIn() && rwU().role == 'cl' && rwU().c == c; }
+    function rwMem(c) { return rwIn() && rwU().role in ['cl', 'vol'] && rwU().c == c; }
+    function rwAct(x) {
+      return x.keys().hasOnly(['c', 'm', 'd', 'k', 't', 'p', 'n', 'note', 'pid', 'by', 'byName', 'st', 'ap', 'at'])
+        && x.c is string && exists(/databases/$(database)/documents/rw_countries/$(x.c))
+        && x.m is string && x.m.matches('20[0-9]{2}-(0[1-9]|1[0-2])') && x.d is string && x.d.matches(x.m + '-[0-3][0-9]')
+        && x.k is string && x.k.size() <= 8 && x.n is number && x.n >= 1 && x.n <= 10000
+        && x.get('t', '').size() <= 200 && x.get('p', '').size() <= 120 && x.get('note', '').size() <= 1000
+        && x.st in ['pending', 'approved'] && x.by is string;
+    }
     function rwRep(id, x) {
       return x.keys().hasOnly(['c', 'm', 'y', 'a', 'st', 'by', 'byName', 'at', 'sub', 'subBy', 'note', 'rev', 'revBy', 'src'])
         && x.c is string && x.m is string && x.m.matches('20[0-9]{2}-(0[1-9]|1[0-2])')
@@ -132,10 +141,11 @@ service cloud.firestore {
         && (!('note' in x) || (x.note is string && x.note.size() <= 1000));
     }
     match /rw_users/{e} {
-      allow read: if rwAll() || (request.auth != null && me() == e);
-      allow create, update: if owner() || (rwGS() && request.resource.data.role in ['cl', 'obs']
-        && (resource == null || resource.data.role in ['cl', 'obs']));
-      allow delete: if owner() || (rwGS() && resource.data.role in ['cl', 'obs']);
+      allow read: if rwAll() || (request.auth != null && me() == e) || (resource != null && rwCL(resource.data.c));
+      allow create, update: if owner() || (rwGS() && request.resource.data.role in ['cl', 'obs', 'vol']
+        && (resource == null || resource.data.role in ['cl', 'obs', 'vol']))
+        || (rwCL(request.resource.data.c) && request.resource.data.role == 'vol' && (resource == null || (resource.data.role == 'vol' && resource.data.c == request.resource.data.c)));
+      allow delete: if owner() || (rwGS() && resource.data.role in ['cl', 'obs', 'vol']) || (rwCL(resource.data.c) && resource.data.role == 'vol');
     }
     match /rw_countries/{c} {
       allow read: if owner() || rwIn();
@@ -144,6 +154,23 @@ service cloud.firestore {
     match /rw_settings/{d} {
       allow read: if owner() || rwIn();
       allow write: if rwGS();
+    }
+    match /rw_acts/{id} {
+      allow read: if rwAll() || (resource != null && rwMem(resource.data.c));
+      allow create: if rwAct(request.resource.data) && request.resource.data.by == me()
+        && (rwGS() || rwCL(request.resource.data.c) || (rwMem(request.resource.data.c) && request.resource.data.st == 'pending'));
+      allow update: if rwAct(request.resource.data) && request.resource.data.c == resource.data.c
+        && (rwGS() || rwCL(resource.data.c) || (resource.data.by == me() && resource.data.st == 'pending' && request.resource.data.st == 'pending' && request.resource.data.by == me()));
+      allow delete: if rwGS() || rwCL(resource.data.c) || (resource.data.by == me() && resource.data.st == 'pending');
+    }
+    match /rw_plan/{id} {
+      allow read: if rwAll() || (resource != null && rwMem(resource.data.c));
+      allow write: if (rwGS() || rwCL(request.resource.data.c)) && id == request.resource.data.c + '_' + request.resource.data.m
+        && request.resource.data.keys().hasOnly(['c', 'm', 'items', 'at', 'by']) && request.resource.data.items is list && request.resource.data.items.size() <= 200;
+    }
+    match /rw_vols/{c} {
+      allow read: if rwAll() || rwMem(c);
+      allow write: if (rwGS() || rwCL(c)) && request.resource.data.keys().hasOnly(['list', 'at', 'by']) && request.resource.data.list is list && request.resource.data.list.size() <= 500;
     }
     match /rw_tokens/{t} {
       allow create, update: if (owner() || rwIn()) && request.resource.data.email == me() && request.resource.data.keys().hasOnly(['email', 'lang', 'at']);

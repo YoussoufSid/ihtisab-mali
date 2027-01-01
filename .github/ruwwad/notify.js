@@ -24,12 +24,14 @@ const MSG = {
   ret: (l, m, n) => ({ar: ['أُعيد التقرير للتعديل', `تقرير ${mName(m, l)}: ${n}`], en: ['Report returned', `${mName(m, l)} report: ${n}`], fr: ['Rapport renvoyé', `Rapport de ${mName(m, l)} : ${n}`]}[l]),
   ap: (l, m) => ({ar: ['اعتُمد التقرير ✓', `اعتُمد تقرير ${mName(m, l)}. جزاكم الله خيراً.`], en: ['Report approved ✓', `The ${mName(m, l)} report is approved. May Allah reward you.`], fr: ['Rapport approuvé ✓', `Le rapport de ${mName(m, l)} est approuvé. Qu'Allah vous récompense.`]}[l]),
   sub: (l, c, m) => ({ar: ['تقرير بانتظار اعتمادك', `${cName(c, l)} — ${mName(m, l)}`], en: ['Report awaiting your approval', `${cName(c, l)} — ${mName(m, l)}`], fr: ['Rapport à approuver', `${cName(c, l)} — ${mName(m, l)}`]}[l]),
+  actp: (l, n, who) => ({ar: ['نشاط بانتظار اعتمادك', n > 1 ? `${n} أنشطة جديدة من المتطوعين` : `نشاط جديد من ${who}`], en: ['Activity awaiting approval', n > 1 ? `${n} new activities from volunteers` : `New activity from ${who}`], fr: ['Activité à approuver', n > 1 ? `${n} nouvelles activités des bénévoles` : `Nouvelle activité de ${who}`]}[l]),
   lateGS: (l, m, cs) => ({ar: ['دول لم ترفع تقريرها', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join('، ')}`], en: ['Countries without a report', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join(', ')}`], fr: ['Pays sans rapport', `${mName(m, l)} : ${cs.map(c => cName(c, l)).join(', ')}`]}[l])
 };
 
 (async () => {
   const [us, cs, rs, ts, ss, ns] = await Promise.all([db.collection('rw_users').get(), db.collection('rw_countries').get(), db.collection('rw_reports').get(),
     db.collection('rw_tokens').get(), db.collection('rw_settings').doc('main').get(), db.collection('rw_notif').where('at', '>=', addM(today.slice(0, 7), -3)).get()]);
+  const AP = (await db.collection('rw_acts').where('st', '==', 'pending').get()).docs.map(d => Object.assign({id: d.id}, d.data()));
   const U = {}; us.forEach(d => U[d.id] = d.data());
   const C = []; cs.forEach(d => { if (d.data().on !== false) C.push(d.id); });
   const R = {}; rs.forEach(d => R[d.id] = d.data());
@@ -57,6 +59,10 @@ const MSG = {
   // 4) قائمة الدول المتأخرة للمشرف العام، مرة بعد آخر موعد
   if (day === due + 1) { const late = C.filter(c => !['submitted', 'approved'].includes((R[`${c}_${pm}`] || {}).st));
     if (late.length) gss.forEach(g => push(g, `lategs_${pm}_${g}`, l => MSG.lateGS(l, pm, late))); }
+
+  // 5) أنشطة المتطوعين الجديدة → رائد الدولة
+  C.forEach(c => { const l = AP.filter(a => a.c === c && !sent.has(`actp_${a.id}`)); if (!l.length) return;
+    l.forEach(a => marks.add(`actp_${a.id}`)); cls(c).forEach(u => out.push({to: u, fn: lg => MSG.actp(lg, l.length, l[0].byName || '')})); });
 
   // الإرسال بلغة كل جهاز
   let ok = 0; const bad = [];
