@@ -1,0 +1,23 @@
+name: نشر تطبيق رواد إفريقيا
+on:
+  push:
+    branches: [main]
+    paths: ['ruwwad/**', '.github/workflows/ruwwad.yml']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      SITE: ruwwad-africa
+    steps:
+      - uses: actions/checkout@v4
+      - name: نشر الاستضافة
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          cd ruwwad
+          printf '{"hosting":{"site":"%s","public":".","ignore":["firebase.json"],"headers":[{"source":"**","headers":[{"key":"Cache-Control","value":"no-cache"}]}]}}' "$SITE" > firebase.json
+          npx -y firebase-tools@13 hosting:sites:get "$SITE" --project ihtisab-mali --non-interactive || npx -y firebase-tools@13 hosting:sites:create "$SITE" --project ihtisab-mali --non-interactive
+          npx -y firebase-tools@13 deploy --only hosting --project ihtisab-mali --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"
