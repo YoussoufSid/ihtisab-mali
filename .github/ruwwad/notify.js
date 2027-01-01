@@ -1,0 +1,73 @@
+// إشعارات تطبيق «رواد إفريقيا» — تعمل مع إشعارات المتابعة عبر GitHub Actions (7 و12 و17 بتوقيت غرينتش)
+const admin = require('firebase-admin');
+admin.initializeApp({credential: admin.credential.cert(JSON.parse(process.env.SA))}, 'rw');
+const app = admin.app('rw'), db = app.firestore();
+const LINK = 'https://ruwwad-africa.web.app/';
+const OWNER = 'sidibey487@gmail.com';
+const today = new Date().toISOString().slice(0, 10), day = +today.slice(8);
+const addM = (m, d) => { let [y, mo] = m.split('-').map(Number); mo += d; while (mo < 1) { mo += 12; y--; } while (mo > 12) { mo -= 12; y++; } return `${y}-${String(mo).padStart(2, '0')}`; };
+const MN = {ar: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+  en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+  fr: ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']};
+const CN = {NG: ['نيجيريا', 'Nigeria', 'Nigeria'], ML: ['مالي', 'Mali', 'Mali'], NE: ['النيجر', 'Niger', 'Niger'], SN: ['السنغال', 'Senegal', 'Sénégal'], GN: ['غينيا', 'Guinea', 'Guinée'],
+  BF: ['بوركينا فاسو', 'Burkina Faso', 'Burkina Faso'], CI: ['ساحل العاج', 'Côte d’Ivoire', 'Côte d’Ivoire'], GH: ['غانا', 'Ghana', 'Ghana'], TD: ['تشاد', 'Chad', 'Tchad'], CM: ['الكاميرون', 'Cameroon', 'Cameroun'],
+  BJ: ['بنين', 'Benin', 'Bénin'], TG: ['توغو', 'Togo', 'Togo'], MR: ['موريتانيا', 'Mauritania', 'Mauritanie'], GM: ['غامبيا', 'Gambia', 'Gambie']};
+const LI = {ar: 0, en: 1, fr: 2};
+const mName = (m, l) => `${MN[l][+m.slice(5) - 1]} ${m.slice(0, 4)}`;
+const cName = (c, l) => (CN[c] || [c, c, c])[LI[l]];
+// نصوص الإشعارات بثلاث لغات
+const MSG = {
+  due: (l, m, d) => ({ar: ['تذكير: التقرير الشهري', `تقرير ${mName(m, l)} لم يُرفع بعد. آخر موعد ${d}.`],
+    en: ['Reminder: monthly report', `The ${mName(m, l)} report is not submitted yet. Deadline ${d}.`],
+    fr: ['Rappel : rapport mensuel', `Le rapport de ${mName(m, l)} n'est pas encore envoyé. Date limite ${d}.`]}[l]),
+  late: (l, m) => ({ar: ['التقرير متأخر', `انتهى موعد رفع تقرير ${mName(m, l)}. ارفعه اليوم من فضلك.`],
+    en: ['Report overdue', `The deadline for the ${mName(m, l)} report has passed. Please submit it today.`],
+    fr: ['Rapport en retard', `La date limite du rapport de ${mName(m, l)} est passée. Merci de l'envoyer aujourd'hui.`]}[l]),
+  ret: (l, m, n) => ({ar: ['أُعيد التقرير للتعديل', `تقرير ${mName(m, l)}: ${n}`], en: ['Report returned', `${mName(m, l)} report: ${n}`], fr: ['Rapport renvoyé', `Rapport de ${mName(m, l)} : ${n}`]}[l]),
+  ap: (l, m) => ({ar: ['اعتُمد التقرير ✓', `اعتُمد تقرير ${mName(m, l)}. جزاكم الله خيراً.`], en: ['Report approved ✓', `The ${mName(m, l)} report is approved. May Allah reward you.`], fr: ['Rapport approuvé ✓', `Le rapport de ${mName(m, l)} est approuvé. Qu'Allah vous récompense.`]}[l]),
+  sub: (l, c, m) => ({ar: ['تقرير بانتظار اعتمادك', `${cName(c, l)} — ${mName(m, l)}`], en: ['Report awaiting your approval', `${cName(c, l)} — ${mName(m, l)}`], fr: ['Rapport à approuver', `${cName(c, l)} — ${mName(m, l)}`]}[l]),
+  lateGS: (l, m, cs) => ({ar: ['دول لم ترفع تقريرها', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join('، ')}`], en: ['Countries without a report', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join(', ')}`], fr: ['Pays sans rapport', `${mName(m, l)} : ${cs.map(c => cName(c, l)).join(', ')}`]}[l])
+};
+
+(async () => {
+  const [us, cs, rs, ts, ss, ns] = await Promise.all([db.collection('rw_users').get(), db.collection('rw_countries').get(), db.collection('rw_reports').get(),
+    db.collection('rw_tokens').get(), db.collection('rw_settings').doc('main').get(), db.collection('rw_notif').where('at', '>=', addM(today.slice(0, 7), -3)).get()]);
+  const U = {}; us.forEach(d => U[d.id] = d.data());
+  const C = []; cs.forEach(d => { if (d.data().on !== false) C.push(d.id); });
+  const R = {}; rs.forEach(d => R[d.id] = d.data());
+  const T = {}; ts.forEach(d => { const x = d.data(); (T[x.email] = T[x.email] || []).push({tk: d.id, lang: LI[x.lang] != null ? x.lang : 'ar'}); });
+  const due = (ss.exists && ss.data().due) || 5, sent = new Set(ns.docs.map(d => d.id));
+  const gss = Object.keys(U).filter(e => U[e].role === 'gs').concat(OWNER);
+  const cls = c => Object.keys(U).filter(e => U[e].role === 'cl' && U[e].c === c);
+  const out = [], marks = new Set();
+  const push = (to, key, fn) => { if (sent.has(key) || marks.has(key)) return; marks.add(key); out.push({to, fn}); };
+
+  // 1) تذكير الرائد قبل آخر موعد بيومين، ويوم الموعد، ثم بعده إن تأخر
+  const pm = addM(today.slice(0, 7), -1), dueD = `${today.slice(0, 7)}-${String(due).padStart(2, '0')}`;
+  C.forEach(c => { const r = R[`${c}_${pm}`], st = r ? (r.st || 'draft') : 'none';
+    if (['submitted', 'approved'].includes(st)) return;
+    const when = day === due - 2 ? 'b2' : day === due ? 'd0' : day === due + 1 ? 'late' : null; if (!when) return;
+    cls(c).forEach(u => push(u, `due_${c}_${pm}_${when}_${u}`, l => when === 'late' ? MSG.late(l, pm) : MSG.due(l, pm, dueD)));
+  });
+  // 2) إعادة التقرير أو اعتماده → الرائد
+  Object.entries(R).forEach(([id, r]) => {
+    if (r.st === 'returned' && r.rev) cls(r.c).forEach(u => push(u, `ret_${id}_${r.rev}_${u}`, l => MSG.ret(l, r.m, String(r.note || '').slice(0, 140))));
+    if (r.st === 'approved' && r.rev && r.rev.slice(0, 10) >= addM(today.slice(0, 7), -1) + '-01') cls(r.c).forEach(u => push(u, `ap_${id}_${r.rev}_${u}`, l => MSG.ap(l, r.m)));
+    // 3) تقرير مرفوع → المشرف العام
+    if (r.st === 'submitted' && r.sub) gss.forEach(g => push(g, `sub_${id}_${r.sub}_${g}`, l => MSG.sub(l, r.c, r.m)));
+  });
+  // 4) قائمة الدول المتأخرة للمشرف العام، مرة بعد آخر موعد
+  if (day === due + 1) { const late = C.filter(c => !['submitted', 'approved'].includes((R[`${c}_${pm}`] || {}).st));
+    if (late.length) gss.forEach(g => push(g, `lategs_${pm}_${g}`, l => MSG.lateGS(l, pm, late))); }
+
+  // الإرسال بلغة كل جهاز
+  let ok = 0; const bad = [];
+  for (const o of out) for (const {tk, lang} of (T[o.to] || [])) {
+    const [title, body] = o.fn(lang);
+    try { await app.messaging().send({token: tk, data: {title, body, link: LINK}, webpush: {headers: {Urgency: 'high', TTL: '86400'}}}); ok++; }
+    catch (x) { if (/registration-token-not-registered|invalid-registration-token|invalid-argument/.test(x.code || '')) bad.push(tk); }
+  }
+  const b = db.batch(); [...marks].slice(0, 450).forEach(k => b.set(db.collection('rw_notif').doc(k), {at: today})); bad.forEach(t => b.delete(db.collection('rw_tokens').doc(t)));
+  await b.commit();
+  console.log(`رواد إفريقيا — messages: ${out.length}, delivered: ${ok}, removed tokens: ${bad.length}`);
+})().catch(e => { console.error('رواد إفريقيا:', e.message); process.exit(0); });

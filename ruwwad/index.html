@@ -114,6 +114,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script src="config.js"></script>
 <script src="qs.js"></script>
 <script>
@@ -210,7 +211,12 @@ const TX = {
   sign: ['التوقيع', 'Signature', 'Signature'],
   none: ['لا شيء', 'None', 'Aucun'],
   ofCountries: ['دولة', 'countries', 'pays'],
-  reportOf: ['تقرير', 'Report —', 'Rapport —']
+  reportOf: ['تقرير', 'Report —', 'Rapport —'],
+  pushOn: ['🔔 فعّل التذكيرات على هذا الهاتف', '🔔 Turn on reminders on this phone', '🔔 Activer les rappels sur ce téléphone'],
+  pushHint: ['يصلك تذكير قبل آخر موعد، وعند إعادة التقرير أو اعتماده.', 'You get a reminder before the deadline, and when a report is returned or approved.', 'Vous recevez un rappel avant la date limite et quand un rapport est renvoyé ou approuvé.'],
+  pushHintGS: ['يصلك إشعار حين يُرفع تقرير، وقائمة المتأخرين بعد آخر موعد.', 'You get a notice when a report is submitted, and the list of late countries after the deadline.', "Vous êtes averti à chaque rapport envoyé, et des pays en retard après la date limite."],
+  pushOk: ['فُعّلت التذكيرات ✓', 'Reminders turned on ✓', 'Rappels activés ✓'],
+  pushNo: ['لم تُفعَّل. على iPhone ثبّت التطبيق على الشاشة الرئيسية أولاً.', 'Not turned on. On iPhone, add the app to the Home Screen first.', "Non activé. Sur iPhone, ajoutez d'abord l'application à l'écran d'accueil."]
 };
 const t = k => (TX[k] || [k])[LANGS.indexOf(L)] || TX[k][0];
 const tq = o => o ? (o[L] || o.ar) : '';
@@ -315,11 +321,25 @@ function notRegView(){
 }
 
 // رائد الدولة: شاشة واحدة
+const pushCard = () => pushNeed() ? `<div class="card" id="pushCard"><button class="b b2 w" id="pushBtn" type="button">${t('pushOn')}</button><p class="mut" style="margin:8px 0 0">${t(seesAll() ? 'pushHintGS' : 'pushHint')}</p></div>` : '';
+function pushNeed(){ try { return !TEST && 'Notification' in window && 'serviceWorker' in navigator && Notification.permission === 'default' && !localStorage.getItem('rw_push_' + S.me); } catch(e) { return false; } }
+async function pushToken(ask){
+  if (TEST || !S.me || !firebase.messaging || !('serviceWorker' in navigator) || !('Notification' in window)) return false;
+  try { if (!(await Promise.resolve(firebase.messaging.isSupported()))) return false; } catch(e) { return false; }
+  if (ask && Notification.permission !== 'granted' && (await Notification.requestPermission()) !== 'granted') return false;
+  if (Notification.permission !== 'granted') return false;
+  const reg = await navigator.serviceWorker.ready, tk = await firebase.messaging().getToken({serviceWorkerRegistration: reg});
+  if (!tk) return false;
+  await fs.collection('rw_tokens').doc(tk).set({email: S.me, lang: L, at: new Date().toISOString().slice(0, 10)});
+  try { localStorage.setItem('rw_push_' + S.me, tk); } catch(e) {}
+  firebase.messaging().onMessage(pl => { const d = pl.data || {}; toast('🔔 ' + (d.title || '') + ' — ' + (d.body || '')); });
+  return true;
+}
 function clView(){
   const c = S.u.c, m = V.m, r = S.R[rid(c, m)], st = stOf(r), n = answeredN(r);
   const months = []; for (let i = 0; i < 12; i++) months.push(addM(DEFM, -i));
   const past = Object.values(S.R).filter(x => x.c === c && x.m !== m).sort((a, b) => b.m.localeCompare(a.m));
-  $('#app').innerHTML = `
+  $('#app').innerHTML = `${pushCard()}
   <div class="card">
     <div class="row" style="margin-bottom:6px"><div style="flex:0 0 auto" class="flag">${cFlag(c)}</div><h2 style="margin:0">${esc(cName(c))}</h2></div>
     <label>${t('month')}</label><select id="mSel">${months.map(x => `<option value="${x}"${x === m ? ' selected' : ''}>${mName(x)}</option>`).join('')}</select>
@@ -371,7 +391,7 @@ function qHtml(q, v, ed){
 // المشرف العام
 function gsView(){
   const tabs = [['dash', t('tDash')], ['year', t('tYear')]].concat(isGS() ? [['set', t('tSet')]] : []);
-  $('#app').innerHTML = `<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
+  $('#app').innerHTML = `${V.tab === 'dash' ? pushCard() : ''}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
   ({dash: dashView, year: yearView, set: setView}[V.tab] || dashView)();
 }
 const monthOpts = sel => { const o = []; for (let i = 0; i < 24; i++) { const x = addM(DEFM, 1 - i); o.push(`<option value="${x}"${x === sel ? ' selected' : ''}>${mName(x)}</option>`); } return o.join(''); };
@@ -492,7 +512,8 @@ document.addEventListener('input', ev => {
 // --- النقرات ---
 document.addEventListener('click', async ev => {
   const g = s => ev.target.closest(s);
-  if (g('#langBtn')) { L = LANGS[(LANGS.indexOf(L) + 1) % 3]; localStorage.setItem('rw_lang', L); return render(); }
+  if (g('#langBtn')) { L = LANGS[(LANGS.indexOf(L) + 1) % 3]; localStorage.setItem('rw_lang', L); pushToken(false).catch(() => {}); return render(); }
+  if (g('#pushBtn')) { let ok = false; try { ok = await pushToken(true); } catch(x) {} toast(ok ? t('pushOk') : t('pushNo')); render(); return; }
   if (g('#outBtn')) { if (confirm(t('out') + (L === 'ar' ? '؟' : ' ?'))) { TEST ? location.reload() : firebase.auth().signOut(); } return; }
   if (g('#loginBtn')) { const au = firebase.auth(), p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt: 'select_account'});
     au.signInWithPopup(p).catch(x => { if (/popup/.test(x.code || '')) au.signInWithRedirect(p); else $('#loginErr').textContent = x.code || ''; }); return; }
@@ -550,6 +571,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && DRA
 // --- التشغيل ---
 function setUser(email){
   S.me = email;
+  if (email && !TEST) setTimeout(() => pushToken(false).catch(() => {}), 3000);
   if (!email) { S.u = null; unsub.forEach(f => f()); unsub = []; return render(); }
   if (TEST) { S.u = TESTDB.rw_users[email] || null; listen(); return; }
   fs.collection('rw_users').doc(email).onSnapshot(d => { const was = JSON.stringify(S.u); S.u = d.exists ? d.data() : null; if (JSON.stringify(S.u) !== was || !unsub.length) listen(); render(); },

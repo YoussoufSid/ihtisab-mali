@@ -19,3 +19,7 @@ jobs:
           npm init -y >/dev/null
           npm i firebase-admin@12 --silent --no-audit --no-fund
           node notify.js
+      - name: إشعارات رواد إفريقيا
+        if: env.SA != ''
+        working-directory: .github/notify
+        run: NODE_PATH=$PWD/node_modules node ../ruwwad/notify.js

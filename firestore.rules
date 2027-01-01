@@ -144,6 +144,10 @@ service cloud.firestore {
       allow read: if owner() || rwIn();
       allow write: if rwGS();
     }
+    match /rw_tokens/{t} {
+      allow create, update: if (owner() || rwIn()) && request.resource.data.email == me() && request.resource.data.keys().hasOnly(['email', 'lang', 'at']);
+      allow delete: if request.auth != null && resource.data.email == me();
+    }
     match /rw_reports/{id} {
       allow read: if rwAll() || rwCL(resource.data.c);
       // المشرف العام: كل شيء. الرائد: دولته فقط، ولا يعتمد، ولا يعدّل بعد الرفع إلا إذا أُعيد إليه
