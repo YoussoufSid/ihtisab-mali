@@ -123,19 +123,19 @@ service cloud.firestore {
     function rwCL(c) { return rwIn() && rwU().role == 'cl' && rwU().c == c; }
     function rwMem(c) { return rwIn() && rwU().role in ['cl', 'vol'] && rwU().c == c; }
     function rwAct(x) {
-      return x.keys().hasOnly(['c', 'm', 'd', 'k', 't', 'p', 'n', 'note', 'pid', 'by', 'byName', 'st', 'ap', 'at'])
+      return x.keys().hasOnly(['c', 'm', 'd', 'k', 't', 'p', 'n', 'note', 'pid', 'r', 'by', 'byName', 'st', 'ap', 'at'])
         && x.c is string && exists(/databases/$(database)/documents/rw_countries/$(x.c))
         && x.m is string && x.m.matches('20[0-9]{2}-(0[1-9]|1[0-2])') && x.d is string && x.d.matches(x.m + '-[0-3][0-9]')
         && x.k is string && x.k.size() <= 8 && x.n is number && x.n >= 1 && x.n <= 10000
-        && x.get('t', '').size() <= 200 && x.get('p', '').size() <= 120 && x.get('note', '').size() <= 1000
+        && x.get('t', '').size() <= 200 && x.get('r', '').size() <= 60 && x.get('p', '').size() <= 120 && x.get('note', '').size() <= 1000
         && x.st in ['pending', 'approved'] && x.by is string;
     }
     function rwRep(id, x) {
-      return x.keys().hasOnly(['c', 'm', 'y', 'a', 'st', 'by', 'byName', 'at', 'sub', 'subBy', 'note', 'rev', 'revBy', 'src'])
+      return x.keys().hasOnly(['c', 'm', 'y', 'a', 'st', 'by', 'byName', 'at', 'sub', 'subBy', 'note', 'rev', 'revBy', 'src', 'h'])
         && x.c is string && x.m is string && x.m.matches('20[0-9]{2}-(0[1-9]|1[0-2])')
         && id == x.c + '_' + x.m && x.y is string && x.m.matches(x.y + '-[0-9]{2}')
         && exists(/databases/$(database)/documents/rw_countries/$(x.c))
-        && x.a is map && x.a.size() <= 60
+        && x.a is map && x.a.size() <= 80 && (!('h' in x) || (x.h is list && x.h.size() <= 60))
         && x.st in ['draft', 'submitted', 'approved', 'returned']
         && (rwGS() || x.by == me())
         && (!('note' in x) || (x.note is string && x.note.size() <= 1000));

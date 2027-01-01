@@ -83,6 +83,8 @@ td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
 th{font-size:13px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)}
 tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 .chart svg{width:100%;max-width:560px;height:auto;display:block;margin:8px auto 0}
+.cset textarea{min-height:70px}.cset .hq{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:4px 0}.cset .hq input{width:auto;margin-top:5px}
+.cset .tgr{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}.cset .tgr span{flex:1}.cset .tgr input{max-width:90px;text-align:center;direction:ltr}
 .chart .tip{font-size:13px;color:var(--mut);min-height:20px}
 .sum{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:6px 0 10px}
 .sum span b{font-size:16px}
@@ -93,7 +95,13 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 @media print{
   body>*:not(#print){display:none!important}
   #print{display:block;color:#000;font-size:15pt;line-height:1.6}
-  #print h1{font-size:22pt;margin:0 0 4px;text-align:center}
+  #print h1{font-size:22pt;margin:2px 0}
+  #print h2{font-size:17pt;margin:16px 0 6px;border-bottom:2px solid #e4b34c;padding-bottom:3px;color:#0f4654}
+  #print .ph{display:flex;align-items:center;gap:14px;border-bottom:3px solid #0f4654;padding-bottom:10px;margin-bottom:8px}
+  #print .ph img{width:80px;height:80px}#print .po{color:#0f4654;font-weight:700}
+  #print .sig{display:flex;justify-content:space-between;margin-top:30px;gap:20px}
+  #print .pchart svg{width:100%;max-width:640px}#print .pchart text{fill:#000}#print .pchart rect{fill:#145362}
+  #print td.n{text-align:center}
   #print .pq{break-inside:avoid;margin:0 0 8px;border-bottom:1px solid #ccc;padding-bottom:6px}
   #print .pq div{white-space:pre-wrap}
   #print table{font-size:12pt}#print th,#print td{border:1px solid #999;padding:4px 6px;white-space:normal}
@@ -212,6 +220,27 @@ const TX = {
   none: ['لا شيء', 'None', 'Aucun'],
   ofCountries: ['دولة', 'countries', 'pays'],
   reportOf: ['تقرير', 'Report —', 'Rapport —'],
+  cSet: ['إعدادات الدولة', 'Country settings', 'Paramètres du pays'],
+  cNameL: ['اسم الدولة (إن لم تكن في القائمة)', 'Country name (if not in the list)', 'Nom du pays (hors liste)'],
+  otherC: ['＋ دولة أخرى…', '＋ Another country…', '＋ Autre pays…'], otherCQ: ['اسم الدولة بالعربية:', 'Country name:', 'Nom du pays :'],
+  cOn: ['الدولة مفعّلة', 'Country active', 'Pays actif'],
+  cDue: ['يوم آخر موعد لهذه الدولة (فارغ = العام)', 'Deadline day for this country (empty = general)', 'Jour limite pour ce pays (vide = général)'],
+  cHide: ['أسئلة لا تنطبق على هذه الدولة (تُخفى عن رائدها)', 'Questions that do not apply (hidden from its pioneer)', 'Questions non applicables (masquées)'],
+  cExtra: ['أسئلة خاصة بهذه الدولة (سؤال في كل سطر)', 'Extra questions for this country (one per line)', 'Questions propres au pays (une par ligne)'],
+  cRegions: ['المناطق أو الولايات (واحدة في كل سطر)', 'Regions or states (one per line)', 'Régions ou États (une par ligne)'],
+  cTargets: ['الأهداف السنوية', 'Annual targets', 'Objectifs annuels'],
+  secX: ['أسئلة خاصة بالدولة', 'Country-specific questions', 'Questions propres au pays'],
+  region: ['المنطقة', 'Region', 'Région'], byRegion: ['حسب المنطقة', 'By region', 'Par région'],
+  targets: ['أهداف السنة', 'Year targets', "Objectifs de l'année"], tgTbl: ['الإنجاز مقابل الأهداف', 'Achievement against targets', 'Réalisation / objectifs'],
+  hist: ['سجل التقرير', 'Report history', 'Historique du rapport'],
+  h_submitted: ['رُفع', 'Submitted', 'Envoyé'], h_returned: ['أُعيد', 'Returned', 'Renvoyé'], h_approved: ['اعتُمد', 'Approved', 'Approuvé'], h_reopened: ['أُلغي الاعتماد', 'Approval undone', 'Approbation annulée'],
+  excel: ['⬇ تصدير Excel', '⬇ Export Excel', '⬇ Exporter Excel'],
+  chartBy: ['المؤشر حسب الدولة', 'Indicator by country', 'Indicateur par pays'],
+  summary: ['ملخص الأرقام', 'Figures summary', 'Résumé des chiffres'], details: ['التفاصيل', 'Details', 'Détails'],
+  gotIt: ['فهمت ✓', 'Got it ✓', 'Compris ✓'],
+  wel_cl: ['أهلاً بك رائداً لدولتك. سجّل أنشطتك وأنشطة متطوعيك في «الأنشطة» طوال الشهر، وضع مواعيدك في «الخطة». في آخر الشهر افتح «التقرير» واضغط «املأ الأرقام من الأنشطة»، ثم راجعه وارفعه قبل الموعد.', 'Welcome, country pioneer. Record your and your volunteers’ activities in “Activities” during the month, and set your dates in “Plan”. At month end open “Report”, tap “Fill numbers from activities”, review and submit before the deadline.', 'Bienvenue, pionnier. Enregistrez les activités dans « Activités » pendant le mois et vos dates dans « Plan ». En fin de mois, ouvrez « Rapport », touchez « Remplir depuis les activités », vérifiez et envoyez avant la date limite.'],
+  wel_vol: ['أهلاً بك متطوعاً. سجّل كل نشاط تقوم به بزر «＋ سجّل نشاطاً»، ويعتمده رائد دولتك.', 'Welcome, volunteer. Record each activity with “＋ Record an activity”; your country pioneer approves it.', 'Bienvenue, bénévole. Enregistrez chaque activité avec « ＋ Enregistrer une activité » ; le pionnier l’approuve.'],
+  wel_gs: ['أهلاً بك مشرفاً عاماً. «اللوحة» تعرض حالة تقارير الدول كل شهر، فافتح التقرير المرفوع واعتمده أو أعده بملاحظة. «السنوي» للتقرير الموحد، و«الإدارة» للدول والمستخدمين وإعدادات كل دولة.', 'Welcome, general supervisor. “Dashboard” shows each country’s report status; open a submitted report to approve or return it. “Annual” holds the unified report, and “Admin” the countries, users and country settings.', 'Bienvenue, superviseur. « Tableau » montre l’état des rapports ; ouvrez un rapport envoyé pour l’approuver ou le renvoyer. « Annuel » : rapport unifié ; « Gestion » : pays, utilisateurs et paramètres.'],
   writeAr: ['✍️ اكتب بالعربية، والأرقام باللاتينية (0-9).', '✍️ Please write in Arabic, with Latin digits (0-9).', '✍️ Écrivez en arabe, avec des chiffres latins (0-9).'],
   notStarted: ['لم يبدأ هذا التقرير بعد.', 'This report has not been started yet.', "Ce rapport n'est pas encore commencé."],
   delPlanQ: ['حذف هذا الموعد من الخطة؟', 'Delete this plan item?', 'Supprimer cet élément du plan ?'],
@@ -228,14 +257,15 @@ const TX = {
   aPlanLink: ['من الخطة', 'From the plan', 'Du plan'], aNone: ['— ليس من الخطة —', '— not in the plan —', '— hors plan —'],
   pending: ['بانتظار الاعتماد', 'Awaiting approval', 'En attente'], approvedA: ['معتمد', 'Approved', 'Approuvé'],
   myActs: ['أنشطتي هذا الشهر', 'My activities this month', 'Mes activités ce mois'],
-  noActs: ['لا أنشطة مسجلة في هذا الشهر.', 'No activities recorded this month.', 'Aucune activité ce mois-ci.'],
+  noActs: ['لا أنشطة في هذا الشهر بعد. اضغط «＋ سجّل نشاطاً» لتسجيل أول نشاط.', 'No activities this month yet. Tap “＋ Record an activity” to add the first.', 'Aucune activité ce mois-ci. Touchez « ＋ Enregistrer une activité ».'],
+  noVols: ['لا متطوعين بعد. اضغط «＋ إضافة متطوع».', 'No volunteers yet. Tap “＋ Add a volunteer”.', 'Aucun bénévole. Touchez « ＋ Ajouter un bénévole ».'],
   toApprove: ['بانتظار اعتمادك', 'Awaiting your approval', 'À approuver'],
   delActQ: ['حذف هذا النشاط؟', 'Delete this activity?', 'Supprimer cette activité ?'],
   needT: ['اكتب العنوان', 'Write the title', 'Écrivez le titre'],
   fill: ['⟳ املأ الأرقام من الأنشطة المعتمدة', '⟳ Fill numbers from approved activities', '⟳ Remplir depuis les activités approuvées'],
   fillQ: ['تُكتب أرقام الأسئلة التي لها أنشطة معتمدة في هذا الشهر، وتُملأ خانات العناوين الفارغة. ما كتبته بيدك في غيرها يبقى كما هو. هل تتابع؟', 'Questions that have approved activities this month get their numbers, and empty title fields are filled. What you typed elsewhere stays. Continue?', 'Les questions ayant des activités approuvées ce mois reçoivent leurs chiffres, et les titres vides sont remplis. Le reste ne change pas. Continuer ?'],
   filled: ['مُلئ التقرير من الأنشطة ✓ راجعه ثم ارفعه', 'Filled from activities ✓ Review it, then submit', 'Rempli depuis les activités ✓ Vérifiez puis envoyez'],
-  planAdd: ['＋ إضافة موعد', '＋ Add an item', '＋ Ajouter'], planEmpty: ['لا مواعيد في خطة هذا الشهر.', 'No items in this month’s plan.', 'Aucun élément dans le plan du mois.'],
+  planAdd: ['＋ إضافة موعد', '＋ Add an item', '＋ Ajouter'], planEmpty: ['لا مواعيد في خطة هذا الشهر بعد. اضغط «＋ إضافة موعد» لتخطيط أنشطة الشهر.', 'No items in this month’s plan yet. Tap “＋ Add an item” to plan the month.', 'Aucun élément. Touchez « ＋ Ajouter » pour planifier le mois.'],
   p_done: ['نُفّذ', 'Done', 'Fait'], p_late: ['متأخر', 'Late', 'En retard'], p_todo: ['قادم', 'Upcoming', 'À venir'],
   doIt: ['✓ سجّل التنفيذ', '✓ Record it', '✓ Enregistrer'],
   planSum: ['نُفّذ {d} من {n}', '{d} of {n} done', '{d} sur {n} faits'],
@@ -278,8 +308,8 @@ const CL = [['NG','🇳🇬','نيجيريا','Nigeria','Nigeria'],['ML','🇲�
   ['MG','🇲🇬','مدغشقر','Madagascar','Madagascar'],['KM','🇰🇲','جزر القمر','Comoros','Comores'],['CD','🇨🇩','الكونغو الديمقراطية','DR Congo','RD Congo'],['CG','🇨🇬','الكونغو','Congo','Congo'],
   ['GA','🇬🇦','الغابون','Gabon','Gabon'],['ZA','🇿🇦','جنوب إفريقيا','South Africa','Afrique du Sud'],['MW','🇲🇼','ملاوي','Malawi','Malawi'],['RW','🇷🇼','رواندا','Rwanda','Rwanda'],['BI','🇧🇮','بوروندي','Burundi','Burundi']];
 const CLM = Object.fromEntries(CL.map(x => [x[0], {f: x[1], ar: x[2], en: x[3], fr: x[4]}]));
-const cName = c => { const x = CLM[c]; return x ? x[L] : c; };
-const cFlag = c => (CLM[c] || {}).f || '🏳️';
+const cName = c => { const k = (typeof S !== 'undefined' && S.C[c]) || {}; if (k.name) return k.name; const x = CLM[c]; return x ? x[L] : c; };
+const cFlag = c => (CLM[c] || {}).f || '🌍';
 
 // --- أنواع الأنشطة وربطها بأسئلة التقرير ---
 const ATY = [['field',1,2,'نزول ميداني','Field outing','Sortie terrain'],['adv',5,6,'نصيحة مباشرة','Direct advice','Conseil direct'],['off',7,9,'شكوى أو بلاغ لجهة رسمية','Official complaint','Plainte officielle'],
@@ -297,17 +327,21 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 // --- الحالة ---
 const S = {me: null, u: null, C: {}, R: {}, U: {}, A: {}, P: {}, VL: [], set: {due: 5}};
-let V = {tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
+let V = {cEdit: null, tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
 const role = () => S.me === OWNER ? 'dev' : (S.u && S.u.role) || '';
 const isGS = () => ['dev', 'gs'].includes(role());
 const seesAll = () => ['dev', 'gs', 'obs'].includes(role());
 const rid = (c, m) => `${c}_${m}`;
 const stOf = r => r ? (r.st || 'draft') : 'none';
-const dueOf = m => `${addM(m, 1)}-${String(S.set.due || 5).padStart(2, '0')}`;
-const isLate = (r, m) => !['submitted', 'approved'].includes(stOf(r)) && new Date().toISOString().slice(0, 10) > dueOf(m);
+const cfg = c => (c && S.C[c]) || {};
+const dueOf = (m, c) => `${addM(m, 1)}-${String(cfg(c).due || S.set.due || 5).padStart(2, '0')}`;
+const isLate = (r, m, c) => !['submitted', 'approved'].includes(stOf(r)) && new Date().toISOString().slice(0, 10) > dueOf(m, c || (r && r.c));
+// أسئلة دولة: الأساسية ناقص ما لا ينطبق، زائد أسئلتها الخاصة (قسم 9)
+const QSof = c => QS.filter(q => !(cfg(c).hide || []).includes(q.id)).concat((cfg(c).extra || []).map((x, i) => ({id: 'x' + (i + 1), t: 't', s: SECS.length, ar: x, en: x, fr: x, custom: true})));
+const SECSof = c => (cfg(c).extra || []).length ? SECS.concat({ar: TX.secX[0], en: TX.secX[1], fr: TX.secX[2]}) : SECS;
 const activeC = () => Object.keys(S.C).filter(c => S.C[c].on !== false).sort((a, b) => cName(a).localeCompare(cName(b), L));
 const pill = r => `<span class="pill st-${stOf(r)}">${t('st_' + stOf(r))}</span>`;
-const answeredN = r => QS.filter(q => r && r.a && String(r.a[q.id] == null ? '' : r.a[q.id]).trim() !== '').length;
+const answeredN = r => r ? QSof(r.c).filter(q => r.a && String(r.a[q.id] == null ? '' : r.a[q.id]).trim() !== '').length : 0;
 
 // --- طبقة البيانات (Firebase، أو بيانات تجريبية على الجهاز عند الاختبار) ---
 const TEST = location.hostname === 'localhost' && new URLSearchParams(location.search).get('test');
@@ -349,7 +383,7 @@ function listen(){
 function onData(){
   if (TEST) { S.C = TESTDB.rw_countries; S.R = TESTDB.rw_reports; S.U = TESTDB.rw_users; S.set = Object.assign({due: 5}, TESTDB.rw_settings.main || {});
     S.A = TESTDB.rw_acts; S.P = TESTDB.rw_plan; S.VL = ((S.u && TESTDB.rw_vols[S.u.c]) || {}).list || []; }
-  if ($('#actForm') || $('#volForm') || $('#planForm')) return;
+  if ($('#actForm') || $('#volForm') || $('#planForm') || $('#cSetForm')) return;
   // المطوّر يضيف نيجيريا أول مرة
   if (role() === 'dev' && !Object.keys(S.C).length && !onData.seeded) { onData.seeded = true; DB.set('rw_countries', 'NG', {on: true, at: new Date().toISOString()}); }
   // لا نعيد رسم التقرير أثناء الكتابة إلا إذا تغيّرت حالته (اعتماد أو إعادة)
@@ -397,26 +431,27 @@ async function pushToken(ask){
 }
 function clView(){
   const tabs = [['rep', t('tRep')], ['act', t('tAct') + (pendN() ? ` (${pendN()})` : '')], ['plan', t('tPlan')], ['vol', t('tVol')]];
-  const head = `${pushCard()}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-ctab="${k}" class="${V.ctab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const head = `${pushCard()}${welcome()}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-ctab="${k}" class="${V.ctab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   if (V.ctab === 'act') return $('#app').innerHTML = head + actsHtml(true);
   if (V.ctab === 'plan') return $('#app').innerHTML = head + planHtml();
   if (V.ctab === 'vol') return $('#app').innerHTML = head + volsHtml();
   clRep(head);
 }
 function clRep(head){
-  const c = S.u.c, m = V.m, r = S.R[rid(c, m)], st = stOf(r), n = answeredN(r);
+  const c = S.u.c, m = V.m, r = S.R[rid(c, m)], st = stOf(r), n = answeredN(r), NQ = QSof(c).length;
   const months = []; for (let i = 0; i < 12; i++) months.push(addM(DEFM, -i));
   const past = Object.values(S.R).filter(x => x.c === c && x.m !== m).sort((a, b) => b.m.localeCompare(a.m));
   $('#app').innerHTML = `${head}
   <div class="card">
     <div class="row" style="margin-bottom:6px"><div style="flex:0 0 auto" class="flag">${cFlag(c)}</div><h2 style="margin:0">${esc(cName(c))}</h2></div>
     <label>${t('month')}</label><select id="mSel">${months.map(x => `<option value="${x}"${x === m ? ' selected' : ''}>${mName(x)}</option>`).join('')}</select>
-    <div style="margin:14px 0 4px" class="row"><div>${pill(r)} ${isLate(r, m) ? `<span class="late">${t('late')}</span>` : ''}</div><div class="mut" style="text-align:end">${t('due')} ${dueOf(m)}</div></div>
+    <div style="margin:14px 0 4px" class="row"><div>${pill(r)} ${isLate(r, m, c) ? `<span class="late">${t('late')}</span>` : ''}</div><div class="mut" style="text-align:end">${t('due')} ${dueOf(m, c)}</div></div>
     ${r && r.st === 'returned' && r.note ? `<div class="note"><b>${t('retNote')}</b> ${esc(r.note)}</div>` : ''}
-    <div class="prog"><i style="width:${Math.round(n / QS.length * 100)}%"></i></div>
-    <div class="mut">${t('answered')} ${n} ${t('of')} ${QS.length}</div>
+    <div class="prog"><i style="width:${Math.round(n / NQ * 100)}%"></i></div>
+    <div class="mut">${t('answered')} ${n} ${t('of')} ${NQ}</div>
     <p></p><button class="b w" data-open="${c}|${m}" type="button">${st === 'none' ? t('start') : t('open')}</button>
   </div>
+  ${tgCard(c, m.slice(0, 4))}
   ${past.length ? `<div class="card"><h3>${t('prev')}</h3><div class="clist">${past.map(x => `<div class="it" data-open="${x.c}|${x.m}"><span class="nm">${mName(x.m)}</span>${pill(x)}</div>`).join('')}</div></div>` : ''}`;
 }
 
@@ -425,22 +460,23 @@ function reportView(c, m){
   const r = S.R[rid(c, m)], st = stOf(r), a = Object.assign({}, (r && r.a) || {}, DRAFT || {});
   render.key = rid(c, m) + st.replace('none', 'draft');
   const canEdit = role() === 'cl' && S.u.c === c && ['none', 'draft', 'returned'].includes(st);
-  const n = answeredN(r);
-  const secs = SECS.map((s, si) => { const qs = QS.filter(q => q.s === si), done = qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
-    return `<details class="sec"${si === 0 || !canEdit ? ' open' : ''}><summary><span>${si + 1}. ${esc(tq(s))}</span><span class="cnt">${done}/${qs.length}</span></summary>
+  const n = answeredN(r || {c}), QC = QSof(c);
+  const secs = SECSof(c).map((s, si) => { const qs = QC.filter(q => q.s === si); if (!qs.length) return ''; const done = qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
+    return `<details class="sec" data-si="${si}"${si === 0 || !canEdit ? ' open' : ''}><summary><span>${si + 1}. ${esc(tq(s))}</span><span class="cnt">${done}/${qs.length}</span></summary>
     ${qs.map(q => qHtml(q, a[q.id], canEdit)).join('')}</details>`; }).join('');
   const gsAct = isGS() && ['submitted', 'approved'].includes(st);
   $('#app').innerHTML = `
   <div class="row" style="margin-bottom:10px"><button class="b b2" style="flex:0 0 auto" id="backBtn" type="button">${L === 'ar' ? '→' : '←'} ${t('back')}</button><span></span><button class="b b2" style="flex:0 0 auto" id="prBtn" type="button">${t('print')}</button></div>
   <div class="card"><div class="row"><div style="flex:0 0 auto" class="flag">${cFlag(c)}</div><div><h2 style="margin:0">${esc(cName(c))} — ${mName(m)}</h2>
-    <div>${pill(r)} ${isLate(r, m) ? `<span class="late">${t('late')}</span>` : ''}</div></div></div>
+    <div>${pill(r)} ${isLate(r, m, c) ? `<span class="late">${t('late')}</span>` : ''}</div></div></div>
     ${r && r.st === 'returned' && r.note ? `<p></p><div class="note"><b>${t('retNote')}</b> ${esc(r.note)}</div>` : ''}
     ${st === 'approved' ? `<p></p><div class="ok">${t('approvedMsg')}</div>` : st === 'submitted' && !isGS() ? `<p></p><div class="ok">${t('waitMsg')}</div>` : ''}
     ${r && r.byName ? `<div class="mut">${t('by')}: ${esc(r.byName)}</div>` : ''}${r && r.src === 'ihtisab-mali' ? `<div class="mut">${t('fromMali')}</div>` : ''}
  ${canEdit ? `<p></p><button class="b b2 w" id="fillBtn" type="button">${t('fill')}</button>` : ''}
     ${canEdit ? `<p class="mut" style="margin:10px 0 0">${t('writeAr')}</p>` : ''}
-    <div class="prog"><i id="pg" style="width:${Math.round(n / QS.length * 100)}%"></i></div><div class="mut" id="pgT">${t('answered')} ${n} ${t('of')} ${QS.length}${canEdit ? ' · ' + t('autosave') : ''}</div>
+    <div class="prog"><i id="pg" style="width:${Math.round(n / QC.length * 100)}%"></i></div><div class="mut" id="pgT">${t('answered')} ${n} ${t('of')} ${QC.length}${canEdit ? ' · ' + t('autosave') : ''}</div>
   </div>
+  ${histBox(r)}
   ${gsCountryBox(c, m)}
   ${st === 'none' && !canEdit ? `<div class="card"><p class="mut" style="margin:0">${t('notStarted')}</p></div>` : `<div id="form">${secs}</div>`}
   ${canEdit || gsAct ? `<div class="bar"><div class="in">
@@ -450,7 +486,7 @@ function reportView(c, m){
   </div></div>` : ''}`;
 }
 function qHtml(q, v, ed){
-  const no = q.id.slice(1), val = v == null ? '' : String(v);
+  const no = q.custom ? '★' + q.id.slice(1) : q.id.slice(1), val = v == null ? '' : String(v);
   let inp;
   if (!ed) inp = q.t === 'n' ? `<div class="ro num">${esc(val || '0')}</div>` : q.t === 'yn' ? `<div class="ro">${val ? t(val) : '—'}</div>` : `<div class="ro">${esc(val) || '—'}</div>`;
   else if (q.t === 'n') inp = `<input class="num" data-q="${q.id}" inputmode="numeric" autocomplete="off" maxlength="6" value="${esc(val)}" placeholder="0">`;
@@ -462,7 +498,7 @@ function qHtml(q, v, ed){
 // المشرف العام
 function gsView(){
   const tabs = [['dash', t('tDash')], ['year', t('tYear')]].concat(isGS() ? [['set', t('tSet')]] : []);
-  $('#app').innerHTML = `${V.tab === 'dash' ? pushCard() : ''}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
+  $('#app').innerHTML = `${V.tab === 'dash' ? pushCard() + welcome() : ''}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
   ({dash: dashView, year: yearView, set: setView}[V.tab] || dashView)();
 }
 const monthOpts = sel => { const o = []; for (let i = 0; i < 24; i++) { const x = addM(DEFM, 1 - i); o.push(`<option value="${x}"${x === sel ? ' selected' : ''}>${mName(x)}</option>`); } return o.join(''); };
@@ -479,7 +515,7 @@ function dashView(){
   <div class="card"><label>${t('month')}</label><select id="mSel">${monthOpts(m)}</select>
     <h3 style="margin-top:14px">${t('statusM')}</h3>
     <div class="sum">${['approved', 'submitted', 'returned', 'draft', 'none'].filter(s => cnt[s]).map(s => `<span><b>${cnt[s]}</b> <span class="pill st-${s}">${t('st_' + s)}</span></span>`).join('')}</div>
-    <div class="clist">${cs.map(c => { const r = S.R[rid(c, m)]; return `<div class="it" data-open="${c}|${m}"><span class="flag">${cFlag(c)}</span><span class="nm">${esc(cName(c))}</span>${isLate(r, m) ? `<span class="late">${t('late')}</span>` : ''}${pill(r)}</div>`; }).join('')}</div>
+    <div class="clist">${cs.map(c => { const r = S.R[rid(c, m)]; return `<div class="it" data-open="${c}|${m}"><span class="flag">${cFlag(c)}</span><span class="nm">${esc(cName(c))}</span>${isLate(r, m, c) ? `<span class="late">${t('late')}</span>` : ''}${pill(r)}</div>`; }).join('')}</div>
     <p class="mut">${t('due')} ${dueOf(m)}</p></div>
   <div class="card"><h3>${t('totals')} (${ok.length}/${cs.length})</h3>
     ${top.some(x => x.v) ? `<div class="kp">${top.filter(x => x.v).map(x => `<div><b>${fmt(x.v)}</b><span>${esc(tq(x.q.k))}</span></div>`).join('')}</div>` : `<p class="mut">${t('noData')}</p>`}</div>
@@ -512,11 +548,26 @@ function yearView(){
   const y = V.y, cs = activeC(), ys = [...new Set([DEFM.slice(0, 4), ...Object.values(S.R).map(r => r.m.slice(0, 4))])].sort().reverse();
   const repsOf = c => Object.values(S.R).filter(r => r.c === c && r.m.startsWith(y));
   $('#tv').innerHTML = `<div class="card"><div class="row"><div><label>${t('year')}</label><select id="ySel">${ys.map(x => `<option${x === y ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
-    <div style="flex:0 0 auto;align-self:end"><button class="b b2" id="yPr" type="button">${t('print')}</button></div></div>
+    <div style="flex:0 0 auto;align-self:end" class="row"><button class="b b2" id="yXl" type="button">${t('excel')}</button><button class="b b2" id="yPr" type="button">${t('print')}</button></div></div>
     <h3 style="margin-top:14px">${t('annual')} ${y}</h3>
     <div class="tw"><table><thead><tr><th>${t('country')}</th><th class="n">${t('reportsN')}</th></tr></thead><tbody>
-    ${cs.map(c => `<tr><td>${cFlag(c)} ${esc(cName(c))}</td><td class="n">${repsOf(c).filter(counted).length} / ${y < DEFM.slice(0, 4) ? 12 : y > DEFM.slice(0, 4) ? 0 : +DEFM.slice(5)}</td></tr>`).join('')}</tbody></table></div>
+    ${cs.map(c => `<tr><td>${cFlag(c)} ${esc(cName(c))}</td><td class="n">${(() => { const n = repsOf(c).filter(counted).length, d = y < THISM.slice(0, 4) ? 12 : y > THISM.slice(0, 4) ? 0 : +THISM.slice(5); return `${n} / ${Math.max(n, d)}`; })()}</td></tr>`).join('')}</tbody></table></div>
+    ${cs.length ? `<h3 style="margin-top:16px">${t('chartBy')}</h3><select id="indSel">${NUMQ.map(q => `<option value="${q.id}"${q.id === V.ind ? ' selected' : ''}>${esc(tq(q.k))}</option>`).join('')}</select><div class="chart" id="yChart">${yearChart(cs, y)}</div>` : ''}
+    ${(() => { const tc = cs.filter(c => tgRows(c, y).length); if (!tc.length) return ''; const qs = NUMQ.filter(q => tc.some(c => +((cfg(c).tg || {})[q.id]) > 0));
+      return `<h3 style="margin-top:16px">${t('tgTbl')}</h3><div class="tw" id="yTg"><table><thead><tr><th></th>${tc.map(c => `<th class="n">${cFlag(c)} ${esc(cName(c))}</th>`).join('')}</tr></thead><tbody>${qs.map(q => `<tr><td>${esc(tq(q.k))}</td>${tc.map(c => { const x = tgRows(c, y).find(z => z.q.id === q.id); return `<td class="n">${x ? `${fmt(x.v)} / ${fmt(x.tg)} <b>${x.p}%</b>` : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`; })()}
     <p></p><div class="tw" id="yTbl">${cs.length ? cmpTable(cs, repsOf, true) : ''}</div><p class="mut">${t('aggNote')}</p></div>`;
+}
+function cSetHtml(c){
+  const k = cfg(c), tg = k.tg || {};
+  return `<div class="cset" id="cSetForm" style="padding:10px 4px 14px;border-bottom:1px solid var(--line)"><h3>${t('cSet')}: ${esc(cName(c))}</h3>
+    <label class="hq"><input type="checkbox" id="csOn"${k.on !== false ? ' checked' : ''}> ${t('cOn')}</label>
+    ${CLM[c] ? '' : `<label>${t('cNameL')}</label><input dir="auto" id="csName" maxlength="60" value="${esc(k.name || '')}">`}
+    <label>${t('cDue')}</label><input id="csDue" inputmode="numeric" maxlength="2" style="max-width:90px" value="${esc(k.due || '')}">
+    <label>${t('cRegions')}</label><textarea dir="auto" id="csReg" rows="3">${esc((k.regions || []).join('\n'))}</textarea>
+    <details style="margin-top:10px"><summary><b>${t('cTargets')}</b></summary>${NUMQ.map(q => `<div class="tgr"><span>${esc(tq(q.k))}</span><input data-tg="${q.id}" inputmode="numeric" maxlength="6" value="${esc(tg[q.id] || '')}"></div>`).join('')}</details>
+    <details style="margin-top:10px"><summary><b>${t('cHide')}</b> (${(k.hide || []).length})</summary>${QS.map(q => `<label class="hq"><input type="checkbox" data-hq="${q.id}"${(k.hide || []).includes(q.id) ? ' checked' : ''}><span>${q.id.slice(1)}. ${esc(tq(q))}</span></label>`).join('')}</details>
+    <label>${t('cExtra')}</label><textarea dir="auto" id="csExtra" rows="3">${esc((k.extra || []).join('\n'))}</textarea>
+    <p></p><div class="row"><button class="b b2" id="csCancel" type="button">${t('cancel')}</button><button class="b" id="csSave" type="button">${t('save')}</button></div></div>`;
 }
 function setView(){
   const cs = Object.keys(S.C).sort((a, b) => cName(a).localeCompare(cName(b), L));
@@ -533,8 +584,8 @@ function setView(){
       <p></p><div class="row"><button class="b" id="uSave" type="button">${t('save')}</button><button class="b b3" id="uDel" type="button" hidden>${t('del')}</button></div>
     </details></div>
   <div class="card"><h3>${t('countries')}</h3>
-    <div class="clist">${cs.map(c => `<div class="it" data-ct="${c}"><span class="flag">${cFlag(c)}</span><span class="nm">${esc(cName(c))}</span><span class="pill ${S.C[c].on !== false ? 'st-approved' : 'st-none'}">${S.C[c].on !== false ? t('active') : t('stopped')}</span></div>`).join('')}</div>
-    <div class="row" style="margin-top:10px"><select id="cAdd">${avail.map(x => `<option value="${x[0]}">${x[1]} ${esc(cName(x[0]))}</option>`).join('')}</select><button class="b" style="flex:0 0 auto" id="cAddBtn" type="button">＋ ${t('addCountry')}</button></div></div>
+    <div class="clist">${cs.map(c => `<div class="it" data-ct="${c}"><span class="flag">${cFlag(c)}</span><span class="nm">✎ ${esc(cName(c))}</span><span class="pill ${S.C[c].on !== false ? 'st-approved' : 'st-none'}">${S.C[c].on !== false ? t('active') : t('stopped')}</span></div>${V.cEdit === c ? cSetHtml(c) : ''}`).join('')}</div>
+    <div class="row" style="margin-top:10px"><select id="cAdd">${avail.map(x => `<option value="${x[0]}">${x[1]} ${esc(cName(x[0]))}</option>`).join('')}<option value="__new">${t('otherC')}</option></select><button class="b" style="flex:0 0 auto" id="cAddBtn" type="button">＋ ${t('addCountry')}</button></div></div>
   <div class="card"><label>${t('dueDay')}</label><div class="row"><input id="dueIn" inputmode="numeric" value="${S.set.due || 5}" maxlength="2" style="max-width:90px"><button class="b b2" style="flex:0 0 auto" id="dueSave" type="button">${t('save')}</button></div></div>`;
 }
 
@@ -546,7 +597,7 @@ const amOpts = sel => { const o = []; for (let i = 0; i < 12; i++) { const x = a
 function actRow(a, canAp){
   const mine = a.by === S.me, canDel = !a.ro && (role() === 'cl' || (mine && a.st === 'pending'));
   const canEd = !a.ro && (role() === 'cl' || (mine && a.st === 'pending'));
-  return `<div class="it"><span class="nm"${canEd ? ` data-aed="${a.id}" style="cursor:pointer"` : ''}>${canEd ? '✎ ' : ''}${esc(aName(a.k))}${+a.n > 1 ? ' ×' + esc(a.n) : ''}${a.t ? ': ' + esc(a.t) : ''}<br><span class="mut">${esc(a.d)}${a.p ? ' · ' + esc(a.p) : ''}${a.byName && !mine ? ' · ' + esc(a.byName) : ''}</span></span>
+  return `<div class="it"><span class="nm"${canEd ? ` data-aed="${a.id}" style="cursor:pointer"` : ''}>${canEd ? '✎ ' : ''}${esc(aName(a.k))}${+a.n > 1 ? ' ×' + esc(a.n) : ''}${a.t ? ': ' + esc(a.t) : ''}<br><span class="mut">${esc(a.d)}${a.r ? ' · ' + esc(a.r) : ''}${a.p ? ' · ' + esc(a.p) : ''}${a.byName && !mine ? ' · ' + esc(a.byName) : ''}</span></span>
     ${a.st === 'pending' ? (canAp ? `<button class="b" style="flex:0 0 auto;padding:7px 12px" data-aap="${a.id}" type="button">✓</button>` : `<span class="pill st-draft">${t('pending')}</span>`) : `<span class="pill st-approved">${t('approvedA')}</span>`}
     ${canDel ? `<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-adel="${a.id}" type="button" aria-label="${t('del')}">×</button>` : ''}</div>`;
 }
@@ -559,7 +610,7 @@ function actsHtml(isCl){
   <div class="clist" style="margin-top:8px">${rest.map(a => actRow(a, false)).join('') || `<p class="mut">${t('noActs')}</p>`}</div></div>`;
 }
 function volView(){
-  $('#app').innerHTML = `${pushCard()}<div class="card"><div class="row"><div style="flex:0 0 auto" class="flag">${cFlag(myC())}</div><h2 style="margin:0">${esc(cName(myC()))}</h2></div><p class="mut" style="margin:4px 0 0">${esc((S.u && S.u.name) || S.me)} · ${t('r_vol')}</p></div>${actsHtml(false)}`;
+  $('#app').innerHTML = `${pushCard()}${welcome()}<div class="card"><div class="row"><div style="flex:0 0 auto" class="flag">${cFlag(myC())}</div><h2 style="margin:0">${esc(cName(myC()))}</h2></div><p class="mut" style="margin:4px 0 0">${esc((S.u && S.u.name) || S.me)} · ${t('r_vol')}</p></div>${actsHtml(false)}`;
 }
 function actView(){
   const a = V.act, m = (a.d || today()).slice(0, 7), plan = ((S.P[rid(myC(), m)] || {}).items || []);
@@ -568,6 +619,7 @@ function actView(){
     <label>${t('aType')}</label><select id="aK">${ATY.map(x => `<option value="${x[0]}"${x[0] === a.k ? ' selected' : ''}>${esc(aName(x[0]))}</option>`).join('')}</select>
     <div class="row"><div><label>${t('aDate')}</label><input id="aD" type="date" value="${esc(a.d || today())}" max="${today()}" dir="ltr"></div><div style="flex:0 0 110px"><label>${t('aN')}</label><input id="aN" inputmode="numeric" value="${esc(a.n || 1)}" maxlength="5" style="text-align:center;direction:ltr"></div></div>
     <label>${t('aTitle')}</label><input dir="auto" id="aT" maxlength="200" value="${esc(a.t || '')}">
+    ${(cfg(myC()).regions || []).length ? `<label>${t('region')}</label><select id="aR"><option value=""></option>${cfg(myC()).regions.map(x => `<option${x === (a.r || localStorage.getItem('rw_lastr') || '') ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
     <label>${t('aPlace')}</label><input dir="auto" id="aP" maxlength="120" value="${esc(a.p || '')}">
     <label>${t('aNote')}</label><textarea dir="auto" id="aNo" maxlength="1000" rows="2">${esc(a.note || '')}</textarea>
     <p></p><div class="row"><button class="b b2" id="aCancel" type="button">${t('cancel')}</button><button class="b" id="aSave" type="button">${t('save')}</button></div></div>`;
@@ -589,12 +641,54 @@ function volsHtml(){
   const L2 = S.VL, e = V.vEdit;
   const f = e != null ? (L2[e] || {}) : null;
   return `<div class="card"><h3>${t('volN')}: ${L2.length}</h3>
-    <div class="clist">${L2.map((v, i) => `<div class="it" data-vi="${i}"><span class="nm">${esc(v.n)}<br><span class="mut">${esc(v.city || '')}${v.ph ? ' · <span dir="ltr">' + esc(v.ph) + '</span>' : ''}</span></span>${v.e ? `<span class="pill st-submitted">${t('canLog')}</span>` : ''}</div>`).join('')}</div>
+    <div class="clist">${L2.map((v, i) => `<div class="it" data-vi="${i}"><span class="nm">${esc(v.n)}<br><span class="mut">${esc([v.r, v.city].filter(Boolean).join(' · '))}${v.ph ? ' · <span dir="ltr">' + esc(v.ph) + '</span>' : ''}</span></span>${v.e ? `<span class="pill st-submitted">${t('canLog')}</span>` : ''}</div>`).join('') || `<p class="mut">${t('noVols')}</p>`}</div>
     ${f ? `<div id="volForm" style="margin-top:12px"><label>${t('name')}</label><input dir="auto" id="vN" maxlength="80" value="${esc(f.n || '')}">
       <div class="row"><div><label>${t('phone')}</label><input id="vPh" maxlength="30" dir="ltr" inputmode="tel" value="${esc(f.ph || '')}"></div><div><label>${t('city')}</label><input dir="auto" id="vC" maxlength="60" value="${esc(f.city || '')}"></div></div>
+      ${(cfg(myC()).regions || []).length ? `<label>${t('region')}</label><select id="vR"><option value=""></option>${cfg(myC()).regions.map(x => `<option${x === f.r ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
       <label>${t('volEmail')}</label><input id="vE" type="email" dir="ltr" maxlength="120" value="${esc(f.e || '')}"${f.e ? ' readonly' : ''}>
       <p></p><div class="row"><button class="b b2" id="vCancel" type="button">${t('cancel')}</button>${e < L2.length ? `<button class="b b3" id="vDel" type="button">${t('del')}</button>` : ''}<button class="b" id="vSave" type="button">${t('save')}</button></div></div>`
       : `<p></p><button class="b b2 w" id="vAddBtn" type="button">${t('volAdd')}</button>`}</div>`;
+}
+const hAdd = (r, s, note) => ((r && r.h) || []).concat(Object.assign({s, by: S.me, at: new Date().toISOString()}, note ? {note} : {})).slice(-50);
+const uName = e => (S.U[e] && S.U[e].name) || (S.u && e === S.me && S.u.name) || (e ? e.split('@')[0] : '');
+function histBox(r){
+  if (!r || !(r.h || []).length) return '';
+  return `<details class="sec"><summary><span>${t('hist')}</span><span class="cnt">${r.h.length}</span></summary><div class="clist" style="padding:0 16px 10px">${r.h.slice().reverse().map(x =>
+    `<div class="it"><span class="nm">${t('h_' + x.s)} · ${esc(uName(x.by))}${x.note ? `<br><span class="mut">${esc(x.note)}</span>` : ''}</span><span class="mut" dir="ltr">${esc(String(x.at).slice(0, 16).replace('T', ' '))}</span></div>`).join('')}</div></details>`;
+}
+// الإنجاز السنوي مقابل أهداف الدولة (من التقارير المرفوعة والمعتمدة)
+function tgRows(c, y){
+  const tg = cfg(c).tg || {}, reps = Object.values(S.R).filter(r => r.c === c && r.m.startsWith(y) && counted(r));
+  return NUMQ.filter(q => +tg[q.id] > 0).map(q => { const v = q.agg === 'last' ? (reps.sort((a, b) => a.m.localeCompare(b.m)).slice(-1).map(r => num(r.a[q.id]))[0] || 0) : sumQ(q.id, reps); return {q, v, tg: +tg[q.id], p: Math.round(v / tg[q.id] * 100)}; });
+}
+function tgCard(c, y){
+  const rows = tgRows(c, y); if (!rows.length) return '';
+  return `<div class="card"><h3>${t('targets')} ${y}</h3>${rows.map(x => `<div style="margin:8px 0"><div class="row" style="font-size:14px"><span>${esc(tq(x.q.k))}</span><span style="flex:0 0 auto" dir="ltr">${fmt(x.v)} / ${fmt(x.tg)} · ${x.p}%</span></div><div class="prog"><i style="width:${Math.min(100, x.p)}%"></i></div></div>`).join('')}</div>`;
+}
+function welcome(){
+  const k = {cl: 'wel_cl', vol: 'wel_vol', gs: 'wel_gs', dev: 'wel_gs'}[role()]; if (!k) return '';
+  try { if (localStorage.getItem('rw_' + k)) return ''; } catch(e) {}
+  return `<div class="card ok" style="border-inline-start-width:4px"><p style="margin:0 0 10px">${t(k)}</p><button class="b b2" id="welBtn" data-k="${k}" type="button">${t('gotIt')}</button></div>`;
+}
+function exportExcel(){
+  const y = V.y, reps = Object.values(S.R).filter(r => r.m.startsWith(y)).sort((a, b) => cName(a.c).localeCompare(cName(b.c), 'ar') || a.m.localeCompare(b.m));
+  const cell = v => { v = String(v == null ? '' : v).replace(/\r?\n/g, ' / '); return /[",;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const head = [t('country'), t('month'), L === 'ar' ? 'الحالة' : L === 'fr' ? 'Statut' : 'Status'].concat(QS.map(q => q.id.slice(1) + '. ' + (q.k ? tq(q.k) : tq(q).slice(0, 60))), [t('secX')]);
+  const rows = reps.map(r => [cName(r.c), r.m, t('st_' + stOf(r))].concat(QS.map(q => q.t === 'yn' ? (r.a && r.a[q.id] ? t(r.a[q.id]) : '') : (r.a || {})[q.id]),
+    [(cfg(r.c).extra || []).map((x, i) => x + ': ' + ((r.a || {})['x' + (i + 1)] || '')).join(' | ')]));
+  const csv = '\ufeff' + [head].concat(rows).map(l => l.map(cell).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'})); a.download = `ruwwad-africa-${y}.csv`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+// أعمدة مؤشر حسب الدولة (للسنوي وطباعته)
+function yearChart(cs, y){
+  const q = QS.find(x => x.id === V.ind) || NUMQ[0];
+  const vals = cs.map(c => { const rs = Object.values(S.R).filter(r => r.c === c && r.m.startsWith(y) && counted(r)); return q.agg === 'last' ? (rs.sort((a, b) => a.m.localeCompare(b.m)).slice(-1).map(r => num(r.a[q.id]))[0] || 0) : sumQ(q.id, rs); });
+  const mx = Math.max(1, ...vals), W = 360, rh = 26, lw = 110, H = cs.length * rh + 8;
+  const rtl = L === 'ar';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tq(q.k))}" direction="ltr">${cs.map((c, i) => { const w = (W - lw - 50) * vals[i] / mx, y0 = 4 + i * rh;
+    const bx = rtl ? W - lw - w : lw, tx = rtl ? W - 4 : lw - 6, vx = rtl ? W - lw - w - 6 : lw + w + 6;
+    return `<text x="${tx}" y="${y0 + 16}" font-size="12" fill="var(--ink)" text-anchor="end">${esc(cName(c))}</text>${w > 0 ? `<rect x="${bx}" y="${y0 + 4}" width="${w}" height="16" rx="4" fill="var(--c1)"/>` : ''}<text x="${vx}" y="${y0 + 16}" font-size="12" fill="var(--mut)" text-anchor="${rtl ? 'end' : 'start'}">${fmt(vals[i])}</text>`; }).join('')}</svg>`;
 }
 function gsCountryBox(c, m){
   if (!seesAll()) return '';
@@ -605,6 +699,7 @@ function gsCountryBox(c, m){
   const diffs = r && r.a && l.length ? Object.entries(nums).filter(([q, v]) => num(r.a['q' + q]) !== v).map(([q, v]) => { const Q = QS[q - 1]; return `<tr><td>${esc(tq(Q.k))}</td><td class="n">${fmt(num(r.a['q' + q]))}</td><td class="n">${fmt(v)}</td></tr>`; }) : [];
   return `<details class="sec"><summary><span>${t('cActs')}</span><span class="cnt">${l.length} · ${t('tPlan')} ${done}/${items.length}</span></summary><div style="padding:0 16px 14px">
     ${diffs.length ? `<p class="late" style="margin:6px 0">${t('diff')}</p><div class="tw"><table><thead><tr><th></th><th class="n">${t('inRep')}</th><th class="n">${t('inActs')}</th></tr></thead><tbody>${diffs.join('')}</tbody></table></div>` : ''}
+    ${(cfg(c).regions || []).length && l.length ? `<p class="mut" style="margin:8px 0">${t('byRegion')}: ${Object.entries(l.reduce((o, a) => (o[a.r || '—'] = (o[a.r || '—'] || 0) + 1, o), {})).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}</p>` : ''}
     <h3 style="margin-top:10px">${t('apActs')} (${l.length})</h3><div class="clist">${l.map(a => actRow(a, false)).join('') || `<p class="mut">${t('noActs')}</p>`}</div>
     <h3 style="margin-top:10px">${t('tPlan')}</h3>${items.length ? `<div class="clist">${items.slice().sort((a, b) => a.d.localeCompare(b.d)).map(p => { const dn = Object.values(S.A).some(a => a.pid === p.id && a.c === c);
       return `<div class="it"><span class="nm">${esc(aName(p.k))}${p.t ? ': ' + esc(p.t) : ''}<br><span class="mut" dir="ltr">${esc(p.d)}</span></span><span class="pill ${dn ? 'st-approved' : p.d < today() ? 'st-returned' : 'st-none'}">${t(dn ? 'p_done' : p.d < today() ? 'p_late' : 'p_todo')}</span></div>`; }).join('')}</div>` : `<p class="mut">${t('planNone')}</p>`}
@@ -624,15 +719,23 @@ function fillFromActs(){
 }
 
 // --- الطباعة ---
+const printHead = (title, sub) => `<div class="ph"><img src="logo.png" alt=""><div><div class="po">${t('org')} — ${t('app')}</div><h1>${title}</h1><div>${sub}</div></div></div>`;
 function printReport(c, m){
-  const r = S.R[rid(c, m)] || {}, a = r.a || {};
-  $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}"><h1>${t('report')} — ${esc(cName(c))}</h1><p style="text-align:center">${mName(m)} · ${t('st_' + stOf(r))} · ${t('org')}</p>
-  ${SECS.map((s, si) => `<h3>${si + 1}. ${esc(tq(s))}</h3>${QS.filter(q => q.s === si).map(q => `<div class="pq"><b>${q.id.slice(1)}. ${esc(tq(q))}</b><div>${q.t === 'yn' ? (a[q.id] ? t(a[q.id]) : '—') : esc(a[q.id] == null || a[q.id] === '' ? (q.t === 'n' ? '0' : '—') : a[q.id])}</div></div>`).join('')}`).join('')}
-  <p style="margin-top:20px">${t('by')}: ${esc(r.byName || '')} &nbsp;&nbsp;&nbsp; ${t('sign')}: ..................</p></div>`;
+  const r = S.R[rid(c, m)] || {}, a = r.a || {}, QC = QSof(c);
+  const nums = QC.filter(q => q.t === 'n');
+  $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}">${printHead(`${t('report')} — ${esc(cName(c))}`, `${mName(m)} · ${t('st_' + stOf(r))}`)}
+  <h2>${t('summary')}</h2><table><tbody>${nums.map(q => `<tr><td>${esc(tq(q.k))}</td><td class="n"><b>${fmt(num(a[q.id]))}</b></td></tr>`).join('')}</tbody></table>
+  <h2>${t('details')}</h2>
+  ${SECSof(c).map((s, si) => { const qs = QC.filter(q => q.s === si && q.t !== 'n'); return qs.length ? `<h3>${si + 1}. ${esc(tq(s))}</h3>${qs.map(q => `<div class="pq"><b>${q.custom ? '★' + q.id.slice(1) : q.id.slice(1)}. ${esc(tq(q))}</b><div>${q.t === 'yn' ? (a[q.id] ? t(a[q.id]) : '—') : esc(a[q.id] == null || a[q.id] === '' ? '—' : a[q.id])}</div></div>`).join('')}` : ''; }).join('')}
+  ${(r.h || []).length ? `<h2>${t('hist')}</h2><table><tbody>${r.h.map(x => `<tr><td>${t('h_' + x.s)}</td><td>${esc(uName(x.by))}</td><td dir="ltr">${esc(String(x.at).slice(0, 10))}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</tbody></table>` : ''}
+  <div class="sig"><div>${t('by')}: ${esc(r.byName || '')}<br><br>${t('sign')}: ..................</div><div>${t('r_gs')}<br><br>${t('sign')}: ..................</div></div></div>`;
   window.print();
 }
 function printYear(){
-  $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}"><h1>${t('annual')} ${V.y}</h1><p style="text-align:center">${t('org')}</p>${$('#yTbl').innerHTML}<p>${t('aggNote')}</p></div>`;
+  const q = QS.find(x => x.id === V.ind) || NUMQ[0];
+  $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}">${printHead(`${t('annual')} ${V.y}`, `${activeC().length} ${t('ofCountries')}`)}
+  ${$('#yChart') ? `<h2>${t('chartBy')}: ${esc(tq(q.k))}</h2><div class="pchart">${$('#yChart').innerHTML}</div>` : ''}
+  ${$('#yTg') ? `<h2>${t('tgTbl')}</h2>${$('#yTg').innerHTML}` : ''}<h2>${t('details')}</h2>${$('#yTbl').innerHTML}<p>${t('aggNote')}</p></div>`;
   window.print();
 }
 
@@ -655,9 +758,9 @@ function flush(extra){
   return write(DB.set('rw_reports', id, o, true));
 }
 function updProg(){
-  const a = DRAFT || {}, n = QS.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
-  if ($('#pg')) { $('#pg').style.width = Math.round(n / QS.length * 100) + '%'; $('#pgT').textContent = `${t('answered')} ${n} ${t('of')} ${QS.length} · ${t('autosave')}`; }
-  document.querySelectorAll('#form details.sec').forEach((d, si) => { const qs = QS.filter(q => q.s === si); d.querySelector('.cnt').textContent = `${qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length}/${qs.length}`; });
+  const QC = QSof(V.open.c), a = DRAFT || {}, n = QC.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
+  if ($('#pg')) { $('#pg').style.width = Math.round(n / QC.length * 100) + '%'; $('#pgT').textContent = `${t('answered')} ${n} ${t('of')} ${QC.length} · ${t('autosave')}`; }
+  document.querySelectorAll('#form details.sec').forEach(d => { const si = +d.dataset.si, qs = QC.filter(q => q.s === si); d.querySelector('.cnt').textContent = `${qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length}/${qs.length}`; });
 }
 document.addEventListener('input', ev => {
   const el = ev.target;
@@ -682,17 +785,17 @@ document.addEventListener('click', async ev => {
   const yn = g('#form [data-yn]'); if (yn) { const box = yn.parentElement; box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === yn)); DRAFT = DRAFT || Object.assign({}, (S.R[rid(V.open.c, V.open.m)] || {}).a || {}); DRAFT[box.dataset.q] = yn.dataset.yn; queueSave(); return; }
   if (g('#subBtn')) {
     queueSave(); const a = DRAFT || {};
-    const empty = NUMQ.some(q => String(a[q.id] || '').trim() === '');
+    const NQ = QSof(V.open.c).filter(q => q.t === 'n'), empty = NQ.some(q => String(a[q.id] || '').trim() === '');
     if (!confirm((empty ? t('emptyQ').replace(/[؟?]\s*$/, '.') + '\n\n' : '') + t('submitQ'))) return;
-    NUMQ.forEach(q => { if (String(a[q.id] || '').trim() === '') a[q.id] = '0'; }); DRAFT = a;
-    await flush({st: 'submitted', sub: new Date().toISOString(), subBy: S.me}).catch(() => {});
+    NQ.forEach(q => { if (String(a[q.id] || '').trim() === '') a[q.id] = '0'; }); DRAFT = a;
+    await flush({st: 'submitted', sub: new Date().toISOString(), subBy: S.me, h: hAdd(S.R[rid(V.open.c, V.open.m)], 'submitted')}).catch(() => {});
     toast(t('submitted')); V.open = null; DRAFT = null; render(); scrollTo(0, 0); return;
   }
   if (g('#apBtn') || g('#retBtn') || g('#unBtn')) {
     const {c, m} = V.open, id = rid(c, m); let o;
-    if (g('#apBtn')) o = {st: 'approved', rev: new Date().toISOString(), revBy: S.me, note: ''};
-    else if (g('#unBtn')) o = {st: 'submitted'};
-    else { const n = prompt(t('retQ')); if (!n || !n.trim()) return; o = {st: 'returned', rev: new Date().toISOString(), revBy: S.me, note: n.trim().slice(0, 1000)}; }
+    if (g('#apBtn')) o = {st: 'approved', rev: new Date().toISOString(), revBy: S.me, note: '', h: hAdd(S.R[id], 'approved')};
+    else if (g('#unBtn')) o = {st: 'submitted', h: hAdd(S.R[id], 'reopened')};
+    else { const n = prompt(t('retQ')); if (!n || !n.trim()) return; o = {st: 'returned', rev: new Date().toISOString(), revBy: S.me, note: n.trim().slice(0, 1000), h: hAdd(S.R[id], 'returned', n.trim().slice(0, 300))}; }
     if (DRAFT) { o.a = DRAFT; }
     write(DB.set('rw_reports', id, o, true)); Object.assign(S.R[id], o); DRAFT = null;
     if (!g('#unBtn')) V.open = null; render(); scrollTo(0, 0); return;
@@ -701,13 +804,15 @@ document.addEventListener('click', async ev => {
   const ctb = g('[data-ctab]'); if (ctb) { V.ctab = ctb.dataset.ctab; V.pAdd = false; V.vEdit = null; return render(); }
   if (g('#fillBtn')) { if (confirm(t('fillQ'))) fillFromActs(); return; }
   // الأنشطة
-  if (g('#newAct')) { V.act = {k: 'lec', d: today(), n: 1}; render(); scrollTo(0, 0); return; }
+  if (g('#newAct')) { let k = 'lec'; try { k = localStorage.getItem('rw_lastk') || 'lec'; } catch(e) {} V.act = {k, d: today(), n: 1}; render(); scrollTo(0, 0); return; }
+  if (g('#welBtn')) { try { localStorage.setItem('rw_' + g('#welBtn').dataset.k, '1'); } catch(e) {} render(); return; }
   const pdo = g('[data-pdo]'); if (pdo) { const p = ((S.P[rid(myC(), V.am)] || {}).items || []).find(x => x.id === pdo.dataset.pdo); if (p) { V.act = {k: p.k, t: p.t, d: p.d <= today() ? p.d : today(), n: 1, pid: p.id}; render(); scrollTo(0, 0); } return; }
   if (g('#aCancel')) { V.act = null; render(); return; }
   const aed = g('[data-aed]'); if (aed) { const a = S.A[aed.dataset.aed]; if (a) { V.act = Object.assign({}, a, {id: aed.dataset.aed}); render(); scrollTo(0, 0); } return; }
   if (g('#aSave')) {
     const d = $('#aD').value, o = {c: myC(), m: d.slice(0, 7), d, k: $('#aK').value, t: $('#aT').value.trim().slice(0, 200), p: $('#aP').value.trim().slice(0, 120),
-      n: Math.min(10000, Math.max(1, num($('#aN').value) || 1)), note: $('#aNo').value.trim().slice(0, 1000), pid: ($('#aPid') && $('#aPid').value) || '', at: new Date().toISOString()};
+      n: Math.min(10000, Math.max(1, num($('#aN').value) || 1)), note: $('#aNo').value.trim().slice(0, 1000), pid: ($('#aPid') && $('#aPid').value) || '', r: ($('#aR') && $('#aR').value) || '', at: new Date().toISOString()};
+    try { localStorage.setItem('rw_lastk', o.k); if (o.r) localStorage.setItem('rw_lastr', o.r); } catch(e) {}
     if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast(t('aDate'));
     if (!o.t && !['newm', 'recr', 'infl', 'admin'].includes(o.k)) return toast(t('needT'));
     const old = V.act.id ? S.A[V.act.id] : null;
@@ -735,13 +840,14 @@ document.addEventListener('click', async ev => {
   if (g('#vSave') || g('#vDel')) {
     const c = myC(), L2 = S.VL.slice(), i = V.vEdit, old = L2[i] || {};
     if (g('#vDel')) { if (!confirm(t('delVolQ'))) return; L2.splice(i, 1); if (old.e) write(DB.del('rw_users', old.e)); }
-    else { const v = {n: $('#vN').value.trim().slice(0, 80), ph: $('#vPh').value.trim().slice(0, 30), city: $('#vC').value.trim().slice(0, 60), e: $('#vE').value.trim().toLowerCase()};
+    else { const v = {n: $('#vN').value.trim().slice(0, 80), ph: $('#vPh').value.trim().slice(0, 30), city: $('#vC').value.trim().slice(0, 60), e: $('#vE').value.trim().toLowerCase(), r: ($('#vR') && $('#vR').value) || ''};
       if (!v.n) return toast(t('name')); if (v.e && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v.e)) return toast(t('badEmail'));
       if (v.e && S.U[v.e] && S.U[v.e].role !== 'vol') return toast(t('noPerm'));
       L2[i] = v; if (v.e && !old.e) write(DB.set('rw_users', v.e, {name: v.n, role: 'vol', c, at: new Date().toISOString(), by: S.me})); }
     write(DB.set('rw_vols', c, {list: L2, at: new Date().toISOString(), by: S.me})); S.VL = L2; if (TEST) TESTDB.rw_vols[c] = {list: L2}; V.vEdit = null; render(); return;
   }
   if (g('#yPr')) return printYear();
+  if (g('#yXl')) return exportExcel();
   // الإدارة
   const ue = g('[data-ue]'); if (ue) { const e = ue.dataset.ue, u = S.U[e], box = $('#uBox'); box.open = true; $('#uE').value = e; $('#uE').readOnly = true; $('#uN').value = u.name || ''; $('#uR').value = u.role; $('#uC').value = u.c || ''; $('#uDel').hidden = u.role === 'gs' && role() !== 'dev'; box.scrollIntoView({block: 'center'}); return; }
   if (g('#uSave')) {
@@ -753,8 +859,19 @@ document.addEventListener('click', async ev => {
     write(DB.set('rw_users', e, o)); toast(t('saved')); V.tab = 'set'; return render();
   }
   if (g('#uDel')) { const e = $('#uE').value.trim().toLowerCase(); if (confirm(t('delQ'))) { write(DB.del('rw_users', e)); render(); } return; }
-  if (g('#cAddBtn')) { const c = $('#cAdd').value; if (c) write(DB.set('rw_countries', c, {on: true, at: new Date().toISOString()})); return; }
-  const ct = g('[data-ct]'); if (ct) { const c = ct.dataset.ct; write(DB.set('rw_countries', c, {on: S.C[c].on === false}, true)); return; }
+  if (g('#cAddBtn')) { let c = $('#cAdd').value, o = {on: true, at: new Date().toISOString()};
+    if (c === '__new') { const n = (prompt(t('otherCQ')) || '').trim().slice(0, 60); if (!n) return; c = 'X' + Date.now().toString(36).toUpperCase().slice(-5); o.name = n; }
+    if (c) write(DB.set('rw_countries', c, o)); return; }
+  const ct = g('[data-ct]'); if (ct && !g('#cSetForm')) { V.cEdit = V.cEdit === ct.dataset.ct ? null : ct.dataset.ct; render(); return; }
+  if (g('#csCancel')) { V.cEdit = null; render(); return; }
+  if (g('#csSave')) {
+    const c = V.cEdit, lines = id => $(id).value.split('\n').map(x => x.trim()).filter(Boolean);
+    const tg = {}; document.querySelectorAll('[data-tg]').forEach(i => { const v = num(i.value); if (v) tg[i.dataset.tg] = v; });
+    const o = {on: $('#csOn').checked, due: Math.min(28, num($('#csDue').value)) || 0, regions: lines('#csReg').slice(0, 60).map(x => x.slice(0, 60)),
+      extra: lines('#csExtra').slice(0, 10).map(x => x.slice(0, 300)), hide: [...document.querySelectorAll('[data-hq]:checked')].map(i => i.dataset.hq), tg, at: new Date().toISOString()};
+    if ($('#csName')) o.name = $('#csName').value.trim().slice(0, 60) || cName(c);
+    write(DB.set('rw_countries', c, o, true)); Object.assign(S.C[c], o); V.cEdit = null; toast(t('saved')); render(); return;
+  }
   if (g('#dueSave')) { const d = Math.min(28, Math.max(1, num($('#dueIn').value) || 5)); write(DB.set('rw_settings', 'main', {due: d}, true)); toast(t('saved')); return; }
 });
 document.addEventListener('change', ev => {
