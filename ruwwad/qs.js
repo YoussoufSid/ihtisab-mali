@@ -109,3 +109,40 @@ QS[13].o = 11.3; QS[14].o = 11.6; QS[12].o = 11.9;
  {s: 7, t: 't', o: 51.5, add: true,
   ar: 'ما العقبات والصعوبات التي واجهتكم في هذا الشهر؟', fr: 'Quels obstacles et difficultés avez-vous rencontrés ce mois-ci ?', en: 'What obstacles and difficulties did you face this month?'}
 ].forEach((q, i) => { q.id = 'q' + (54 + i); QS.push(q); });
+
+// تعريفات قصيرة: ما يُحسب وما لا يُحسب، حتى لا يُعدّ النشاط مرتين (لا تغيّر صياغة الاستمارة)
+const HINTS = {
+  q1: ['نزول إلى مكان لإنكار منكر أو نصح أهله. لا تحسب هنا النزولات التي هي جزء من حملة، فالحملة لها سؤالها.', 'An outing to a place to address a wrongdoing. Do not count outings that are part of a campaign.', 'Sortie sur un lieu pour traiter un acte blâmable. Ne comptez pas celles qui font partie d’une campagne.'],
+  q5: ['نصيحة مباشرة لشخص أو جهة بعينها. إن كانت خلال زيارة رسمية فاحسبها هنا فقط، لا في اللقاءات.', 'Direct advice to a specific person or party. If given during an official visit, count it here only, not under meetings.', 'Conseil direct à une personne ou une partie. Si donné lors d’une visite officielle, comptez-le ici seulement.'],
+  q7: ['شكوى أو بلاغ مكتوب أو رسمي إلى جهة حكومية أو نظامية. عدّ كل شكوى مرة واحدة ولو تابعتها مرات.', 'A written or official complaint to a government or regulatory body. Count each complaint once, even if followed up several times.', 'Plainte écrite ou officielle à une autorité. Comptez chaque plainte une fois, même suivie plusieurs fois.'],
+  q9: ['⚠️ اكتب نوع المنكر والمكان فقط، لا أسماء الأشخاص.', '⚠️ Write the type of wrongdoing and the place only, not people’s names.', '⚠️ Indiquez le type d’acte et le lieu seulement, pas les noms des personnes.'],
+  q11: ['⚠️ اكتب نوع المنكر فقط، لا أسماء الصفحات أو أصحابها.', '⚠️ Write the type of wrongdoing only, not page or owner names.', '⚠️ Indiquez le type d’acte seulement, pas les noms des pages ou propriétaires.'],
+  q12: ['منشور قصير على مواقع التواصل. لا تحسب هنا المقالات ولا مقاطع الفيديو، فلكل منهما سؤاله.', 'A short social-media post. Do not count articles or videos here; each has its own question.', 'Publication courte. Ne comptez ni les articles ni les vidéos ; chacun a sa question.'],
+  q16: ['ما أعددتموه بأنفسكم من تسجيل صوتي أو كتاب أو كتيّب.', 'Audio recordings, books or booklets you produced yourselves.', 'Audios, livres ou livrets produits par vous-mêmes.'],
+  q17: ['احسب ما أعددتموه بأنفسكم، ولا تحسب إعادة نشر مقاطع غيركم.', 'Count videos you produced; do not count reshares of others’ videos.', 'Comptez les vidéos produites par vous ; pas les repartages.'],
+  q19: ['لقاء أو زيارة لعالم أو وجيه أو مسؤول أو مؤسسة للتعريف بالاحتساب. إن كان غرضها نصيحة مباشرة فاحسبها في النصائح.', 'A meeting with a scholar, notable, official or institution to promote hisba. If its purpose was direct advice, count it under advice.', 'Rencontre pour promouvoir la hisba. Si son but était un conseil direct, comptez-la dans les conseils.'],
+  q20: ['⚠️ يكفي ذكر الصفة أو الجهة، مثل «إمام مسجد» أو «مدير مدرسة».', '⚠️ The role or body is enough, e.g. “mosque imam” or “school head”.', '⚠️ La fonction suffit, ex. « imam » ou « directeur d’école ».'],
+  q22: ['اتفاق تعاون فعلي مع جهة. لا تحسب اللقاء الذي لم ينته باتفاق.', 'An actual cooperation agreement. Do not count a meeting that ended without an agreement.', 'Accord de coopération effectif. Pas une rencontre sans accord.'],
+  q24: ['من بدأ فعلاً يشارك في العمل الميداني هذا الشهر.', 'People who actually started taking part in field work this month.', 'Personnes ayant réellement commencé le travail de terrain ce mois.'],
+  q26: ['حملة منظمة لها عنوان وغرض ومدة. احسب الحملة مرة واحدة، ولا تحسب نزولاتها ومنشوراتها مرة أخرى في أسئلتها.', 'An organised campaign with a title, purpose and period. Count it once; do not count its outings and posts again.', 'Campagne organisée avec titre, objectif et durée. Comptez-la une fois, sans recompter ses sorties et publications.'],
+  q28: ['محاضرة عامة لمرة واحدة. الدرس المتسلسل من كتاب له سؤاله، وكذلك الخطبة.', 'A one-off public lecture. Serial lessons from a book and sermons have their own questions.', 'Conférence publique ponctuelle. Les cours suivis et les sermons ont leurs questions.'],
+  q31: ['برنامج تدريبي أو ندوة لعدة متحدثين أو لعدة جلسات.', 'A training programme or a seminar with several speakers or sessions.', 'Programme de formation ou séminaire à plusieurs intervenants ou séances.'],
+  q35: ['نص مطوّل منشور. لا تحسبه مرة أخرى في المنشورات.', 'A long published text. Do not count it again as a post.', 'Texte long publié. Ne le recomptez pas comme publication.'],
+  q37: ['درس في كتاب ضمن سلسلة منتظمة. عدّ كل جلسة درساً.', 'A lesson from a book in a regular series. Count each session.', 'Cours suivi dans un livre. Comptez chaque séance.'],
+  q41: ['الأشخاص الجدد هذا الشهر فقط، لا مجموع الأعضاء.', 'Only people newly added this month, not the total members.', 'Seulement les nouveaux ajoutés ce mois, pas le total.'],
+  q42: ['كتاب أكملتم قراءته هذا الشهر، لُخّص أو لم يُلخّص.', 'A book finished this month, summarised or not.', 'Livre terminé ce mois, résumé ou non.'],
+  q45: ['اجتماعات فريق الدولة كله، لا اجتماعاتك وحدك.', 'Meetings of the whole country team, not yours alone.', 'Réunions de toute l’équipe du pays.'],
+  q48: ['العدد الحالي لكل المتطوعين، لا الجدد فقط.', 'The current number of all volunteers, not only new ones.', 'Nombre actuel de tous les bénévoles.'],
+  q52: ['مجموع ساعات فريق الدولة تقريباً، لا ساعاتك وحدك.', 'Approximate total hours of the country team, not yours alone.', 'Total approximatif des heures de l’équipe du pays.']
+};
+Object.entries(HINTS).forEach(([id, h]) => { const q = QS.find(x => x.id === id); if (q) q.h = {ar: h[0], en: h[1], fr: h[2]}; });
+// أسئلة أثر إضافية: ما تحقق، لا ما فُعل فقط
+[{s: 0, t: 'n', o: 3.5, add: true, k: {ar: 'منكرات زالت أو خفّت', fr: 'Actes blâmables cessés ou réduits', en: 'Wrongdoings stopped or reduced'},
+  ar: 'كم منكراً زال أو خفّ هذا الشهر نتيجة جهودكم (تقريباً)؟', fr: 'Combien d’actes blâmables ont cessé ou diminué ce mois grâce à vos efforts (environ) ?', en: 'How many wrongdoings stopped or decreased this month as a result of your efforts (approximately)?',
+  h: {ar: 'ما تأكدتم منه فعلاً، لا ما تتوقعونه.', en: 'Only what you have confirmed, not what you expect.', fr: 'Seulement ce que vous avez constaté.'}},
+ {s: 1, t: 'n', o: 8.5, add: true, k: {ar: 'شكاوى استُجيب لها', fr: 'Plaintes suivies d’effet', en: 'Complaints acted on'},
+  ar: 'كم شكوى أو بلاغاً رسمياً استجابت له الجهة المعنية هذا الشهر؟', fr: 'Combien de plaintes officielles ont été suivies d’effet ce mois-ci ?', en: 'How many official complaints did the authority act on this month?',
+  h: {ar: 'يشمل شكاوى الأشهر السابقة إن جاءت الاستجابة هذا الشهر.', en: 'Includes complaints from earlier months if the response came this month.', fr: 'Inclut les plaintes antérieures si la réponse est venue ce mois.'}},
+ {s: 1, t: 'n', o: 10.5, add: true, k: {ar: 'صفحات أُغلقت أو حُذف محتواها', fr: 'Pages fermées ou contenus supprimés', en: 'Pages closed or content removed'},
+  ar: 'كم صفحة أُغلقت أو حُذف محتواها المخالف بعد البلاغ؟', fr: 'Combien de pages ont été fermées ou leur contenu supprimé après signalement ?', en: 'How many pages were closed or had their content removed after reporting?'}
+].forEach((q, i) => { q.id = 'q' + (57 + i); QS.push(q); });
