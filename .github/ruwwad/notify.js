@@ -33,6 +33,11 @@ const MSG = {
 (async () => {
   const [us, cs, rs, ts, ss, ns] = await Promise.all([db.collection('rw_users').get(), db.collection('rw_countries').get(), db.collection('rw_reports').get(),
     db.collection('rw_tokens').get(), db.collection('rw_settings').doc('main').get(), db.collection('rw_notif').where('at', '>=', addM(today.slice(0, 7), -3)).get()]);
+  // أسعار التحويل مقابل الدولار، مرة في اليوم (لتطبيق المالية)
+  try { const fx = await db.collection('rw_settings').doc('fx').get();
+    if (!fx.exists || fx.data().d !== today) { const r = await (await fetch('https://open.er-api.com/v6/latest/USD')).json();
+      if (r && r.result === 'success' && r.rates) { await db.collection('rw_settings').doc('fx').set({d: today, r: r.rates, src: 'open.er-api.com'}); console.log('fx updated', Object.keys(r.rates).length); } } }
+  catch (e) { console.error('fx:', e.message); }
   const AA = (await db.collection('rw_acts').where('m', '>=', addM(today.slice(0, 7), -1)).get()).docs.map(d => Object.assign({id: d.id}, d.data())).filter(a => a.st === 'approved');
   const AP = (await db.collection('rw_acts').where('st', '==', 'pending').get()).docs.map(d => Object.assign({id: d.id}, d.data()));
   const U = {}; us.forEach(d => U[d.id] = d.data());

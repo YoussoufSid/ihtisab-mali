@@ -172,6 +172,27 @@ service cloud.firestore {
       allow read: if rwAll() || rwMem(c);
       allow write: if (rwGS() || rwCL(c)) && request.resource.data.keys().hasOnly(['list', 'at', 'by']) && request.resource.data.list is list && request.resource.data.list.size() <= 500;
     }
+    // المالية: الرائد لدولته ما دام تقرير الشهر لم يُرفع، والمشرف العام لكل شيء
+    function rwOpenM(c, m) { return !exists(/databases/$(database)/documents/rw_reports/$(c + '_' + m))
+      || get(/databases/$(database)/documents/rw_reports/$(c + '_' + m)).data.st in ['draft', 'returned']; }
+    function rwExp(x) {
+      return x.keys().hasOnly(['c', 'm', 'd', 'cat', 'amt', 'cur', 'rate', 'usd', 't', 'aid', 'by', 'byName', 'at'])
+        && x.c is string && exists(/databases/$(database)/documents/rw_countries/$(x.c))
+        && x.m is string && x.m.matches('20[0-9]{2}-(0[1-9]|1[0-2])') && x.d is string && x.d.matches(x.m + '-[0-3][0-9]')
+        && x.amt is number && x.amt > 0 && x.amt < 1000000000000 && x.cur is string && x.cur.size() == 3
+        && x.cat is string && x.cat.size() <= 60 && x.get('t', '').size() <= 200;
+    }
+    match /rw_fin/{id} {
+      allow read: if rwGS() || (resource != null && rwCL(resource.data.c));
+      allow create: if rwExp(request.resource.data) && (rwGS() || (rwCL(request.resource.data.c) && request.resource.data.by == me() && rwOpenM(request.resource.data.c, request.resource.data.m)));
+      allow update: if rwExp(request.resource.data) && request.resource.data.c == resource.data.c
+        && (rwGS() || (rwCL(resource.data.c) && rwOpenM(resource.data.c, resource.data.m) && rwOpenM(request.resource.data.c, request.resource.data.m)));
+      allow delete: if rwGS() || (rwCL(resource.data.c) && rwOpenM(resource.data.c, resource.data.m));
+    }
+    match /rw_fund/{id} {
+      allow read: if rwGS() || (resource != null && rwCL(resource.data.c));
+      allow write: if rwGS();
+    }
     match /rw_tokens/{t} {
       allow create, update: if (owner() || rwIn()) && request.resource.data.email == me() && request.resource.data.keys().hasOnly(['email', 'lang', 'at']);
       allow delete: if request.auth != null && resource.data.email == me();

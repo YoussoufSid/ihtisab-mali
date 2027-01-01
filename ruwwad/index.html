@@ -67,7 +67,7 @@ details.sec .cnt{font-weight:500;color:var(--mut);font-size:13.5px;margin-inline
 .ok{border-inline-start:4px solid var(--g);background:var(--soft);padding:10px 14px;border-radius:10px;margin-bottom:12px}
 /* اللوحة */
 .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 6px;cursor:pointer;font-weight:600;color:var(--mut)}
+.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 4px;cursor:pointer;font-weight:600;color:var(--mut);font-size:14px;white-space:nowrap}
 .tabs button.on{background:var(--g);box-shadow:inset 0 -3px 0 #e4b34c;color:light-dark(#fff,#0b1a0f)}
 .kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .kp div{background:var(--soft);border-radius:12px;padding:10px 12px}
@@ -242,6 +242,25 @@ const TX = {
   wel_cl: ['أهلاً بك رائداً لدولتك. سجّل أنشطتك وأنشطة متطوعيك في «الأنشطة» طوال الشهر، وضع مواعيدك في «الخطة». في آخر الشهر افتح «التقرير» واضغط «املأ الأرقام من الأنشطة»، ثم راجعه وارفعه قبل الموعد.', 'Welcome, country pioneer. Record your and your volunteers’ activities in “Activities” during the month, and set your dates in “Plan”. At month end open “Report”, tap “Fill numbers from activities”, review and submit before the deadline.', 'Bienvenue, pionnier. Enregistrez les activités dans « Activités » pendant le mois et vos dates dans « Plan ». En fin de mois, ouvrez « Rapport », touchez « Remplir depuis les activités », vérifiez et envoyez avant la date limite.'],
   wel_vol: ['أهلاً بك متطوعاً. سجّل كل نشاط تقوم به بزر «＋ سجّل نشاطاً»، ويعتمده رائد دولتك.', 'Welcome, volunteer. Record each activity with “＋ Record an activity”; your country pioneer approves it.', 'Bienvenue, bénévole. Enregistrez chaque activité avec « ＋ Enregistrer une activité » ; le pionnier l’approuve.'],
   wel_gs: ['أهلاً بك مشرفاً عاماً. «اللوحة» تعرض حالة تقارير الدول كل شهر، فافتح التقرير المرفوع واعتمده أو أعده بملاحظة. «السنوي» للتقرير الموحد، و«الإدارة» للدول والمستخدمين وإعدادات كل دولة.', 'Welcome, general supervisor. “Dashboard” shows each country’s report status; open a submitted report to approve or return it. “Annual” holds the unified report, and “Admin” the countries, users and country settings.', 'Bienvenue, superviseur. « Tableau » montre l’état des rapports ; ouvrez un rapport envoyé pour l’approuver ou le renvoyer. « Annuel » : rapport unifié ; « Gestion » : pays, utilisateurs et paramètres.'],
+  tFin: ['المالية', 'Finance', 'Finances'],
+  budget: ['الميزانية المعتمدة', 'Approved budget', 'Budget approuvé'], received: ['المستلم', 'Received', 'Reçu'], spent: ['المصروف', 'Spent', 'Dépensé'], balance: ['الرصيد', 'Balance', 'Solde'],
+  remain: ['المتبقي من الميزانية', 'Budget remaining', 'Reste du budget'], ofBudget: ['من الميزانية', 'of budget', 'du budget'],
+  addExp: ['＋ سجّل مصروفاً', '＋ Record an expense', '＋ Enregistrer une dépense'], editExp: ['تعديل المصروف', 'Edit expense', 'Modifier la dépense'],
+  amount: ['المبلغ', 'Amount', 'Montant'], currency: ['العملة', 'Currency', 'Devise'], cat: ['البند', 'Category', 'Rubrique'], desc: ['البيان', 'Description', 'Libellé'],
+  forAct: ['لنشاط (اختياري)', 'For an activity (optional)', 'Pour une activité (facultatif)'], none2: ['—', '—', '—'],
+  noExp: ['لا مصروفات في هذا الشهر بعد.', 'No expenses this month yet.', 'Aucune dépense ce mois-ci.'],
+  byCat: ['حسب البند', 'By category', 'Par rubrique'], expM: ['مصروفات الشهر', 'Expenses this month', 'Dépenses du mois'],
+  funds: ['الأقساط المستلمة', 'Installments received', 'Versements reçus'], addFund: ['＋ تسجيل قسط مرسل', '＋ Record an installment sent', '＋ Enregistrer un versement'],
+  noFund: ['لا أقساط بعد.', 'No installments yet.', 'Aucun versement.'], note2: ['ملاحظة', 'Note', 'Note'],
+  locked: ['تقرير هذا الشهر مرفوع، فلا تُعدَّل مصروفاته إلا إذا أُعيد.', 'This month’s report is submitted, so its expenses are locked unless it is returned.', 'Le rapport du mois est envoyé : dépenses verrouillées sauf renvoi.'],
+  costAct: ['كلفة النشاط', 'Cost per activity', 'Coût par activité'], costBen: ['كلفة المستفيد', 'Cost per beneficiary', 'Coût par bénéficiaire'],
+  finYear: ['المالية السنوية', 'Annual finance', 'Finances annuelles'], finRep: ['التقرير المالي', 'Financial report', 'Rapport financier'],
+  cCur: ['عملة الدولة', 'Country currency', 'Devise du pays'], cBud: ['الميزانية المعتمدة للسنة بالدولار', 'Approved budget for the year (USD)', 'Budget annuel approuvé (USD)'],
+  cRate: ['سعر تحويل يدوي: كم وحدة من عملة الدولة تساوي دولاراً (فارغ = تلقائي)', 'Manual rate: local units per 1 USD (empty = automatic)', 'Taux manuel : unités locales pour 1 USD (vide = auto)'],
+  cats: ['بنود الصرف (بند في كل سطر)', 'Expense categories (one per line)', 'Rubriques de dépenses (une par ligne)'],
+  rateInfo: ['أسعار التحويل بتاريخ', 'Exchange rates as of', 'Taux de change au'], noRate: ['لا يوجد سعر تحويل لهذه العملة بعد؛ ضع سعراً يدوياً في إعدادات الدولة.', 'No exchange rate for this currency yet; set a manual rate in country settings.', 'Pas de taux pour cette devise ; indiquez un taux manuel.'],
+  delExpQ: ['حذف هذا المصروف؟', 'Delete this expense?', 'Supprimer cette dépense ?'], delFundQ: ['حذف هذا القسط؟', 'Delete this installment?', 'Supprimer ce versement ?'],
+  expExcel: ['⬇ المصروفات Excel', '⬇ Expenses Excel', '⬇ Dépenses Excel'],
   legacy: ['إجابات من الاستمارة السابقة', 'Answers from the previous form', 'Réponses de l’ancien formulaire'],
   addQ: ['سؤال إضافي', 'Additional', 'Supplémentaire'],
   writeAr: ['✍️ اكتب بالعربية، والأرقام باللاتينية (0-9).', '✍️ Please write in Arabic, with Latin digits (0-9).', '✍️ Écrivez en arabe, avec des chiffres latins (0-9).'],
@@ -334,9 +353,14 @@ const ATM = Object.fromEntries(ATY.map(x => [x[0], x]));
 const aName = k => { const x = ATM[k]; return x ? x[3 + LANGS.indexOf(L)] : k; };
 const today = () => new Date().toISOString().slice(0, 10);
 
+// --- العملات ---
+const CURC = {NG:'NGN',ML:'XOF',NE:'XOF',SN:'XOF',BF:'XOF',CI:'XOF',BJ:'XOF',TG:'XOF',GW:'XOF',GN:'GNF',GH:'GHS',TD:'XAF',CM:'XAF',CF:'XAF',CG:'XAF',GA:'XAF',
+  MR:'MRU',GM:'GMD',SL:'SLE',LR:'LRD',SD:'SDG',ET:'ETB',SO:'SOS',DJ:'DJF',KE:'KES',TZ:'TZS',UG:'UGX',MZ:'MZN',MG:'MGA',KM:'KMF',CD:'CDF',ZA:'ZAR',MW:'MWK',RW:'RWF',BI:'BIF'};
+const CATS0 = ['نقل ومواصلات', 'طباعة ومنشورات', 'ضيافة وإطعام', 'قاعات وتجهيزات', 'إعلام وإعلانات', 'مكافآت ومحفزات', 'اتصالات وإنترنت', 'أخرى'];
+
 // --- الحالة ---
-const S = {me: null, u: null, C: {}, R: {}, U: {}, A: {}, P: {}, VL: [], set: {due: 5}};
-let V = {cEdit: null, tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
+const S = {me: null, u: null, C: {}, R: {}, U: {}, A: {}, P: {}, VL: [], F: {}, FD: {}, fx: {}, set: {due: 5}};
+let V = {fy: THISM.slice(0, 4), exp: null, fund: false, fc: '', cEdit: null, tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
 const role = () => S.me === OWNER ? 'dev' : (S.u && S.u.role) || '';
 const isGS = () => ['dev', 'gs'].includes(role());
 const seesAll = () => ['dev', 'gs', 'obs'].includes(role());
@@ -360,7 +384,7 @@ const DB = {
     return fs.collection(col).doc(id).set(o, {merge: !!merge}); },
   del(col, id){ if (TEST) { delete TESTDB[col][id]; setTimeout(onData); return Promise.resolve(); } return fs.collection(col).doc(id).delete(); }
 };
-const TESTDB = {rw_countries: {}, rw_reports: {}, rw_users: {}, rw_settings: {}, rw_acts: {}, rw_plan: {}, rw_vols: {}};
+const TESTDB = {rw_countries: {}, rw_reports: {}, rw_users: {}, rw_settings: {}, rw_acts: {}, rw_plan: {}, rw_vols: {}, rw_fin: {}, rw_fund: {}};
 function write(p){
   // لا ننتظر الخادم حين يكون الهاتف بلا إنترنت: الحفظ على الهاتف فوري ويُرسل لاحقاً
   PEND++; showSave();
@@ -380,19 +404,20 @@ function listen(){
   unsub.push(fs.collection('rw_settings').doc('main').onSnapshot(d => { S.set = Object.assign({due: 5}, d.data() || {}); onData(); }, () => {}));
   if (seesAll()) snap(fs.collection('rw_reports'), 'R');
   else if (S.u && S.u.c) snap(fs.collection('rw_reports').where('c', '==', S.u.c), 'R');
-  if (isGS()) snap(fs.collection('rw_users'), 'U');
+  if (isGS()) { snap(fs.collection('rw_users'), 'U'); snap(fs.collection('rw_fin'), 'F'); snap(fs.collection('rw_fund'), 'FD'); }
+  unsub.push(fs.collection('rw_settings').doc('fx').onSnapshot(d => { S.fx = d.data() || {}; onData(); }, () => {}));
   if (seesAll()) { snap(fs.collection('rw_acts').where('m', '>=', addM(THISM, -13)), 'A'); snap(fs.collection('rw_plan').where('m', '>=', addM(THISM, -13)), 'P'); }
   if (S.u && S.u.c && ['cl', 'vol'].includes(role())) {
     snap(fs.collection('rw_acts').where('c', '==', S.u.c), 'A');
     snap(fs.collection('rw_plan').where('c', '==', S.u.c), 'P');
     unsub.push(fs.collection('rw_vols').doc(S.u.c).onSnapshot(d => { S.VL = (d.data() || {}).list || []; onData(); }, () => {}));
-    if (role() === 'cl') snap(fs.collection('rw_users').where('c', '==', S.u.c), 'U');
+    if (role() === 'cl') { snap(fs.collection('rw_users').where('c', '==', S.u.c), 'U'); snap(fs.collection('rw_fin').where('c', '==', S.u.c), 'F'); snap(fs.collection('rw_fund').where('c', '==', S.u.c), 'FD'); }
   }
 }
 function onData(){
   if (TEST) { S.C = TESTDB.rw_countries; S.R = TESTDB.rw_reports; S.U = TESTDB.rw_users; S.set = Object.assign({due: 5}, TESTDB.rw_settings.main || {});
-    S.A = TESTDB.rw_acts; S.P = TESTDB.rw_plan; S.VL = ((S.u && TESTDB.rw_vols[S.u.c]) || {}).list || []; }
-  if ($('#actForm') || $('#volForm') || $('#planForm') || $('#cSetForm')) return;
+    S.A = TESTDB.rw_acts; S.P = TESTDB.rw_plan; S.F = TESTDB.rw_fin; S.FD = TESTDB.rw_fund; S.fx = TESTDB.rw_settings.fx || {}; S.VL = ((S.u && TESTDB.rw_vols[S.u.c]) || {}).list || []; }
+  if ($('#actForm') || $('#volForm') || $('#planForm') || $('#cSetForm') || $('#expForm') || $('#fundForm')) return;
   // المطوّر يضيف نيجيريا أول مرة
   if (role() === 'dev' && !Object.keys(S.C).length && !onData.seeded) { onData.seeded = true; DB.set('rw_countries', 'NG', {on: true, at: new Date().toISOString()}); }
   // لا نعيد رسم التقرير أثناء الكتابة إلا إذا تغيّرت حالته (اعتماد أو إعادة)
@@ -411,6 +436,7 @@ function render(){
   if (!role()) return notRegView();
   if (V.open) return reportView(V.open.c, V.open.m);
   if (V.act) return actView();
+  if (V.exp) return expView();
   if (seesAll()) return gsView();
   if (role() === 'vol') return volView();
   return clView();
@@ -439,11 +465,12 @@ async function pushToken(ask){
   return true;
 }
 function clView(){
-  const tabs = [['rep', t('tRep')], ['act', t('tAct') + (pendN() ? ` (${pendN()})` : '')], ['plan', t('tPlan')], ['vol', t('tVol')]];
+  const tabs = [['rep', t('tRep')], ['act', t('tAct') + (pendN() ? ` (${pendN()})` : '')], ['plan', t('tPlan')], ['vol', t('tVol')], ['fin', t('tFin')]];
   const head = `${pushCard()}${welcome()}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-ctab="${k}" class="${V.ctab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   if (V.ctab === 'act') return $('#app').innerHTML = head + actsHtml(true);
   if (V.ctab === 'plan') return $('#app').innerHTML = head + planHtml();
   if (V.ctab === 'vol') return $('#app').innerHTML = head + volsHtml();
+  if (V.ctab === 'fin') return $('#app').innerHTML = head + finClHtml();
   clRep(head);
 }
 function clRep(head){
@@ -486,6 +513,7 @@ function reportView(c, m){
     <div class="prog"><i id="pg" style="width:${Math.round(n / QC.length * 100)}%"></i></div><div class="mut" id="pgT">${t('answered')} ${n} ${t('of')} ${QC.length}${canEdit ? ' · ' + t('autosave') : ''}</div>
   </div>
   ${histBox(r)}
+  ${finBox(c, m)}
   ${legacyBox(r)}
   ${gsCountryBox(c, m)}
   ${st === 'none' && !canEdit ? `<div class="card"><p class="mut" style="margin:0">${t('notStarted')}</p></div>` : `<div id="form">${secs}</div>`}
@@ -507,9 +535,9 @@ function qHtml(q, v, ed){
 
 // المشرف العام
 function gsView(){
-  const tabs = [['dash', t('tDash')], ['year', t('tYear')]].concat(isGS() ? [['set', t('tSet')]] : []);
+  const tabs = [['dash', t('tDash')], ['year', t('tYear')]].concat(isGS() ? [['fin', t('tFin')], ['set', t('tSet')]] : []);
   $('#app').innerHTML = `${V.tab === 'dash' ? pushCard() + welcome() : ''}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
-  ({dash: dashView, year: yearView, set: setView}[V.tab] || dashView)();
+  ({dash: dashView, year: yearView, fin: finGsView, set: setView}[V.tab] || dashView)();
 }
 const monthOpts = sel => { const o = []; for (let i = 0; i < 24; i++) { const x = addM(DEFM, 1 - i); o.push(`<option value="${x}"${x === sel ? ' selected' : ''}>${mName(x)}</option>`); } return o.join(''); };
 const counted = r => r && ['submitted', 'approved'].includes(r.st);
@@ -572,6 +600,9 @@ function cSetHtml(c){
   return `<div class="cset" id="cSetForm" style="padding:10px 4px 14px;border-bottom:1px solid var(--line)"><h3>${t('cSet')}: ${esc(cName(c))}</h3>
     <label class="hq"><input type="checkbox" id="csOn"${k.on !== false ? ' checked' : ''}> ${t('cOn')}</label>
     ${CLM[c] ? '' : `<label>${t('cNameL')}</label><input dir="auto" id="csName" maxlength="60" value="${esc(k.name || '')}">`}
+    <div class="row"><div><label>${t('cCur')}</label><input id="csCur" dir="ltr" maxlength="3" style="text-transform:uppercase" value="${esc(curOf(c))}"></div>
+      <div><label>${t('cBud')} ${THISM.slice(0, 4)}</label><input id="csBud" inputmode="decimal" dir="ltr" value="${esc((k.bud || {})[THISM.slice(0, 4)] || '')}"></div></div>
+    <label>${t('cRate')}</label><input id="csFx" inputmode="decimal" dir="ltr" style="max-width:160px" value="${esc(k.fxr || '')}">
     <label>${t('cDue')}</label><input id="csDue" inputmode="numeric" maxlength="2" style="max-width:90px" value="${esc(k.due || '')}">
     <label>${t('cRegions')}</label><textarea dir="auto" id="csReg" rows="3">${esc((k.regions || []).join('\n'))}</textarea>
     <details style="margin-top:10px"><summary><b>${t('cTargets')}</b></summary>${NUMQ.map(q => `<div class="tgr"><span>${esc(tq(q.k))}</span><input data-tg="${q.id}" inputmode="numeric" maxlength="6" value="${esc(tg[q.id] || '')}"></div>`).join('')}</details>
@@ -596,6 +627,7 @@ function setView(){
   <div class="card"><h3>${t('countries')}</h3>
     <div class="clist">${cs.map(c => `<div class="it" data-ct="${c}"><span class="flag">${cFlag(c)}</span><span class="nm">✎ ${esc(cName(c))}</span><span class="pill ${S.C[c].on !== false ? 'st-approved' : 'st-none'}">${S.C[c].on !== false ? t('active') : t('stopped')}</span></div>${V.cEdit === c ? cSetHtml(c) : ''}`).join('')}</div>
     <div class="row" style="margin-top:10px"><select id="cAdd">${avail.map(x => `<option value="${x[0]}">${x[1]} ${esc(cName(x[0]))}</option>`).join('')}<option value="__new">${t('otherC')}</option></select><button class="b" style="flex:0 0 auto" id="cAddBtn" type="button">＋ ${t('addCountry')}</button></div></div>
+  <div class="card"><label>${t('cats')}</label><textarea dir="auto" id="catsIn" rows="5">${esc(catsList().join('\n'))}</textarea><p></p><button class="b b2" id="catsSave" type="button">${t('save')}</button></div>
   <div class="card"><label>${t('dueDay')}</label><div class="row"><input id="dueIn" inputmode="numeric" value="${S.set.due || 5}" maxlength="2" style="max-width:90px"><button class="b b2" style="flex:0 0 auto" id="dueSave" type="button">${t('save')}</button></div></div>`;
 }
 
@@ -658,6 +690,109 @@ function volsHtml(){
       <label>${t('volEmail')}</label><input id="vE" type="email" dir="ltr" maxlength="120" value="${esc(f.e || '')}"${f.e ? ' readonly' : ''}>
       <p></p><div class="row"><button class="b b2" id="vCancel" type="button">${t('cancel')}</button>${e < L2.length ? `<button class="b b3" id="vDel" type="button">${t('del')}</button>` : ''}<button class="b" id="vSave" type="button">${t('save')}</button></div></div>`
       : `<p></p><button class="b b2 w" id="vAddBtn" type="button">${t('volAdd')}</button>`}</div>`;
+}
+// ===== المالية =====
+const curOf = c => cfg(c).cur || CURC[c] || 'USD';
+const rateOf = (cur, c) => cur === 'USD' ? 1 : (c && cur === curOf(c) && +cfg(c).fxr > 0 ? +cfg(c).fxr : ((S.fx.r || {})[cur] || 0));
+const usdOf = x => x.cur === 'USD' ? +x.amt : (+x.rate > 0 ? +x.amt / +x.rate : (rateOf(x.cur, x.c) ? +x.amt / rateOf(x.cur, x.c) : 0));
+const money = (v, cur) => `${Number(v || 0).toLocaleString('en-US', {maximumFractionDigits: cur === 'USD' ? 2 : 0})} ${cur}`;
+const usd = v => '$' + Number(v || 0).toLocaleString('en-US', {maximumFractionDigits: 0});
+const catsList = () => (S.set.cats && S.set.cats.length ? S.set.cats : CATS0);
+const canFin = () => ['dev', 'gs', 'cl'].includes(role());
+const finOpen = (c, m) => ['none', 'draft', 'returned'].includes(stOf(S.R[rid(c, m)]));
+const expOf = (c, pred) => Object.entries(S.F).map(([id, x]) => Object.assign({id}, x)).filter(x => x.c === c && pred(x)).sort((a, b) => b.d.localeCompare(a.d));
+const fundOf = (c, y) => Object.entries(S.FD).map(([id, x]) => Object.assign({id}, x)).filter(x => (!c || x.c === c) && (!y || x.d.startsWith(y))).sort((a, b) => b.d.localeCompare(a.d));
+function finYear(c, y){
+  const ex = expOf(c, x => x.m.startsWith(y)), fd = fundOf(c, y), bud = +((cfg(c).bud || {})[y]) || 0;
+  const spent = ex.reduce((s, x) => s + usdOf(x), 0), rec = fd.reduce((s, x) => s + usdOf(x), 0), spentL = ex.filter(x => x.cur === curOf(c)).reduce((s, x) => s + +x.amt, 0);
+  const acts = Object.values(S.A).filter(a => a.c === c && a.m.startsWith(y) && a.st === 'approved').length;
+  const ben = Object.values(S.R).filter(r => r.c === c && r.m.startsWith(y) && counted(r)).reduce((s, r) => s + num((r.a || {}).q54), 0);
+  const cats = {}; ex.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
+  return {ex, fd, bud, spent, rec, spentL, bal: rec - spent, acts, ben, cats, pct: bud ? Math.round(spent / bud * 100) : 0};
+}
+const catTable = (cats, tot) => `<table><tbody>${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${usd(v)}</td><td class="n mut">${tot ? Math.round(v / tot * 100) : 0}%</td></tr>`).join('')}</tbody></table>`;
+function expRow(x, ed){
+  return `<div class="it"><span class="nm"${ed ? ` data-eed="${x.id}" style="cursor:pointer"` : ''}>${ed ? '✎ ' : ''}${esc(x.cat)}${x.t ? ': ' + esc(x.t) : ''}<br><span class="mut" dir="ltr">${esc(x.d)}</span></span>
+    <span style="flex:0 0 auto;text-align:end"><b dir="ltr">${money(x.amt, x.cur)}</b>${x.cur !== 'USD' ? `<br><span class="mut" dir="ltr">≈ ${usd(usdOf(x))}</span>` : ''}</span>
+    ${ed ? `<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-edel="${x.id}" type="button" aria-label="${t('del')}">×</button>` : ''}</div>`;
+}
+function finSummary(c, y){
+  const f = finYear(c, y), cur = curOf(c), r = rateOf(cur, c);
+  return `<div class="card"><h3>${t('tFin')} ${y}</h3><div class="kp">
+    <div><b>${usd(f.bud)}</b><span>${t('budget')}</span></div><div><b>${usd(f.rec)}</b><span>${t('received')}</span></div>
+    <div><b>${usd(f.spent)}</b><span>${t('spent')}${cur !== 'USD' ? ` · ${money(f.spentL, cur)}` : ''}</span></div><div><b style="color:${f.bal < 0 ? 'var(--red)' : 'inherit'}">${usd(f.bal)}</b><span>${t('balance')}</span></div></div>
+    ${f.bud ? `<div class="prog" style="margin-top:12px"><i style="width:${Math.min(100, f.pct)}%;${f.pct > 100 ? 'background:var(--red)' : ''}"></i></div><div class="mut">${f.pct}% ${t('ofBudget')} · ${t('remain')}: ${usd(f.bud - f.spent)}</div>` : ''}
+    <p class="mut" style="margin:8px 0 0">${r ? `<span dir="ltr">1 USD = ${money(r, cur)}</span>` : (cur !== 'USD' ? t('noRate') : '')}${S.fx.d && cur !== 'USD' && !(+cfg(c).fxr > 0) ? ` · ${t('rateInfo')} ${esc(S.fx.d)}` : ''}</p></div>`;
+}
+function finClHtml(){
+  const c = myC(), m = V.am, y = m.slice(0, 4), l = expOf(c, x => x.m === m), open = finOpen(c, m), tot = l.reduce((s, x) => s + usdOf(x), 0), cats = {};
+  l.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
+  const fd = fundOf(c, y);
+  return `${finSummary(c, y)}${open ? `<button class="b w" id="newExp" type="button">${t('addExp')}</button><p></p>` : `<div class="note">${t('locked')}</div>`}
+  <div class="card"><div class="row"><h3 style="margin:0">${t('expM')}</h3><select id="amSel" style="flex:0 0 auto;width:auto">${amOpts(m)}</select></div>
+    <div class="clist" style="margin-top:8px">${l.map(x => expRow(x, open)).join('') || `<p class="mut">${t('noExp')}</p>`}</div>
+    ${l.length ? `<p class="mut" style="margin:10px 0 4px">${t('total')}: <b>${usd(tot)}</b></p><h3 style="margin-top:10px">${t('byCat')}</h3><div class="tw">${catTable(cats, tot)}</div>` : ''}</div>
+  <div class="card"><h3>${t('funds')} ${y}</h3><div class="clist">${fd.map(x => `<div class="it"><span class="nm">${esc(x.note || t('received'))}<br><span class="mut" dir="ltr">${esc(x.d)}</span></span><b dir="ltr">${money(x.amt, x.cur)}</b></div>`).join('') || `<p class="mut">${t('noFund')}</p>`}</div></div>`;
+}
+function expView(){
+  const x = V.exp, c = myC(), cur = x.cur || curOf(c), acts = Object.entries(S.A).filter(([id, a]) => a.c === c && a.m === (x.d || today()).slice(0, 7));
+  $('#app').innerHTML = `<div class="card" id="expForm"><h2>${x.id ? t('editExp') : t('addExp')}</h2>
+    <label>${t('cat')}</label><select id="eCat">${catsList().map(k => `<option${k === x.cat ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select>
+    <div class="row"><div><label>${t('amount')}</label><input id="eAmt" inputmode="decimal" dir="ltr" maxlength="14" value="${esc(x.amt || '')}" style="font-size:18px;font-weight:700;text-align:center"></div>
+      <div style="flex:0 0 120px"><label>${t('currency')}</label><select id="eCur">${[...new Set([curOf(c), 'USD', cur])].map(k => `<option${k === cur ? ' selected' : ''}>${k}</option>`).join('')}</select></div></div>
+    <p class="mut" id="eUsd" style="margin:4px 0 0"></p>
+    <label>${t('aDate')}</label><input id="eD" type="date" dir="ltr" value="${esc(x.d || today())}" max="${today()}">
+    <label>${t('desc')}</label><input dir="auto" id="eT" maxlength="200" value="${esc(x.t || '')}">
+    ${acts.length ? `<label>${t('forAct')}</label><select id="eAid"><option value="">${t('none2')}</option>${acts.map(([id, a]) => `<option value="${id}"${id === x.aid ? ' selected' : ''}>${esc(a.d)} — ${esc(aName(a.k))}${a.t ? ': ' + esc(a.t) : ''}</option>`).join('')}</select>` : ''}
+    <p></p><div class="row"><button class="b b2" id="eCancel" type="button">${t('cancel')}</button><button class="b" id="eSave" type="button">${t('save')}</button></div></div>`;
+  updUsd();
+}
+function updUsd(){
+  const el = $('#eUsd'); if (!el) return; const amt = parseFloat(latin($('#eAmt').value).replace(/,/g, '')) || 0, cur = $('#eCur').value, r = rateOf(cur, myC());
+  el.textContent = cur === 'USD' || !amt ? '' : (r ? `≈ ${usd(amt / r)}` : t('noRate'));
+}
+function finGsView(){
+  const y = V.fy, cs = activeC(), ys = [...new Set([THISM.slice(0, 4), ...Object.values(S.F).map(x => x.m.slice(0, 4)), ...Object.values(S.FD).map(x => x.d.slice(0, 4))])].sort().reverse();
+  const rows = cs.map(c => ({c, f: finYear(c, y)})), T = rows.reduce((o, {f}) => (o.bud += f.bud, o.rec += f.rec, o.spent += f.spent, o), {bud: 0, rec: 0, spent: 0});
+  const sel = V.fc && S.C[V.fc] ? V.fc : '';
+  $('#tv').innerHTML = `<div class="card"><div class="row"><div><label>${t('year')}</label><select id="fySel">${ys.map(x => `<option${x === y ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
+    <div style="flex:0 0 auto;align-self:end" class="row"><button class="b b2" id="fXl" type="button">${t('expExcel')}</button><button class="b b2" id="fPr" type="button">${t('print')}</button></div></div>
+    <h3 style="margin-top:14px">${t('finYear')} ${y}</h3>
+    <div class="kp"><div><b>${usd(T.bud)}</b><span>${t('budget')}</span></div><div><b>${usd(T.rec)}</b><span>${t('received')}</span></div><div><b>${usd(T.spent)}</b><span>${t('spent')}</span></div><div><b>${usd(T.rec - T.spent)}</b><span>${t('balance')}</span></div></div>
+    <p></p><div class="tw" id="finTbl"><table><thead><tr><th>${t('country')}</th><th class="n">${t('budget')}</th><th class="n">${t('received')}</th><th class="n">${t('spent')}</th><th class="n">%</th><th class="n">${t('balance')}</th><th class="n">${t('costAct')}</th><th class="n">${t('costBen')}</th></tr></thead><tbody>
+    ${rows.map(({c, f}) => `<tr data-fc="${c}" style="cursor:pointer"><td>${cFlag(c)} ${esc(cName(c))}</td><td class="n">${usd(f.bud)}</td><td class="n">${usd(f.rec)}</td><td class="n">${usd(f.spent)}</td><td class="n"${f.pct > 100 ? ' style="color:var(--red)"' : ''}>${f.bud ? f.pct + '%' : '—'}</td><td class="n"${f.bal < 0 ? ' style="color:var(--red)"' : ''}>${usd(f.bal)}</td><td class="n">${f.acts && f.spent ? usd(f.spent / f.acts) : '—'}</td><td class="n">${f.ben && f.spent ? '$' + (f.spent / f.ben).toFixed(2) : '—'}</td></tr>`).join('')}
+    </tbody></table></div></div>
+  ${sel ? (() => { const f = finYear(sel, y); return `<div class="card"><h3>${cFlag(sel)} ${esc(cName(sel))} — ${y}</h3>${f.spent ? `<h3>${t('byCat')}</h3><div class="tw">${catTable(f.cats, f.spent)}</div>` : ''}
+    <h3 style="margin-top:12px">${t('spent')} (${f.ex.length})</h3><div class="clist">${f.ex.map(x => expRow(x, false)).join('') || `<p class="mut">${t('noExp')}</p>`}</div></div>`; })() : ''}
+  <div class="card"><h3>${t('funds')} ${y}</h3>
+    ${isGS() ? (V.fund ? `<div id="fundForm"><div class="row"><div><label>${t('country')}</label><select id="fC">${cs.map(c => `<option value="${c}"${c === sel ? ' selected' : ''}>${esc(cName(c))}</option>`).join('')}</select></div><div><label>${t('aDate')}</label><input id="fD" type="date" dir="ltr" value="${today()}"></div></div>
+      <div class="row"><div><label>${t('amount')}</label><input id="fAmt" inputmode="decimal" dir="ltr" maxlength="14" style="text-align:center;font-weight:700"></div><div style="flex:0 0 120px"><label>${t('currency')}</label><select id="fCur"><option>USD</option>${[...new Set(cs.map(curOf))].filter(k => k !== 'USD').map(k => `<option>${k}</option>`).join('')}</select></div></div>
+      <label>${t('note2')}</label><input dir="auto" id="fNote" maxlength="200"><p></p><div class="row"><button class="b b2" id="fCancel" type="button">${t('cancel')}</button><button class="b" id="fSave" type="button">${t('save')}</button></div></div>`
+      : `<button class="b b2 w" id="newFund" type="button">${t('addFund')}</button>`) : ''}
+    <div class="clist" style="margin-top:8px">${fundOf('', y).map(x => `<div class="it"><span class="nm">${cFlag(x.c)} ${esc(cName(x.c))}${x.note ? ': ' + esc(x.note) : ''}<br><span class="mut" dir="ltr">${esc(x.d)}</span></span><span style="text-align:end"><b dir="ltr">${money(x.amt, x.cur)}</b>${x.cur !== 'USD' ? `<br><span class="mut">≈ ${usd(usdOf(x))}</span>` : ''}</span>${isGS() ? `<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-fdel="${x.id}" type="button">×</button>` : ''}</div>`).join('') || `<p class="mut">${t('noFund')}</p>`}</div></div>`;
+}
+function printFin(){
+  const y = V.fy;
+  $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}">${printHead(`${t('finRep')} ${y}`, `${activeC().length} ${t('ofCountries')} · USD`)}${$('#finTbl').innerHTML}
+  ${activeC().map(c => { const f = finYear(c, y); return f.spent ? `<h2>${esc(cName(c))}</h2>${catTable(f.cats, f.spent)}` : ''; }).join('')}
+  <div class="sig"><div>${t('r_gs')}<br><br>${t('sign')}: ..................</div></div></div>`;
+  window.print();
+}
+function exportFin(){
+  const y = V.fy, cell = v => { v = String(v == null ? '' : v).replace(/\r?\n/g, ' '); return /[",;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const rows = [[t('country'), t('aDate'), t('cat'), t('desc'), t('amount'), t('currency'), 'USD']].concat(
+    Object.values(S.F).filter(x => x.m.startsWith(y)).sort((a, b) => cName(a.c).localeCompare(cName(b.c), 'ar') || a.d.localeCompare(b.d)).map(x => [cName(x.c), x.d, x.cat, x.t, x.amt, x.cur, usdOf(x).toFixed(2)]),
+    [[]], [[t('funds')]], ...fundOf('', y).map(x => [[cName(x.c), x.d, x.note || '', '', x.amt, x.cur, usdOf(x).toFixed(2)]]));
+  const csv = '\ufeff' + rows.map(l => l.map(cell).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'})); a.download = `ruwwad-finance-${y}.csv`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+// المصروفات داخل التقرير الشهري
+function finBox(c, m){
+  if (!canFin()) return '';
+  const l = expOf(c, x => x.m === m); if (!l.length) return '';
+  const tot = l.reduce((s, x) => s + usdOf(x), 0), cats = {}; l.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
+  return `<details class="sec"><summary><span>${t('expM')}</span><span class="cnt">${usd(tot)}</span></summary><div style="padding:0 16px 12px"><div class="tw">${catTable(cats, tot)}</div><div class="clist">${l.map(x => expRow(x, false)).join('')}</div></div></details>`;
 }
 const hAdd = (r, s, note) => ((r && r.h) || []).concat(Object.assign({s, by: S.me, at: new Date().toISOString()}, note ? {note} : {})).slice(-50);
 const uName = e => (S.U[e] && S.U[e].name) || (S.u && e === S.me && S.u.name) || (e ? e.split('@')[0] : '');
@@ -785,6 +920,7 @@ document.addEventListener('input', ev => {
   }
   if (el.matches('#form input.num')) { const v = latin(el.value).replace(/\D/g, ''); if (v !== el.value) el.value = v; }
   if (el.closest('#form [data-q]')) queueSave();
+  if (el.id === 'eAmt') updUsd();
 });
 
 // --- النقرات ---
@@ -816,7 +952,35 @@ document.addEventListener('click', async ev => {
     write(DB.set('rw_reports', id, o, true)); Object.assign(S.R[id], o); DRAFT = null;
     if (!g('#unBtn')) V.open = null; render(); scrollTo(0, 0); return;
   }
-  const tb = g('[data-tab]'); if (tb) { V.tab = tb.dataset.tab; return render(); }
+  const tb = g('[data-tab]'); if (tb) { V.tab = tb.dataset.tab; V.fund = false; return render(); }
+  // المالية
+  if (g('#newExp')) { let cat = catsList()[0]; try { cat = localStorage.getItem('rw_lastcat') || cat; } catch(e) {} V.exp = {cat, d: today(), cur: curOf(myC())}; render(); scrollTo(0, 0); return; }
+  const eed = g('[data-eed]'); if (eed) { const x = S.F[eed.dataset.eed]; if (x) { V.exp = Object.assign({}, x, {id: eed.dataset.eed}); render(); scrollTo(0, 0); } return; }
+  if (g('#eCancel')) { V.exp = null; render(); return; }
+  if (g('#eSave')) {
+    const c = myC(), d = $('#eD').value, amt = parseFloat(latin($('#eAmt').value).replace(/,/g, '')) || 0, cur = $('#eCur').value;
+    if (!(amt > 0)) return toast(t('amount')); if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast(t('aDate'));
+    if (!finOpen(c, d.slice(0, 7))) return toast(t('locked'));
+    const r = rateOf(cur, c), o = {c, m: d.slice(0, 7), d, cat: $('#eCat').value, amt, cur, rate: r || 0, usd: r ? Math.round(amt / r * 100) / 100 : 0,
+      t: $('#eT').value.trim().slice(0, 200), aid: ($('#eAid') && $('#eAid').value) || '', by: S.me, byName: (S.u && S.u.name) || S.me, at: new Date().toISOString()};
+    try { localStorage.setItem('rw_lastcat', o.cat); } catch(e) {}
+    const id = V.exp.id || ('e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5));
+    write(DB.set('rw_fin', id, o)); S.F[id] = o; V.exp = null; V.am = o.m; toast(t('saved')); render(); return;
+  }
+  const edel = g('[data-edel]'); if (edel) { if (confirm(t('delExpQ'))) { const id = edel.dataset.edel; write(DB.del('rw_fin', id)); delete S.F[id]; render(); } return; }
+  if (g('#newFund')) { V.fund = true; render(); return; }
+  if (g('#fCancel')) { V.fund = false; render(); return; }
+  if (g('#fSave')) {
+    const c = $('#fC').value, d = $('#fD').value, amt = parseFloat(latin($('#fAmt').value).replace(/,/g, '')) || 0, cur = $('#fCur').value;
+    if (!(amt > 0)) return toast(t('amount'));
+    const r = rateOf(cur, c), o = {c, d, amt, cur, rate: r || 0, usd: r ? Math.round(amt / r * 100) / 100 : 0, note: $('#fNote').value.trim().slice(0, 200), by: S.me, at: new Date().toISOString()};
+    const id = 'f' + Date.now().toString(36); write(DB.set('rw_fund', id, o)); S.FD[id] = o; V.fund = false; toast(t('saved')); render(); return;
+  }
+  const fdel = g('[data-fdel]'); if (fdel) { if (confirm(t('delFundQ'))) { const id = fdel.dataset.fdel; write(DB.del('rw_fund', id)); delete S.FD[id]; render(); } return; }
+  const fcr = g('[data-fc]'); if (fcr) { V.fc = V.fc === fcr.dataset.fc ? '' : fcr.dataset.fc; render(); return; }
+  if (g('#fPr')) return printFin();
+  if (g('#fXl')) return exportFin();
+  if (g('#catsSave')) { const l = $('#catsIn').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 30).map(x => x.slice(0, 60)); if (!l.length) return; write(DB.set('rw_settings', 'main', {cats: l}, true)); S.set.cats = l; toast(t('saved')); return; }
   const ctb = g('[data-ctab]'); if (ctb) { V.ctab = ctb.dataset.ctab; V.pAdd = false; V.vEdit = null; return render(); }
   if (g('#fillBtn')) { if (confirm(t('fillQ'))) fillFromActs(); return; }
   // الأنشطة
@@ -883,7 +1047,9 @@ document.addEventListener('click', async ev => {
   if (g('#csSave')) {
     const c = V.cEdit, lines = id => $(id).value.split('\n').map(x => x.trim()).filter(Boolean);
     const tg = {}; document.querySelectorAll('[data-tg]').forEach(i => { const v = num(i.value); if (v) tg[i.dataset.tg] = v; });
-    const o = {on: $('#csOn').checked, due: Math.min(28, num($('#csDue').value)) || 0, regions: lines('#csReg').slice(0, 60).map(x => x.slice(0, 60)),
+    const cur = ($('#csCur').value.trim().toUpperCase().match(/^[A-Z]{3}$/) || [''])[0], bud = Object.assign({}, cfg(c).bud || {}), bv = parseFloat(latin($('#csBud').value)) || 0;
+    if (bv) bud[THISM.slice(0, 4)] = bv; else delete bud[THISM.slice(0, 4)];
+    const o = {cur: cur || curOf(c), bud, fxr: parseFloat(latin($('#csFx').value)) || 0, on: $('#csOn').checked, due: Math.min(28, num($('#csDue').value)) || 0, regions: lines('#csReg').slice(0, 60).map(x => x.slice(0, 60)),
       extra: lines('#csExtra').slice(0, 10).map(x => x.slice(0, 300)), hide: [...document.querySelectorAll('[data-hq]:checked')].map(i => i.dataset.hq), tg, at: new Date().toISOString()};
     if ($('#csName')) o.name = $('#csName').value.trim().slice(0, 60) || cName(c);
     write(DB.set('rw_countries', c, o, true)); Object.assign(S.C[c], o); V.cEdit = null; toast(t('saved')); render(); return;
@@ -894,6 +1060,8 @@ document.addEventListener('change', ev => {
   const el = ev.target;
   if (el.id === 'mSel') { V.m = el.value; render(); }
   else if (el.id === 'amSel') { V.am = el.value; render(); }
+  else if (el.id === 'fySel') { V.fy = el.value; render(); }
+  else if (el.id === 'eCur') updUsd();
   else if (el.id === 'aPid') { const p = ((S.P[rid(myC(), ($('#aD').value || today()).slice(0, 7))] || {}).items || []).find(x => x.id === el.value); if (p) { $('#aK').value = p.k; if (!$('#aT').value) $('#aT').value = p.t || ''; } }
   else if (el.id === 'ySel') { V.y = el.value; render(); }
   else if (el.id === 'indSel') { V.ind = el.value; render(); }
