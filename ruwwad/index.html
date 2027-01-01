@@ -212,6 +212,7 @@ const TX = {
   none: ['لا شيء', 'None', 'Aucun'],
   ofCountries: ['دولة', 'countries', 'pays'],
   reportOf: ['تقرير', 'Report —', 'Rapport —'],
+  fromMali: ['📥 أُرسلت الإجابات من تطبيق متابعة الاحتساب في مالي', '📥 Answers sent from the Mali follow-up app', "📥 Réponses envoyées depuis l'application du Mali"],
   pushOn: ['🔔 فعّل التذكيرات على هذا الهاتف', '🔔 Turn on reminders on this phone', '🔔 Activer les rappels sur ce téléphone'],
   pushHint: ['يصلك تذكير قبل آخر موعد، وعند إعادة التقرير أو اعتماده.', 'You get a reminder before the deadline, and when a report is returned or approved.', 'Vous recevez un rappel avant la date limite et quand un rapport est renvoyé ou approuvé.'],
   pushHintGS: ['يصلك إشعار حين يُرفع تقرير، وقائمة المتأخرين بعد آخر موعد.', 'You get a notice when a report is submitted, and the list of late countries after the deadline.', "Vous êtes averti à chaque rapport envoyé, et des pays en retard après la date limite."],
@@ -368,7 +369,7 @@ function reportView(c, m){
     <div>${pill(r)} ${isLate(r, m) ? `<span class="late">${t('late')}</span>` : ''}</div></div></div>
     ${r && r.st === 'returned' && r.note ? `<p></p><div class="note"><b>${t('retNote')}</b> ${esc(r.note)}</div>` : ''}
     ${st === 'approved' ? `<p></p><div class="ok">${t('approvedMsg')}</div>` : st === 'submitted' && !isGS() ? `<p></p><div class="ok">${t('waitMsg')}</div>` : ''}
-    ${r && r.byName ? `<div class="mut">${t('by')}: ${esc(r.byName)}</div>` : ''}
+    ${r && r.byName ? `<div class="mut">${t('by')}: ${esc(r.byName)}</div>` : ''}${r && r.src === 'ihtisab-mali' ? `<div class="mut">${t('fromMali')}</div>` : ''}
     <div class="prog"><i id="pg" style="width:${Math.round(n / QS.length * 100)}%"></i></div><div class="mut" id="pgT">${t('answered')} ${n} ${t('of')} ${QS.length}${canEdit ? ' · ' + t('autosave') : ''}</div>
   </div>
   <div id="form">${secs}</div>

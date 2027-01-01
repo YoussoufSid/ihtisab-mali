@@ -380,7 +380,7 @@ details.rules>summary{cursor:pointer;color:var(--g)}details.rules{margin-top:12p
     <pre id="repText"></pre>
     <details class="sec" id="repFormBox" style="margin-top:18px"><summary><h3 style="display:inline">📝 إجابات استمارة التقرير الشهري</h3></summary>
       <p class="note">أسئلة الاستمارة بترتيبها، وتحت كل سؤال إجابته من الأنشطة المعتمدة في الشهر. اضغط «نسخ» ثم ألصقها في خانتها. الخانات البيضاء تكتبها بنفسك وتُحفظ على هذا الجهاز.</p>
-      <div class="filters"><button class="b" type="button" id="copyForm">نسخ كل الإجابات</button></div>
+      <div class="filters"><button class="b" type="button" id="copyForm">نسخ كل الإجابات</button><button class="b b2" type="button" id="toRw" hidden>📤 إرسال إلى «رواد إفريقيا»</button></div>
       <div id="repForm"></div>
     </details>
     <p class="note">التقرير يشمل الأنشطة المعتمدة فقط. يرفعه الرائد للاعتماد في موعد أقصاه 5 من الشهر التالي، ويعتمده المشرف فيُقفل الشهر.</p>
@@ -614,7 +614,7 @@ details.rules>summary{cursor:pointer;color:var(--g)}details.rules{margin-top:12p
     <div class="msg" id="bakMsg"></div>
     <p class="note">ننصح بتصدير نسخة احتياطية في آخر كل شهر وحفظها.</p>
     <p class="note">للتثبيت: في الهاتف افتح القائمة واختر «إضافة إلى الشاشة الرئيسية»، وفي الحاسوب اضغط أيقونة التثبيت في شريط العنوان.</p>
-    <p class="note">الإصدار 25 — ديسمبر 2026م</p>
+    <p class="note">الإصدار 26 — يناير 2027م</p>
   </section>
 </main>
 <script>
@@ -1449,6 +1449,7 @@ const fGet = m => { try { return JSON.parse(localStorage.getItem(FKEY(m)) || '{}
 function formAns(m){ const sv = fGet(m); return formQs(m).map((x, i) => Object.assign(x, {a: x.man ? (sv[i] != null ? sv[i] : x.def) : x.v})); }
 function repForm(){
   const m = $('#rm').value; if (!m || !$('#repForm')) return;
+  $('#toRw').hidden = !isFin();
   $('#repForm').innerHTML = formAns(m).map((x, i) => `<div class="fq"><div class="q"><b>${i + 1}</b><span>${esc(x.q)}</span></div>
     <div class="a">${x.man ? `<textarea data-fi="${i}" rows="${Math.min(6, Math.max(1, String(x.a).split('\n').length))}">${esc(x.a)}</textarea>` : `<pre>${esc(x.a)}</pre>`}<button class="b b2" type="button" data-fc="${i}">نسخ</button></div>
     ${x.hint ? `<div class="hint">${esc(x.hint)}</div>` : ''}</div>`).join('');
@@ -1459,6 +1460,29 @@ document.addEventListener('click', async ev => {
   const L = formAns($('#rm').value), txt = b ? String(L[+b.dataset.fc].a) : L.map((x, i) => `${i + 1}. ${x.q}\n${x.a}`).join('\n\n');
   const el = b || all, t0 = el.textContent;
   try { await navigator.clipboard.writeText(txt); el.textContent = 'نُسخ ✓'; setTimeout(() => el.textContent = t0, 1500); } catch(x) { prompt('انسخ:', txt); }
+});
+
+// --- send the form answers to «رواد إفريقيا» as Mali's monthly report (draft; reviewed and submitted there) ---
+const RW_NUM = [1,3,5,7,10,12,15,16,17,19,22,24,25,26,28,31,34,35,37,39,41,42,45,46,48,52];
+document.addEventListener('click', async ev => {
+  if (!ev.target.closest('#toRw') || !user || !fs) return;
+  const m = $('#rm').value, ref = fs.collection('rw_reports').doc('ML_' + m), L = formAns(m);
+  if (L.length !== 53) return saveState('عدد الأسئلة لا يطابق استمارة رواد إفريقيا');
+  let cur = null;
+  try { const d = await ref.get(); cur = d.exists ? d.data() : null; }
+  catch(x) { return saveState('تعذّر الوصول إلى «رواد إفريقيا»: تأكد أن حسابك مسجّل فيه رائداً لمالي'); }
+  if (cur && ['submitted', 'approved'].includes(cur.st)) return saveState(`تقرير ${mName(m)} مرفوع في «رواد إفريقيا» ولا يُستبدل`);
+  if (!confirm(`إرسال إجابات ${mName(m)} إلى «رواد إفريقيا» مسودةً؟${cur ? ' ستحل محل المسودة الموجودة هناك.' : ''}\nتراجعها هناك ثم ترفعها للاعتماد.`)) return;
+  const a = {};
+  L.forEach((x, i) => { const n = i + 1; let v = String(x.a == null ? '' : x.a).trim();
+    if (n === 50) v = /^نعم/.test(v) ? 'yes' : /^لا/.test(v) ? 'no' : '';
+    else if (RW_NUM.includes(n)) v = String(parseInt(v, 10) || 0);
+    else if (v === '0') v = '';
+    a['q' + n] = v.slice(0, 3000); });
+  try {
+    await fsw(ref.set({c: 'ML', m, y: m.slice(0, 4), a, st: cur && cur.st === 'returned' ? 'returned' : 'draft', by: user.email, byName: who(user.email), at: new Date().toISOString(), src: 'ihtisab-mali'}, {merge: true}));
+    saveState(`أُرسل تقرير ${mName(m)} إلى «رواد إفريقيا» مسودةً ✓ افتح ruwwad-africa.web.app لمراجعته ورفعه`);
+  } catch(x) { saveState('تعذّر الإرسال: ' + (x.code === 'permission-denied' ? 'تأكد أن مالي مضافة في «رواد إفريقيا» وأن حسابك مسجّل رائداً لها' : (x.code || ''))); }
 });
 
 // --- monthly calendar ---

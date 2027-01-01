@@ -149,7 +149,7 @@ service cloud.firestore {
       allow delete: if request.auth != null && resource.data.email == me();
     }
     match /rw_reports/{id} {
-      allow read: if rwAll() || rwCL(resource.data.c);
+      allow read: if rwAll() || (resource == null && rwCL(id.split('_')[0])) || (resource != null && rwCL(resource.data.c));
       // المشرف العام: كل شيء. الرائد: دولته فقط، ولا يعتمد، ولا يعدّل بعد الرفع إلا إذا أُعيد إليه
       allow create: if rwRep(id, request.resource.data)
         && (rwGS() || (rwCL(request.resource.data.c) && request.resource.data.st in ['draft', 'submitted']));
