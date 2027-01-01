@@ -1,1 +1,576 @@
-<!doctype html><meta charset=utf-8><title>رواد إفريقيا</title><p>قريباً</p>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4654">
+<title>رواد إفريقيا</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#101517);--card:light-dark(#fff,#192124);--ink:light-dark(#1d241e,#e8ece6);--mut:light-dark(#5f6b61,#a3ada4);--line:light-dark(#e2ded3,#2e362f);--g:light-dark(#145362,#6fc3d3);--gd:#0f4654;--gold:light-dark(#b07d1c,#e4b34c);--red:light-dark(#b91c1c,#f87171);--blue:light-dark(#1d4ed8,#93c5fd);--soft:light-dark(#eaf3f4,#1b2a2e);--c1:light-dark(#145362,#5fb0c0)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--gd);color:#fff;border-bottom:3px solid #e4b34c;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header img{width:38px;height:38px;border-radius:50%}
+header .tt{flex:1;min-width:0}
+header b{display:block;font-size:17px;line-height:1.3}
+header small{opacity:.8;font-size:12.5px}
+header button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:6px 10px;font-size:14px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:14px 14px 96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:19px;margin:4px 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+.mut{color:var(--mut);font-size:14px}
+.b{border:0;border-radius:12px;padding:11px 16px;background:var(--g);color:light-dark(#fff,#0b1a0f);font-weight:600;cursor:pointer;font-size:15.5px}
+.b.w{width:100%;padding:14px;font-size:17px}
+.b2{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.b3{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+select,input,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:46px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:transparent}
+label{display:block;font-size:14px;color:var(--mut);margin:8px 0 4px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.st-none{background:light-dark(#f1f1ee,#262a26);color:var(--mut)}
+.st-draft{background:light-dark(#fef9c3,#3a3315);color:light-dark(#854d0e,#fde68a)}
+.st-submitted{background:light-dark(#dbeafe,#1c2a44);color:var(--blue)}
+.st-approved{background:light-dark(#dcfce7,#173522);color:var(--g)}
+.st-returned{background:light-dark(#fee2e2,#3b1b1b);color:var(--red)}
+.late{color:var(--red);font-size:12.5px;font-weight:600}
+/* التقرير */
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 2px}
+.prog i{display:block;height:100%;background:var(--g);border-radius:9px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"▾";color:var(--mut)}
+details.sec[open]>summary::after{content:"▴"}
+details.sec .cnt{font-weight:500;color:var(--mut);font-size:13.5px;margin-inline-start:auto}
+.q{padding:12px 16px;border-top:1px solid var(--line)}
+.q .qt{display:flex;gap:8px;font-size:15px;margin-bottom:6px}
+.q .qt b{color:var(--g);min-width:22px}
+.q input.num{max-width:140px;font-size:18px;font-weight:700;text-align:center;direction:ltr}
+.q .ro{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:8px 12px;min-height:20px}
+.q .ro.num{display:inline-block;min-width:60px;text-align:center;font-weight:700;font-size:18px}
+.yn{display:flex;gap:8px}.yn button{flex:0 0 auto;min-width:80px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer}
+.yn button.on{background:var(--g);border-color:var(--g);color:light-dark(#fff,#0b1a0f);font-weight:700}
+.bar{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:6}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .sv{flex:1;font-size:13.5px;color:var(--mut)}
+.note{border-inline-start:4px solid var(--red);background:light-dark(#fff5f5,#2a1717);padding:10px 14px;border-radius:10px;margin-bottom:12px}
+.ok{border-inline-start:4px solid var(--g);background:var(--soft);padding:10px 14px;border-radius:10px;margin-bottom:12px}
+/* اللوحة */
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 6px;cursor:pointer;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--g);box-shadow:inset 0 -3px 0 #e4b34c;color:light-dark(#fff,#0b1a0f)}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kp div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.kp b{display:block;font-size:24px;line-height:1.2;color:var(--ink)}
+.kp span{font-size:13px;color:var(--mut)}
+.clist .it{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.clist .it:last-child{border-bottom:0}
+.clist .it .nm{flex:1;font-weight:600}
+.flag{font-size:22px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)}
+tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.chart svg{width:100%;max-width:560px;height:auto;display:block;margin:8px auto 0}
+.chart .tip{font-size:13px;color:var(--mut);min-height:20px}
+.sum{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:6px 0 10px}
+.sum span b{font-size:16px}
+.login{max-width:420px;margin:12vh auto;text-align:center}
+.login img{width:110px;height:110px;border-radius:50%}
+.toast{position:fixed;bottom:90px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:9;font-size:14.5px}
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block;color:#000;font-size:12.5pt}
+  #print h1{font-size:18pt;margin:0 0 4px;text-align:center}
+  #print .pq{break-inside:avoid;margin:0 0 8px;border-bottom:1px solid #ccc;padding-bottom:6px}
+  #print .pq div{white-space:pre-wrap}
+  #print table{font-size:10.5pt}#print th,#print td{border:1px solid #999;padding:4px 6px;white-space:normal}
+  #print th{background:#eee;position:static;color:#000}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="">
+  <div class="tt"><b id="hT">رواد إفريقيا</b><small id="hS">مؤسسة النصيحة</small></div>
+  <button id="langBtn" type="button" aria-label="Language">EN</button>
+  <button id="outBtn" type="button" hidden></button>
+</header>
+<main id="app"><div class="login"><p class="mut">…</p></div></main>
+<div id="print"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="qs.js"></script>
+<script>
+'use strict';
+const OWNER = 'sidibey487@gmail.com';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const LANGS = ['ar', 'en', 'fr'];
+let L = localStorage.getItem('rw_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : (navigator.language || '').startsWith('en') ? 'en' : 'ar');
+
+// --- النصوص بثلاث لغات ---
+const TX = {
+  app: ['رواد إفريقيا', 'Africa Pioneers', "Pionniers d'Afrique"],
+  org: ['مؤسسة النصيحة', 'Al-Nasiha Foundation', 'Fondation Al-Nasiha'],
+  noData: ['لا أرقام بعد لهذا الشهر.', 'No figures yet for this month.', 'Pas encore de chiffres ce mois-ci.'],
+  login: ['الدخول بحساب Google', 'Sign in with Google', 'Se connecter avec Google'],
+  loginHint: ['يدخل كل رائد بحسابه في Google الذي سجّله المشرف العام.', 'Each pioneer signs in with the Google account registered by the general supervisor.', 'Chaque pionnier se connecte avec le compte Google enregistré par le superviseur général.'],
+  notReg: ['حسابك غير مسجّل بعد', 'Your account is not registered yet', "Votre compte n'est pas encore enregistré"],
+  notRegHint: ['أرسل هذا البريد إلى المشرف العام ليضيفك:', 'Send this email to the general supervisor to be added:', 'Envoyez cet e-mail au superviseur général pour être ajouté :'],
+  out: ['خروج', 'Sign out', 'Déconnexion'],
+  report: ['التقرير الشهري', 'Monthly report', 'Rapport mensuel'],
+  month: ['الشهر', 'Month', 'Mois'],
+  country: ['الدولة', 'Country', 'Pays'],
+  st_none: ['لم يبدأ', 'Not started', 'Non commencé'],
+  st_draft: ['مسودة', 'Draft', 'Brouillon'],
+  st_submitted: ['مرفوع — بانتظار الاعتماد', 'Submitted — awaiting approval', 'Envoyé — en attente'],
+  st_approved: ['معتمد', 'Approved', 'Approuvé'],
+  st_returned: ['أُعيد للتعديل', 'Returned for changes', 'Renvoyé pour correction'],
+  late: ['متأخر', 'Late', 'En retard'],
+  due: ['آخر موعد للرفع:', 'Deadline:', 'Date limite :'],
+  answered: ['أُجيب', 'answered', 'répondu'],
+  of: ['من', 'of', 'sur'],
+  open: ['افتح التقرير', 'Open report', 'Ouvrir le rapport'],
+  start: ['ابدأ التقرير', 'Start report', 'Commencer le rapport'],
+  submit: ['رفع التقرير', 'Submit report', 'Envoyer le rapport'],
+  submitQ: ['رفع التقرير للاعتماد؟ لن تستطيع تعديله إلا إذا أعاده المشرف.', 'Submit the report for approval? You cannot edit it unless the supervisor returns it.', "Envoyer le rapport ? Vous ne pourrez plus le modifier sauf s'il est renvoyé."],
+  submitted: ['رُفع التقرير ✓', 'Report submitted ✓', 'Rapport envoyé ✓'],
+  emptyQ: ['بقيت أسئلة رقمية فارغة. ستُحسب صفراً. هل تتابع؟', 'Some number questions are empty and will count as zero. Continue?', 'Des questions numériques sont vides et compteront zéro. Continuer ?'],
+  saved: ['محفوظ ✓', 'Saved ✓', 'Enregistré ✓'],
+  saving: ['يُحفظ…', 'Saving…', 'Enregistrement…'],
+  savedLocal: ['⏳ محفوظ على الهاتف، يُرسل عند عودة الإنترنت', '⏳ Saved on the phone, will sync when online', '⏳ Enregistré sur le téléphone, envoi au retour du réseau'],
+  autosave: ['يُحفظ كل ما تكتبه تلقائياً', 'Everything you type is saved automatically', 'Tout est enregistré automatiquement'],
+  yes: ['نعم', 'Yes', 'Oui'], no: ['لا', 'No', 'Non'],
+  retNote: ['ملاحظة المشرف:', "Supervisor's note:", 'Note du superviseur :'],
+  approvedMsg: ['اعتُمد هذا التقرير. جزاكم الله خيراً.', 'This report is approved. May Allah reward you.', "Ce rapport est approuvé. Qu'Allah vous récompense."],
+  waitMsg: ['رُفع التقرير وهو بانتظار اعتماد المشرف العام.', 'The report is submitted and awaiting approval.', 'Le rapport est envoyé et attend l\'approbation.'],
+  prev: ['تقاريري السابقة', 'My previous reports', 'Mes rapports précédents'],
+  print: ['طباعة / PDF', 'Print / PDF', 'Imprimer / PDF'],
+  back: ['رجوع', 'Back', 'Retour'],
+  approve: ['اعتماد', 'Approve', 'Approuver'],
+  ret: ['إعادة بملاحظة', 'Return with note', 'Renvoyer avec note'],
+  retQ: ['اكتب ملاحظتك للرائد:', 'Write your note to the pioneer:', 'Votre note au pionnier :'],
+  reopen: ['إلغاء الاعتماد', 'Undo approval', "Annuler l'approbation"],
+  tDash: ['اللوحة', 'Dashboard', 'Tableau'],
+  tYear: ['السنوي', 'Annual', 'Annuel'],
+  tSet: ['الإدارة', 'Admin', 'Gestion'],
+  statusM: ['حالة تقارير الشهر', "This month's reports", 'Rapports du mois'],
+  totals: ['المجموع من التقارير المرفوعة والمعتمدة', 'Totals from submitted and approved reports', 'Totaux des rapports envoyés et approuvés'],
+  compare: ['المقارنة بين الدول', 'Country comparison', 'Comparaison des pays'],
+  trend: ['تطور المؤشر شهراً بشهر', 'Indicator month by month', 'Indicateur mois par mois'],
+  all: ['كل الدول', 'All countries', 'Tous les pays'],
+  total: ['المجموع', 'Total', 'Total'],
+  noCountry: ['لا توجد دول بعد. أضفها من «الإدارة».', 'No countries yet. Add them in “Admin”.', 'Aucun pays. Ajoutez-en dans « Gestion ».'],
+  year: ['السنة', 'Year', 'Année'],
+  annual: ['التقرير السنوي الموحد', 'Unified annual report', 'Rapport annuel unifié'],
+  reportsN: ['التقارير المرفوعة', 'Reports submitted', 'Rapports envoyés'],
+  aggNote: ['عدد المتطوعين: آخر رقم في السنة، لا المجموع.', 'Volunteers: latest figure of the year, not the sum.', "Bénévoles : dernier chiffre de l'année, pas la somme."],
+  countries: ['الدول', 'Countries', 'Pays'],
+  addCountry: ['إضافة دولة', 'Add country', 'Ajouter un pays'],
+  users: ['المستخدمون', 'Users', 'Utilisateurs'],
+  addUser: ['إضافة مستخدم', 'Add user', 'Ajouter un utilisateur'],
+  email: ['البريد (Gmail)', 'Email (Gmail)', 'E-mail (Gmail)'],
+  name: ['الاسم', 'Name', 'Nom'],
+  role: ['الدور', 'Role', 'Rôle'],
+  r_cl: ['رائد الدولة', 'Country pioneer', 'Pionnier du pays'],
+  r_gs: ['المشرف العام', 'General supervisor', 'Superviseur général'],
+  r_obs: ['مطّلع (قراءة فقط)', 'Viewer (read only)', 'Lecteur (lecture seule)'],
+  r_dev: ['المطوّر', 'Developer', 'Développeur'],
+  save: ['حفظ', 'Save', 'Enregistrer'],
+  del: ['حذف', 'Delete', 'Supprimer'],
+  delQ: ['حذف هذا المستخدم؟', 'Delete this user?', 'Supprimer cet utilisateur ?'],
+  dueDay: ['يوم آخر موعد لرفع تقرير الشهر (من الشهر التالي)', 'Report deadline day (of the following month)', 'Jour limite (du mois suivant)'],
+  badEmail: ['البريد غير صحيح', 'Invalid email', 'E-mail invalide'],
+  needC: ['اختر الدولة', 'Choose the country', 'Choisissez le pays'],
+  err: ['تعذّر الحفظ:', 'Could not save:', "Échec de l'enregistrement :"],
+  noPerm: ['لا صلاحية', 'no permission', 'pas de permission'],
+  copy: ['نسخ كل الإجابات', 'Copy all answers', 'Copier les réponses'],
+  copied: ['نُسخ ✓', 'Copied ✓', 'Copié ✓'],
+  active: ['مفعّلة', 'Active', 'Actif'],
+  stopped: ['موقوفة', 'Paused', 'En pause'],
+  pioneer: ['الرائد', 'Pioneer', 'Pionnier'],
+  by: ['أعدّه', 'Prepared by', 'Préparé par'],
+  sign: ['التوقيع', 'Signature', 'Signature'],
+  none: ['لا شيء', 'None', 'Aucun'],
+  ofCountries: ['دولة', 'countries', 'pays'],
+  reportOf: ['تقرير', 'Report —', 'Rapport —']
+};
+const t = k => (TX[k] || [k])[LANGS.indexOf(L)] || TX[k][0];
+const tq = o => o ? (o[L] || o.ar) : '';
+const MN = {ar: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+  en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+  fr: ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']};
+const mName = m => { const [y, mo] = m.split('-'); return `${MN[L][+mo - 1]} ${y}`; };
+const addM = (m, d) => { let [y, mo] = m.split('-').map(Number); mo += d; while (mo < 1) { mo += 12; y--; } while (mo > 12) { mo -= 12; y++; } return `${y}-${String(mo).padStart(2, '0')}`; };
+const NOW = new Date(), THISM = `${NOW.getFullYear()}-${String(NOW.getMonth() + 1).padStart(2, '0')}`;
+// الشهر المطلوب تقريره: الشهر الماضي في أول الشهر، ثم الشهر الحالي بعد يوم 20
+const DEFM = NOW.getDate() >= 21 ? THISM : addM(THISM, -1);
+const NUMQ = QS.filter(q => q.t === 'n');
+const latin = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const num = v => { const n = parseInt(latin(v), 10); return isFinite(n) && n > 0 ? n : 0; };
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+function toast(s){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = s; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+
+// --- الدول المقترحة ---
+const CL = [['NG','🇳🇬','نيجيريا','Nigeria','Nigeria'],['ML','🇲🇱','مالي','Mali','Mali'],['NE','🇳🇪','النيجر','Niger','Niger'],['SN','🇸🇳','السنغال','Senegal','Sénégal'],
+  ['GN','🇬🇳','غينيا','Guinea','Guinée'],['BF','🇧🇫','بوركينا فاسو','Burkina Faso','Burkina Faso'],['CI','🇨🇮','ساحل العاج','Côte d’Ivoire','Côte d’Ivoire'],['GH','🇬🇭','غانا','Ghana','Ghana'],
+  ['TD','🇹🇩','تشاد','Chad','Tchad'],['CM','🇨🇲','الكاميرون','Cameroon','Cameroun'],['BJ','🇧🇯','بنين','Benin','Bénin'],['TG','🇹🇬','توغو','Togo','Togo'],['MR','🇲🇷','موريتانيا','Mauritania','Mauritanie'],
+  ['GM','🇬🇲','غامبيا','Gambia','Gambie'],['SL','🇸🇱','سيراليون','Sierra Leone','Sierra Leone'],['LR','🇱🇷','ليبيريا','Liberia','Libéria'],['GW','🇬🇼','غينيا بيساو','Guinea-Bissau','Guinée-Bissau'],
+  ['CF','🇨🇫','إفريقيا الوسطى','Central African Rep.','Centrafrique'],['SD','🇸🇩','السودان','Sudan','Soudan'],['ET','🇪🇹','إثيوبيا','Ethiopia','Éthiopie'],['SO','🇸🇴','الصومال','Somalia','Somalie'],
+  ['DJ','🇩🇯','جيبوتي','Djibouti','Djibouti'],['KE','🇰🇪','كينيا','Kenya','Kenya'],['TZ','🇹🇿','تنزانيا','Tanzania','Tanzanie'],['UG','🇺🇬','أوغندا','Uganda','Ouganda'],['MZ','🇲🇿','موزمبيق','Mozambique','Mozambique'],
+  ['MG','🇲🇬','مدغشقر','Madagascar','Madagascar'],['KM','🇰🇲','جزر القمر','Comoros','Comores'],['CD','🇨🇩','الكونغو الديمقراطية','DR Congo','RD Congo'],['CG','🇨🇬','الكونغو','Congo','Congo'],
+  ['GA','🇬🇦','الغابون','Gabon','Gabon'],['ZA','🇿🇦','جنوب إفريقيا','South Africa','Afrique du Sud'],['MW','🇲🇼','ملاوي','Malawi','Malawi'],['RW','🇷🇼','رواندا','Rwanda','Rwanda'],['BI','🇧🇮','بوروندي','Burundi','Burundi']];
+const CLM = Object.fromEntries(CL.map(x => [x[0], {f: x[1], ar: x[2], en: x[3], fr: x[4]}]));
+const cName = c => { const x = CLM[c]; return x ? x[L] : c; };
+const cFlag = c => (CLM[c] || {}).f || '🏳️';
+
+// --- الحالة ---
+const S = {me: null, u: null, C: {}, R: {}, U: {}, set: {due: 5}};
+let V = {tab: 'dash', m: DEFM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: ''};
+const role = () => S.me === OWNER ? 'dev' : (S.u && S.u.role) || '';
+const isGS = () => ['dev', 'gs'].includes(role());
+const seesAll = () => ['dev', 'gs', 'obs'].includes(role());
+const rid = (c, m) => `${c}_${m}`;
+const stOf = r => r ? (r.st || 'draft') : 'none';
+const dueOf = m => `${addM(m, 1)}-${String(S.set.due || 5).padStart(2, '0')}`;
+const isLate = (r, m) => !['submitted', 'approved'].includes(stOf(r)) && new Date().toISOString().slice(0, 10) > dueOf(m);
+const activeC = () => Object.keys(S.C).filter(c => S.C[c].on !== false).sort((a, b) => cName(a).localeCompare(cName(b), L));
+const pill = r => `<span class="pill st-${stOf(r)}">${t('st_' + stOf(r))}</span>`;
+const answeredN = r => QS.filter(q => r && r.a && String(r.a[q.id] == null ? '' : r.a[q.id]).trim() !== '').length;
+
+// --- طبقة البيانات (Firebase، أو بيانات تجريبية على الجهاز عند الاختبار) ---
+const TEST = location.hostname === 'localhost' && new URLSearchParams(location.search).get('test');
+let fs = null, PEND = 0;
+const DB = {
+  set(col, id, o, merge){ if (TEST) { const c = TESTDB[col]; c[id] = merge ? Object.assign({}, c[id], o) : o; setTimeout(onData); return Promise.resolve(); }
+    return fs.collection(col).doc(id).set(o, {merge: !!merge}); },
+  del(col, id){ if (TEST) { delete TESTDB[col][id]; setTimeout(onData); return Promise.resolve(); } return fs.collection(col).doc(id).delete(); }
+};
+const TESTDB = {rw_countries: {}, rw_reports: {}, rw_users: {}, rw_settings: {}};
+function write(p){
+  // لا ننتظر الخادم حين يكون الهاتف بلا إنترنت: الحفظ على الهاتف فوري ويُرسل لاحقاً
+  PEND++; showSave();
+  const done = () => { PEND = Math.max(0, PEND - 1); showSave(); };
+  p.then(done).catch(x => { done(); toast(t('err') + ' ' + (x.code === 'permission-denied' ? t('noPerm') : (x.code || x.message || ''))); });
+  return p;
+}
+function showSave(){ const el = $('#sv'); if (!el) return; el.textContent = PEND ? (navigator.onLine ? t('saving') : t('savedLocal')) : t('saved'); }
+addEventListener('online', showSave); addEventListener('offline', showSave);
+
+let unsub = [];
+function listen(){
+  unsub.forEach(f => f()); unsub = [];
+  if (TEST) return onData();
+  const snap = (q, key) => unsub.push(q.onSnapshot({includeMetadataChanges: false}, s => { S[key] = {}; s.forEach(d => S[key][d.id] = d.data()); onData(); }, e => console.warn(key, e.code)));
+  snap(fs.collection('rw_countries'), 'C');
+  unsub.push(fs.collection('rw_settings').doc('main').onSnapshot(d => { S.set = Object.assign({due: 5}, d.data() || {}); onData(); }, () => {}));
+  if (seesAll()) snap(fs.collection('rw_reports'), 'R');
+  else if (S.u && S.u.c) snap(fs.collection('rw_reports').where('c', '==', S.u.c), 'R');
+  if (isGS()) snap(fs.collection('rw_users'), 'U');
+}
+function onData(){
+  if (TEST) { S.C = TESTDB.rw_countries; S.R = TESTDB.rw_reports; S.U = TESTDB.rw_users; S.set = Object.assign({due: 5}, TESTDB.rw_settings.main || {}); }
+  // المطوّر يضيف نيجيريا أول مرة
+  if (role() === 'dev' && !Object.keys(S.C).length && !onData.seeded) { onData.seeded = true; DB.set('rw_countries', 'NG', {on: true, at: new Date().toISOString()}); }
+  // لا نعيد رسم التقرير أثناء الكتابة إلا إذا تغيّرت حالته (اعتماد أو إعادة)
+  if (V.open && $('#form') && render.key === rid(V.open.c, V.open.m) + stOf(S.R[rid(V.open.c, V.open.m)]).replace('none', 'draft')) return;
+  render();
+}
+
+// --- العرض ---
+function render(){
+  document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+  $('#hT').textContent = t('app'); $('#hS').textContent = t('org'); document.title = t('app');
+  $('#langBtn').textContent = {ar: 'EN', en: 'FR', fr: 'ع'}[L];
+  $('#outBtn').hidden = !S.me; $('#outBtn').textContent = t('out');
+  if (!S.me) return loginView();
+  if (!role()) return notRegView();
+  if (V.open) return reportView(V.open.c, V.open.m);
+  if (seesAll()) return gsView();
+  return clView();
+}
+function loginView(){
+  $('#app').innerHTML = `<div class="login"><img src="logo.png" alt=""><h2>${t('app')}</h2><p class="mut">${t('org')}</p>
+    <button class="b w" id="loginBtn" type="button">${t('login')}</button><p class="mut">${t('loginHint')}</p><p id="loginErr" class="late"></p></div>`;
+}
+function notRegView(){
+  $('#app').innerHTML = `<div class="login card"><h2>${t('notReg')}</h2><p class="mut">${t('notRegHint')}</p><p dir="ltr"><b>${esc(S.me)}</b></p></div>`;
+}
+
+// رائد الدولة: شاشة واحدة
+function clView(){
+  const c = S.u.c, m = V.m, r = S.R[rid(c, m)], st = stOf(r), n = answeredN(r);
+  const months = []; for (let i = 0; i < 12; i++) months.push(addM(DEFM, -i));
+  const past = Object.values(S.R).filter(x => x.c === c && x.m !== m).sort((a, b) => b.m.localeCompare(a.m));
+  $('#app').innerHTML = `
+  <div class="card">
+    <div class="row" style="margin-bottom:6px"><div style="flex:0 0 auto" class="flag">${cFlag(c)}</div><h2 style="margin:0">${esc(cName(c))}</h2></div>
+    <label>${t('month')}</label><select id="mSel">${months.map(x => `<option value="${x}"${x === m ? ' selected' : ''}>${mName(x)}</option>`).join('')}</select>
+    <div style="margin:14px 0 4px" class="row"><div>${pill(r)} ${isLate(r, m) ? `<span class="late">${t('late')}</span>` : ''}</div><div class="mut" style="text-align:end">${t('due')} ${dueOf(m)}</div></div>
+    ${r && r.st === 'returned' && r.note ? `<div class="note"><b>${t('retNote')}</b> ${esc(r.note)}</div>` : ''}
+    <div class="prog"><i style="width:${Math.round(n / QS.length * 100)}%"></i></div>
+    <div class="mut">${t('answered')} ${n} ${t('of')} ${QS.length}</div>
+    <p></p><button class="b w" data-open="${c}|${m}" type="button">${st === 'none' ? t('start') : t('open')}</button>
+  </div>
+  ${past.length ? `<div class="card"><h3>${t('prev')}</h3><div class="clist">${past.map(x => `<div class="it" data-open="${x.c}|${x.m}"><span class="nm">${mName(x.m)}</span>${pill(x)}</div>`).join('')}</div></div>` : ''}`;
+}
+
+// نموذج التقرير
+function reportView(c, m){
+  const r = S.R[rid(c, m)], st = stOf(r), a = Object.assign({}, (r && r.a) || {}, DRAFT || {});
+  render.key = rid(c, m) + st.replace('none', 'draft');
+  const canEdit = role() === 'cl' && S.u.c === c && ['none', 'draft', 'returned'].includes(st);
+  const n = answeredN(r);
+  const secs = SECS.map((s, si) => { const qs = QS.filter(q => q.s === si), done = qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
+    return `<details class="sec"${si === 0 || !canEdit ? ' open' : ''}><summary><span>${si + 1}. ${esc(tq(s))}</span><span class="cnt">${done}/${qs.length}</span></summary>
+    ${qs.map(q => qHtml(q, a[q.id], canEdit)).join('')}</details>`; }).join('');
+  const gsAct = isGS() && ['submitted', 'approved'].includes(st);
+  $('#app').innerHTML = `
+  <div class="row" style="margin-bottom:10px"><button class="b b2" style="flex:0 0 auto" id="backBtn" type="button">${L === 'ar' ? '→' : '←'} ${t('back')}</button><span></span><button class="b b2" style="flex:0 0 auto" id="prBtn" type="button">${t('print')}</button></div>
+  <div class="card"><div class="row"><div style="flex:0 0 auto" class="flag">${cFlag(c)}</div><div><h2 style="margin:0">${esc(cName(c))} — ${mName(m)}</h2>
+    <div>${pill(r)} ${isLate(r, m) ? `<span class="late">${t('late')}</span>` : ''}</div></div></div>
+    ${r && r.st === 'returned' && r.note ? `<p></p><div class="note"><b>${t('retNote')}</b> ${esc(r.note)}</div>` : ''}
+    ${st === 'approved' ? `<p></p><div class="ok">${t('approvedMsg')}</div>` : st === 'submitted' && !isGS() ? `<p></p><div class="ok">${t('waitMsg')}</div>` : ''}
+    ${r && r.byName ? `<div class="mut">${t('by')}: ${esc(r.byName)}</div>` : ''}
+    <div class="prog"><i id="pg" style="width:${Math.round(n / QS.length * 100)}%"></i></div><div class="mut" id="pgT">${t('answered')} ${n} ${t('of')} ${QS.length}${canEdit ? ' · ' + t('autosave') : ''}</div>
+  </div>
+  <div id="form">${secs}</div>
+  ${canEdit || gsAct ? `<div class="bar"><div class="in">
+    ${canEdit ? `<span class="sv" id="sv">${t('saved')}</span><button class="b" id="subBtn" type="button">${t('submit')}</button>` : ''}
+    ${gsAct && st === 'submitted' ? `<span class="sv"></span><button class="b b3" id="retBtn" type="button">${t('ret')}</button><button class="b" id="apBtn" type="button">${t('approve')}</button>` : ''}
+    ${gsAct && st === 'approved' && isGS() ? `<span class="sv"></span><button class="b b2" id="unBtn" type="button">${t('reopen')}</button>` : ''}
+  </div></div>` : ''}`;
+}
+function qHtml(q, v, ed){
+  const no = q.id.slice(1), val = v == null ? '' : String(v);
+  let inp;
+  if (!ed) inp = q.t === 'n' ? `<div class="ro num">${esc(val || '0')}</div>` : q.t === 'yn' ? `<div class="ro">${val ? t(val) : '—'}</div>` : `<div class="ro">${esc(val) || '—'}</div>`;
+  else if (q.t === 'n') inp = `<input class="num" data-q="${q.id}" inputmode="numeric" autocomplete="off" maxlength="6" value="${esc(val)}" placeholder="0">`;
+  else if (q.t === 'yn') inp = `<div class="yn" data-q="${q.id}"><button type="button" data-yn="yes" class="${val === 'yes' ? 'on' : ''}">${t('yes')}</button><button type="button" data-yn="no" class="${val === 'no' ? 'on' : ''}">${t('no')}</button></div>`;
+  else inp = `<textarea data-q="${q.id}" rows="${Math.min(8, Math.max(2, val.split('\n').length))}" maxlength="3000">${esc(val)}</textarea>`;
+  return `<div class="q"><div class="qt"><b>${no}</b><span>${esc(tq(q))}</span></div>${inp}</div>`;
+}
+
+// المشرف العام
+function gsView(){
+  const tabs = [['dash', t('tDash')], ['year', t('tYear')]].concat(isGS() ? [['set', t('tSet')]] : []);
+  $('#app').innerHTML = `<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
+  ({dash: dashView, year: yearView, set: setView}[V.tab] || dashView)();
+}
+const monthOpts = sel => { const o = []; for (let i = 0; i < 24; i++) { const x = addM(DEFM, 1 - i); o.push(`<option value="${x}"${x === sel ? ' selected' : ''}>${mName(x)}</option>`); } return o.join(''); };
+const counted = r => r && ['submitted', 'approved'].includes(r.st);
+function sumQ(qid, reps){ return reps.reduce((s, r) => s + num((r.a || {})[qid]), 0); }
+function dashView(){
+  const m = V.m, cs = activeC();
+  if (!cs.length) { $('#tv').innerHTML = `<div class="card">${t('noCountry')}</div>`; return; }
+  const reps = cs.map(c => S.R[rid(c, m)]), cnt = {}; reps.forEach(r => cnt[stOf(r)] = (cnt[stOf(r)] || 0) + 1);
+  const ok = reps.filter(counted);
+  const top = NUMQ.map(q => ({q, v: sumQ(q.id, ok)}));
+  const sub = cs.filter(c => counted(S.R[rid(c, m)]));
+  $('#tv').innerHTML = `
+  <div class="card"><label>${t('month')}</label><select id="mSel">${monthOpts(m)}</select>
+    <h3 style="margin-top:14px">${t('statusM')}</h3>
+    <div class="sum">${['approved', 'submitted', 'returned', 'draft', 'none'].filter(s => cnt[s]).map(s => `<span><b>${cnt[s]}</b> <span class="pill st-${s}">${t('st_' + s)}</span></span>`).join('')}</div>
+    <div class="clist">${cs.map(c => { const r = S.R[rid(c, m)]; return `<div class="it" data-open="${c}|${m}"><span class="flag">${cFlag(c)}</span><span class="nm">${esc(cName(c))}</span>${isLate(r, m) ? `<span class="late">${t('late')}</span>` : ''}${pill(r)}</div>`; }).join('')}</div>
+    <p class="mut">${t('due')} ${dueOf(m)}</p></div>
+  <div class="card"><h3>${t('totals')} (${ok.length}/${cs.length})</h3>
+    ${top.some(x => x.v) ? `<div class="kp">${top.filter(x => x.v).map(x => `<div><b>${fmt(x.v)}</b><span>${esc(tq(x.q.k))}</span></div>`).join('')}</div>` : `<p class="mut">${t('noData')}</p>`}</div>
+  ${sub.length > 1 ? `<div class="card"><h3>${t('compare')}</h3><div class="tw">${cmpTable(sub, c => [S.R[rid(c, m)]])}</div></div>` : ''}
+  <div class="card chart"><h3>${t('trend')}</h3>
+    <div class="row"><select id="indSel">${NUMQ.map(q => `<option value="${q.id}"${q.id === V.ind ? ' selected' : ''}>${esc(tq(q.k))}</option>`).join('')}</select>
+    <select id="cSel"><option value="">${t('all')}</option>${cs.map(c => `<option value="${c}"${c === V.c ? ' selected' : ''}>${esc(cName(c))}</option>`).join('')}</select></div>
+    ${trendSvg()}<div class="tip" id="tip"></div></div>`;
+}
+function cmpTable(cs, repsOf, yearly){
+  const val = (q, c) => { const rs = repsOf(c).filter(counted); if (q.agg === 'last' && yearly) { const l = rs.sort((a, b) => a.m.localeCompare(b.m)).pop(); return l ? num(l.a[q.id]) : 0; } return sumQ(q.id, rs); };
+  return `<table><thead><tr><th></th>${cs.map(c => `<th class="n">${cFlag(c)} ${esc(cName(c))}</th>`).join('')}${cs.length > 1 ? `<th class="n">${t('total')}</th>` : ''}</tr></thead><tbody>
+  ${NUMQ.map(q => { const vs = cs.map(c => val(q, c)); return `<tr><td>${esc(tq(q.k))}</td>${vs.map(v => `<td class="n">${fmt(v)}</td>`).join('')}${cs.length > 1 ? `<td class="n"><b>${fmt(vs.reduce((a, b) => a + b, 0))}</b></td>` : ''}</tr>`; }).join('')}
+  </tbody></table>`;
+}
+function trendSvg(){
+  const ms = []; for (let i = 11; i >= 0; i--) ms.push(addM(V.m, -i));
+  const cs = V.c ? [V.c] : activeC();
+  const vals = ms.map(m => sumQ(V.ind, cs.map(c => S.R[rid(c, m)]).filter(counted)));
+  const W = 360, H = 190, pl = 30, pb = 26, pt = 12, mx = Math.max(1, ...vals), step = Math.pow(10, Math.floor(Math.log10(mx))), top = Math.ceil(mx / step) * step;
+  const bw = (W - pl - 10) / ms.length, y = v => pt + (H - pt - pb) * (1 - v / top);
+  const grid = [0, top / 2, top].map(g => `<line x1="${pl}" x2="${W - 6}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${pl - 6}" y="${y(g) + 4}" font-size="11" fill="var(--mut)" text-anchor="end">${fmt(g)}</text>`).join('');
+  const bars = vals.map((v, i) => { const x = pl + i * bw + bw * .2, w = bw * .6, h = Math.max(0, y(0) - y(v)), r = Math.min(4, w / 2, h);
+    const d = h > 0 ? `M${x},${y(0)} v${-(h - r)} q0,${-r} ${r},${-r} h${w - 2 * r} q${r},0 ${r},${r} v${h - r} z` : '';
+    return `<g data-tip="${esc(mName(ms[i]))}: ${fmt(v)}"><rect x="${pl + i * bw}" y="${pt}" width="${bw}" height="${H - pt - pb}" fill="transparent"/>${d ? `<path d="${d}" fill="var(--c1)"/>` : ''}
+      <text x="${x + w / 2}" y="${H - 10}" font-size="11" fill="var(--mut)" text-anchor="middle">${L === 'ar' ? +ms[i].slice(5) : MN[L][+ms[i].slice(5) - 1].slice(0, 3)}</text></g>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('trend'))}" direction="ltr">${grid}${bars}</svg>`;
+}
+function yearView(){
+  const y = V.y, cs = activeC(), ys = [...new Set([DEFM.slice(0, 4), ...Object.values(S.R).map(r => r.m.slice(0, 4))])].sort().reverse();
+  const repsOf = c => Object.values(S.R).filter(r => r.c === c && r.m.startsWith(y));
+  $('#tv').innerHTML = `<div class="card"><div class="row"><div><label>${t('year')}</label><select id="ySel">${ys.map(x => `<option${x === y ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
+    <div style="flex:0 0 auto;align-self:end"><button class="b b2" id="yPr" type="button">${t('print')}</button></div></div>
+    <h3 style="margin-top:14px">${t('annual')} ${y}</h3>
+    <div class="tw"><table><thead><tr><th>${t('country')}</th><th class="n">${t('reportsN')}</th></tr></thead><tbody>
+    ${cs.map(c => `<tr><td>${cFlag(c)} ${esc(cName(c))}</td><td class="n">${repsOf(c).filter(counted).length} / 12</td></tr>`).join('')}</tbody></table></div>
+    <p></p><div class="tw" id="yTbl">${cs.length ? cmpTable(cs, repsOf, true) : ''}</div><p class="mut">${t('aggNote')}</p></div>`;
+}
+function setView(){
+  const cs = Object.keys(S.C).sort((a, b) => cName(a).localeCompare(cName(b), L));
+  const us = Object.entries(S.U).sort((a, b) => (a[1].c || '').localeCompare(b[1].c || ''));
+  const avail = CL.filter(x => !S.C[x[0]]);
+  $('#tv').innerHTML = `
+  <div class="card"><h3>${t('users')}</h3>
+    <div class="clist">${us.map(([e, u]) => `<div class="it" data-ue="${esc(e)}"><span class="nm">${esc(u.name || e)}<br><span class="mut" dir="ltr">${esc(e)}</span></span><span class="mut">${t('r_' + u.role)}${u.c ? ' · ' + cFlag(u.c) : ''}</span></div>`).join('') || `<p class="mut">${t('none')}</p>`}</div>
+    <details style="margin-top:10px" id="uBox"><summary class="b b2" style="display:inline-block">＋ ${t('addUser')}</summary>
+      <label>${t('email')}</label><input id="uE" type="email" dir="ltr" autocomplete="off">
+      <label>${t('name')}</label><input id="uN" maxlength="80">
+      <div class="row"><div><label>${t('role')}</label><select id="uR"><option value="cl">${t('r_cl')}</option><option value="obs">${t('r_obs')}</option>${role() === 'dev' ? `<option value="gs">${t('r_gs')}</option>` : ''}</select></div>
+      <div><label>${t('country')}</label><select id="uC"><option value=""></option>${cs.map(c => `<option value="${c}">${esc(cName(c))}</option>`).join('')}</select></div></div>
+      <p></p><div class="row"><button class="b" id="uSave" type="button">${t('save')}</button><button class="b b3" id="uDel" type="button" hidden>${t('del')}</button></div>
+    </details></div>
+  <div class="card"><h3>${t('countries')}</h3>
+    <div class="clist">${cs.map(c => `<div class="it" data-ct="${c}"><span class="flag">${cFlag(c)}</span><span class="nm">${esc(cName(c))}</span><span class="pill ${S.C[c].on !== false ? 'st-approved' : 'st-none'}">${S.C[c].on !== false ? t('active') : t('stopped')}</span></div>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><select id="cAdd">${avail.map(x => `<option value="${x[0]}">${x[1]} ${esc(cName(x[0]))}</option>`).join('')}</select><button class="b" style="flex:0 0 auto" id="cAddBtn" type="button">＋ ${t('addCountry')}</button></div></div>
+  <div class="card"><label>${t('dueDay')}</label><div class="row"><input id="dueIn" inputmode="numeric" value="${S.set.due || 5}" maxlength="2" style="max-width:90px"><button class="b b2" style="flex:0 0 auto" id="dueSave" type="button">${t('save')}</button></div></div>`;
+}
+
+// --- الطباعة ---
+function printReport(c, m){
+  const r = S.R[rid(c, m)] || {}, a = r.a || {};
+  $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}"><h1>${t('report')} — ${esc(cName(c))}</h1><p style="text-align:center">${mName(m)} · ${t('st_' + stOf(r))} · ${t('org')}</p>
+  ${SECS.map((s, si) => `<h3>${si + 1}. ${esc(tq(s))}</h3>${QS.filter(q => q.s === si).map(q => `<div class="pq"><b>${q.id.slice(1)}. ${esc(tq(q))}</b><div>${q.t === 'yn' ? (a[q.id] ? t(a[q.id]) : '—') : esc(a[q.id] == null || a[q.id] === '' ? (q.t === 'n' ? '0' : '—') : a[q.id])}</div></div>`).join('')}`).join('')}
+  <p style="margin-top:20px">${t('by')}: ${esc(r.byName || '')} &nbsp;&nbsp;&nbsp; ${t('sign')}: ..................</p></div>`;
+  window.print();
+}
+function printYear(){
+  $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}"><h1>${t('annual')} ${V.y}</h1><p style="text-align:center">${t('org')}</p>${$('#yTbl').innerHTML}<p>${t('aggNote')}</p></div>`;
+  window.print();
+}
+
+// --- الحفظ التلقائي للتقرير ---
+let svT = null, DRAFT = null;
+function queueSave(){
+  const {c, m} = V.open, id = rid(c, m), r = S.R[id] || {};
+  DRAFT = DRAFT || Object.assign({}, r.a || {});
+  document.querySelectorAll('#form [data-q]').forEach(el => { if (el.classList.contains('yn')) return; DRAFT[el.dataset.q] = el.value.trim(); });
+  updProg();
+  $('#sv') && ($('#sv').textContent = t('saving'));
+  clearTimeout(svT); svT = setTimeout(flush, 700);
+}
+function flush(extra){
+  clearTimeout(svT); if (!V.open) return Promise.resolve();
+  const {c, m} = V.open, id = rid(c, m), r = S.R[id];
+  const o = Object.assign({c, m, y: m.slice(0, 4), a: DRAFT || (r && r.a) || {}, at: new Date().toISOString(), by: S.me, byName: (S.u && S.u.name) || S.me}, r ? {} : {st: 'draft'}, extra || {});
+  if (r && r.st && !extra) o.st = r.st;
+  if (TEST || !S.R[id]) S.R[id] = Object.assign({}, r, o); else Object.assign(S.R[id], o);
+  return write(DB.set('rw_reports', id, o, true));
+}
+function updProg(){
+  const a = DRAFT || {}, n = QS.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
+  if ($('#pg')) { $('#pg').style.width = Math.round(n / QS.length * 100) + '%'; $('#pgT').textContent = `${t('answered')} ${n} ${t('of')} ${QS.length} · ${t('autosave')}`; }
+  document.querySelectorAll('#form details.sec').forEach((d, si) => { const qs = QS.filter(q => q.s === si); d.querySelector('.cnt').textContent = `${qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length}/${qs.length}`; });
+}
+document.addEventListener('input', ev => {
+  const el = ev.target;
+  if (el.matches('#form input.num')) { const v = latin(el.value).replace(/\D/g, ''); if (v !== el.value) el.value = v; }
+  if (el.closest('#form [data-q]')) queueSave();
+});
+
+// --- النقرات ---
+document.addEventListener('click', async ev => {
+  const g = s => ev.target.closest(s);
+  if (g('#langBtn')) { L = LANGS[(LANGS.indexOf(L) + 1) % 3]; localStorage.setItem('rw_lang', L); return render(); }
+  if (g('#outBtn')) { if (confirm(t('out') + (L === 'ar' ? '؟' : ' ?'))) { TEST ? location.reload() : firebase.auth().signOut(); } return; }
+  if (g('#loginBtn')) { const au = firebase.auth(), p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt: 'select_account'});
+    au.signInWithPopup(p).catch(x => { if (/popup/.test(x.code || '')) au.signInWithRedirect(p); else $('#loginErr').textContent = x.code || ''; }); return; }
+  const op = g('[data-open]'); if (op) { const [c, m] = op.dataset.open.split('|'); V.open = {c, m}; DRAFT = null; render(); scrollTo(0, 0); return; }
+  if (g('#backBtn')) { if (DRAFT) await flush(); V.open = null; DRAFT = null; render(); scrollTo(0, 0); return; }
+  if (g('#prBtn')) { if (DRAFT) flush(); return printReport(V.open.c, V.open.m); }
+  const yn = g('#form [data-yn]'); if (yn) { const box = yn.parentElement; box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === yn)); DRAFT = DRAFT || Object.assign({}, (S.R[rid(V.open.c, V.open.m)] || {}).a || {}); DRAFT[box.dataset.q] = yn.dataset.yn; queueSave(); return; }
+  if (g('#subBtn')) {
+    queueSave(); const a = DRAFT || {};
+    if (NUMQ.some(q => String(a[q.id] || '').trim() === '') && !confirm(t('emptyQ'))) return;
+    if (!confirm(t('submitQ'))) return;
+    NUMQ.forEach(q => { if (String(a[q.id] || '').trim() === '') a[q.id] = '0'; }); DRAFT = a;
+    await flush({st: 'submitted', sub: new Date().toISOString(), subBy: S.me, note: ''}).catch(() => {});
+    toast(t('submitted')); V.open = null; DRAFT = null; render(); scrollTo(0, 0); return;
+  }
+  if (g('#apBtn') || g('#retBtn') || g('#unBtn')) {
+    const {c, m} = V.open, id = rid(c, m); let o;
+    if (g('#apBtn')) o = {st: 'approved', rev: new Date().toISOString(), revBy: S.me, note: ''};
+    else if (g('#unBtn')) o = {st: 'submitted'};
+    else { const n = prompt(t('retQ')); if (!n || !n.trim()) return; o = {st: 'returned', rev: new Date().toISOString(), revBy: S.me, note: n.trim().slice(0, 1000)}; }
+    if (DRAFT) { o.a = DRAFT; }
+    write(DB.set('rw_reports', id, o, true)); Object.assign(S.R[id], o); DRAFT = null;
+    if (!g('#unBtn')) V.open = null; render(); scrollTo(0, 0); return;
+  }
+  const tb = g('[data-tab]'); if (tb) { V.tab = tb.dataset.tab; return render(); }
+  if (g('#yPr')) return printYear();
+  // الإدارة
+  const ue = g('[data-ue]'); if (ue) { const e = ue.dataset.ue, u = S.U[e], box = $('#uBox'); box.open = true; $('#uE').value = e; $('#uE').readOnly = true; $('#uN').value = u.name || ''; $('#uR').value = u.role; $('#uC').value = u.c || ''; $('#uDel').hidden = u.role === 'gs' && role() !== 'dev'; box.scrollIntoView({block: 'center'}); return; }
+  if (g('#uSave')) {
+    const e = $('#uE').value.trim().toLowerCase(), o = {name: $('#uN').value.trim().slice(0, 80), role: $('#uR').value, c: $('#uC').value};
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return toast(t('badEmail'));
+    if (o.role === 'cl' && !o.c) return toast(t('needC'));
+    if (o.role !== 'cl') o.c = o.c || '';
+    o.at = new Date().toISOString(); o.by = S.me;
+    write(DB.set('rw_users', e, o)); toast(t('saved')); V.tab = 'set'; return render();
+  }
+  if (g('#uDel')) { const e = $('#uE').value.trim().toLowerCase(); if (confirm(t('delQ'))) { write(DB.del('rw_users', e)); render(); } return; }
+  if (g('#cAddBtn')) { const c = $('#cAdd').value; if (c) write(DB.set('rw_countries', c, {on: true, at: new Date().toISOString()})); return; }
+  const ct = g('[data-ct]'); if (ct) { const c = ct.dataset.ct; write(DB.set('rw_countries', c, {on: S.C[c].on === false}, true)); return; }
+  if (g('#dueSave')) { const d = Math.min(28, Math.max(1, num($('#dueIn').value) || 5)); write(DB.set('rw_settings', 'main', {due: d}, true)); toast(t('saved')); return; }
+});
+document.addEventListener('change', ev => {
+  const el = ev.target;
+  if (el.id === 'mSel') { V.m = el.value; render(); }
+  else if (el.id === 'ySel') { V.y = el.value; render(); }
+  else if (el.id === 'indSel') { V.ind = el.value; render(); }
+  else if (el.id === 'cSel') { V.c = el.value; render(); }
+});
+// تلميح الأعمدة
+document.addEventListener('pointerover', ev => { const g = ev.target.closest('[data-tip]'); if (g && $('#tip')) $('#tip').textContent = g.dataset.tip; });
+document.addEventListener('click', ev => { const g = ev.target.closest('[data-tip]'); if (g && $('#tip')) $('#tip').textContent = g.dataset.tip; });
+addEventListener('pagehide', () => { if (DRAFT) flush(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && DRAFT) flush(); });
+
+// --- التشغيل ---
+function setUser(email){
+  S.me = email;
+  if (!email) { S.u = null; unsub.forEach(f => f()); unsub = []; return render(); }
+  if (TEST) { S.u = TESTDB.rw_users[email] || null; listen(); return; }
+  fs.collection('rw_users').doc(email).onSnapshot(d => { const was = JSON.stringify(S.u); S.u = d.exists ? d.data() : null; if (JSON.stringify(S.u) !== was || !unsub.length) listen(); render(); },
+    () => { S.u = null; render(); });
+}
+if (TEST) {
+  window.TESTDB = TESTDB;
+  const who = {dev: OWNER, gs: 'gs@test.ng', cl: 'cl@test.ng', obs: 'obs@test.org', none: 'x@test.org'}[TEST] || OWNER;
+  Object.assign(TESTDB.rw_users, {'gs@test.ng': {name: 'المشرف العام', role: 'gs', c: 'NG'}, 'cl@test.ng': {name: 'Abdullahi Musa', role: 'cl', c: 'NG'}, 'cl2@test.ml': {name: 'Oumar', role: 'cl', c: 'ML'}, 'obs@test.org': {name: 'مطلع', role: 'obs', c: ''}});
+  Object.assign(TESTDB.rw_countries, {NG: {on: true}, ML: {on: true}, NE: {on: true}});
+  window.__S = S; window.__V = V; window.__setUser = setUser; setUser(who);
+} else {
+  firebase.initializeApp(window.FIREBASE_CONFIG);
+  fs = firebase.firestore();
+  fs.enablePersistence({synchronizeTabs: true}).catch(() => {});
+  firebase.auth().getRedirectResult().catch(x => { const e = $('#loginErr'); if (e) e.textContent = x.code || ''; });
+  firebase.auth().onAuthStateChanged(u => setUser(u ? String(u.email || '').toLowerCase() : null));
+}
+render();
+if ('serviceWorker' in navigator && !TEST) navigator.serviceWorker.register('sw.js').then(reg => {
+  reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if (w.state === 'activated' && navigator.serviceWorker.controller && !DRAFT) location.reload(); }); });
+}).catch(() => {});
+</script>
+</body>
+</html>

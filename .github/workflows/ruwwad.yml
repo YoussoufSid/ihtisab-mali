@@ -20,4 +20,5 @@ jobs:
           printf '{"hosting":{"site":"%s","public":".","ignore":["firebase.json"],"headers":[{"source":"**","headers":[{"key":"Cache-Control","value":"no-cache"}]}]}}' "$SITE" > firebase.json
           npx -y firebase-tools@13 hosting:sites:get "$SITE" --project ihtisab-mali --non-interactive || npx -y firebase-tools@13 hosting:sites:create "$SITE" --project ihtisab-mali --non-interactive
           npx -y firebase-tools@13 deploy --only hosting --project ihtisab-mali --non-interactive
+          cd ../.github/ruwwad && npm i --silent --no-save google-auth-library@9 && node authdomain.js "$SITE.web.app"
           rm -f "$RUNNER_TEMP/sa.json"
