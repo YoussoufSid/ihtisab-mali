@@ -212,6 +212,7 @@ const TX = {
   none: ['لا شيء', 'None', 'Aucun'],
   ofCountries: ['دولة', 'countries', 'pays'],
   reportOf: ['تقرير', 'Report —', 'Rapport —'],
+  writeAr: ['✍️ اكتب بالعربية، والأرقام باللاتينية (0-9).', '✍️ Please write in Arabic, with Latin digits (0-9).', '✍️ Écrivez en arabe, avec des chiffres latins (0-9).'],
   notStarted: ['لم يبدأ هذا التقرير بعد.', 'This report has not been started yet.', "Ce rapport n'est pas encore commencé."],
   delPlanQ: ['حذف هذا الموعد من الخطة؟', 'Delete this plan item?', 'Supprimer cet élément du plan ?'],
   editAct: ['تعديل النشاط', 'Edit activity', "Modifier l'activité"],
@@ -437,6 +438,7 @@ function reportView(c, m){
     ${st === 'approved' ? `<p></p><div class="ok">${t('approvedMsg')}</div>` : st === 'submitted' && !isGS() ? `<p></p><div class="ok">${t('waitMsg')}</div>` : ''}
     ${r && r.byName ? `<div class="mut">${t('by')}: ${esc(r.byName)}</div>` : ''}${r && r.src === 'ihtisab-mali' ? `<div class="mut">${t('fromMali')}</div>` : ''}
  ${canEdit ? `<p></p><button class="b b2 w" id="fillBtn" type="button">${t('fill')}</button>` : ''}
+    ${canEdit ? `<p class="mut" style="margin:10px 0 0">${t('writeAr')}</p>` : ''}
     <div class="prog"><i id="pg" style="width:${Math.round(n / QS.length * 100)}%"></i></div><div class="mut" id="pgT">${t('answered')} ${n} ${t('of')} ${QS.length}${canEdit ? ' · ' + t('autosave') : ''}</div>
   </div>
   ${gsCountryBox(c, m)}
@@ -453,7 +455,7 @@ function qHtml(q, v, ed){
   if (!ed) inp = q.t === 'n' ? `<div class="ro num">${esc(val || '0')}</div>` : q.t === 'yn' ? `<div class="ro">${val ? t(val) : '—'}</div>` : `<div class="ro">${esc(val) || '—'}</div>`;
   else if (q.t === 'n') inp = `<input class="num" data-q="${q.id}" inputmode="numeric" autocomplete="off" maxlength="6" value="${esc(val)}" placeholder="0">`;
   else if (q.t === 'yn') inp = `<div class="yn" data-q="${q.id}"><button type="button" data-yn="yes" class="${val === 'yes' ? 'on' : ''}">${t('yes')}</button><button type="button" data-yn="no" class="${val === 'no' ? 'on' : ''}">${t('no')}</button></div>`;
-  else inp = `<textarea data-q="${q.id}" rows="${Math.min(8, Math.max(2, val.split('\n').length))}" maxlength="3000">${esc(val)}</textarea>`;
+  else inp = `<textarea dir="auto" data-q="${q.id}" rows="${Math.min(8, Math.max(2, val.split('\n').length))}" maxlength="3000">${esc(val)}</textarea>`;
   return `<div class="q"><div class="qt"><b>${no}</b><span>${esc(tq(q))}</span></div>${inp}</div>`;
 }
 
@@ -525,7 +527,7 @@ function setView(){
     <div class="clist">${us.map(([e, u]) => `<div class="it" data-ue="${esc(e)}"><span class="nm">${esc(u.name || e)}<br><span class="mut" dir="ltr">${esc(e)}</span></span><span class="mut">${t('r_' + u.role)}${u.c ? ' · ' + cFlag(u.c) : ''}</span></div>`).join('') || `<p class="mut">${t('none')}</p>`}</div>
     <details style="margin-top:10px" id="uBox"><summary class="b b2" style="display:inline-block">＋ ${t('addUser')}</summary>
       <label>${t('email')}</label><input id="uE" type="email" dir="ltr" autocomplete="off">
-      <label>${t('name')}</label><input id="uN" maxlength="80">
+      <label>${t('name')}</label><input dir="auto" id="uN" maxlength="80">
       <div class="row"><div><label>${t('role')}</label><select id="uR"><option value="cl">${t('r_cl')}</option><option value="obs">${t('r_obs')}</option>${role() === 'dev' ? `<option value="gs">${t('r_gs')}</option>` : ''}</select></div>
       <div><label>${t('country')}</label><select id="uC"><option value=""></option>${cs.map(c => `<option value="${c}">${esc(cName(c))}</option>`).join('')}</select></div></div>
       <p></p><div class="row"><button class="b" id="uSave" type="button">${t('save')}</button><button class="b b3" id="uDel" type="button" hidden>${t('del')}</button></div>
@@ -561,13 +563,13 @@ function volView(){
 }
 function actView(){
   const a = V.act, m = (a.d || today()).slice(0, 7), plan = ((S.P[rid(myC(), m)] || {}).items || []);
-  $('#app').innerHTML = `<div class="card" id="actForm"><h2>${a.id ? t('editAct') : t('addAct')}</h2>
+  $('#app').innerHTML = `<div class="card" id="actForm"><h2>${a.id ? t('editAct') : t('addAct')}</h2><p class="mut" style="margin:-6px 0 4px">${t('writeAr')}</p>
     ${plan.length ? `<label>${t('aPlanLink')}</label><select id="aPid"><option value="">${t('aNone')}</option>${plan.map(p => `<option value="${p.id}"${p.id === a.pid ? ' selected' : ''}>${esc(p.d)} — ${esc(aName(p.k))}${p.t ? ': ' + esc(p.t) : ''}</option>`).join('')}</select>` : ''}
     <label>${t('aType')}</label><select id="aK">${ATY.map(x => `<option value="${x[0]}"${x[0] === a.k ? ' selected' : ''}>${esc(aName(x[0]))}</option>`).join('')}</select>
     <div class="row"><div><label>${t('aDate')}</label><input id="aD" type="date" value="${esc(a.d || today())}" max="${today()}" dir="ltr"></div><div style="flex:0 0 110px"><label>${t('aN')}</label><input id="aN" inputmode="numeric" value="${esc(a.n || 1)}" maxlength="5" style="text-align:center;direction:ltr"></div></div>
-    <label>${t('aTitle')}</label><input id="aT" maxlength="200" value="${esc(a.t || '')}">
-    <label>${t('aPlace')}</label><input id="aP" maxlength="120" value="${esc(a.p || '')}">
-    <label>${t('aNote')}</label><textarea id="aNo" maxlength="1000" rows="2">${esc(a.note || '')}</textarea>
+    <label>${t('aTitle')}</label><input dir="auto" id="aT" maxlength="200" value="${esc(a.t || '')}">
+    <label>${t('aPlace')}</label><input dir="auto" id="aP" maxlength="120" value="${esc(a.p || '')}">
+    <label>${t('aNote')}</label><textarea dir="auto" id="aNo" maxlength="1000" rows="2">${esc(a.note || '')}</textarea>
     <p></p><div class="row"><button class="b b2" id="aCancel" type="button">${t('cancel')}</button><button class="b" id="aSave" type="button">${t('save')}</button></div></div>`;
 }
 function planHtml(){
@@ -580,7 +582,7 @@ function planHtml(){
       <span class="pill ${pc[st(p)]}">${t('p_' + st(p))}</span>${st(p) !== 'done' ? `<button class="b" style="flex:0 0 auto;padding:7px 10px" data-pdo="${p.id}" type="button">${t('doIt')}</button>` : ''}<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-pdel="${p.id}" type="button" aria-label="${t('del')}">×</button></div>`).join('')}</div>` : `<p class="mut">${t('planEmpty')}</p>`}
     ${V.pAdd ? `<div id="planForm" style="margin-top:12px"><label>${t('aType')}</label><select id="pK">${ATY.map(x => `<option value="${x[0]}">${esc(aName(x[0]))}</option>`).join('')}</select>
       <div class="row"><div><label>${t('aDate')}</label><input id="pD" type="date" dir="ltr" value="${m === THISM ? today() : m + '-01'}" min="${m}-01" max="${m}-31"></div></div>
-      <label>${t('aTitle')}</label><input id="pT" maxlength="200"><p></p><div class="row"><button class="b b2" id="pCancel" type="button">${t('cancel')}</button><button class="b" id="pSave" type="button">${t('save')}</button></div></div>`
+      <label>${t('aTitle')}</label><input dir="auto" id="pT" maxlength="200"><p></p><div class="row"><button class="b b2" id="pCancel" type="button">${t('cancel')}</button><button class="b" id="pSave" type="button">${t('save')}</button></div></div>`
       : `<p></p><button class="b b2 w" id="pAddBtn" type="button">${t('planAdd')}</button>`}</div>`;
 }
 function volsHtml(){
@@ -588,8 +590,8 @@ function volsHtml(){
   const f = e != null ? (L2[e] || {}) : null;
   return `<div class="card"><h3>${t('volN')}: ${L2.length}</h3>
     <div class="clist">${L2.map((v, i) => `<div class="it" data-vi="${i}"><span class="nm">${esc(v.n)}<br><span class="mut">${esc(v.city || '')}${v.ph ? ' · <span dir="ltr">' + esc(v.ph) + '</span>' : ''}</span></span>${v.e ? `<span class="pill st-submitted">${t('canLog')}</span>` : ''}</div>`).join('')}</div>
-    ${f ? `<div id="volForm" style="margin-top:12px"><label>${t('name')}</label><input id="vN" maxlength="80" value="${esc(f.n || '')}">
-      <div class="row"><div><label>${t('phone')}</label><input id="vPh" maxlength="30" dir="ltr" inputmode="tel" value="${esc(f.ph || '')}"></div><div><label>${t('city')}</label><input id="vC" maxlength="60" value="${esc(f.city || '')}"></div></div>
+    ${f ? `<div id="volForm" style="margin-top:12px"><label>${t('name')}</label><input dir="auto" id="vN" maxlength="80" value="${esc(f.n || '')}">
+      <div class="row"><div><label>${t('phone')}</label><input id="vPh" maxlength="30" dir="ltr" inputmode="tel" value="${esc(f.ph || '')}"></div><div><label>${t('city')}</label><input dir="auto" id="vC" maxlength="60" value="${esc(f.city || '')}"></div></div>
       <label>${t('volEmail')}</label><input id="vE" type="email" dir="ltr" maxlength="120" value="${esc(f.e || '')}"${f.e ? ' readonly' : ''}>
       <p></p><div class="row"><button class="b b2" id="vCancel" type="button">${t('cancel')}</button>${e < L2.length ? `<button class="b b3" id="vDel" type="button">${t('del')}</button>` : ''}<button class="b" id="vSave" type="button">${t('save')}</button></div></div>`
       : `<p></p><button class="b b2 w" id="vAddBtn" type="button">${t('volAdd')}</button>`}</div>`;
@@ -659,6 +661,9 @@ function updProg(){
 }
 document.addEventListener('input', ev => {
   const el = ev.target;
+  if ((el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|tel|)$/.test(el.type))) && /[٠-٩۰-۹]/.test(el.value)) {
+    const pos = el.selectionStart; el.value = latin(el.value); try { el.setSelectionRange(pos, pos); } catch(e) {}
+  }
   if (el.matches('#form input.num')) { const v = latin(el.value).replace(/\D/g, ''); if (v !== el.value) el.value = v; }
   if (el.closest('#form [data-q]')) queueSave();
 });
