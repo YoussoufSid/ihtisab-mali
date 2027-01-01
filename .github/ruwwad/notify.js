@@ -27,6 +27,10 @@ const MSG = {
   sub: (l, c, m) => ({ar: ['تقرير بانتظار اعتمادك', `${cName(c, l)} — ${mName(m, l)}`], en: ['Report awaiting your approval', `${cName(c, l)} — ${mName(m, l)}`], fr: ['Rapport à approuver', `${cName(c, l)} — ${mName(m, l)}`]}[l]),
   actp: (l, n, who) => ({ar: ['نشاط بانتظار اعتمادك', n > 1 ? `${n} أنشطة جديدة من المتطوعين` : `نشاط جديد من ${who}`], en: ['Activity awaiting approval', n > 1 ? `${n} new activities from volunteers` : `New activity from ${who}`], fr: ['Activité à approuver', n > 1 ? `${n} nouvelles activités des bénévoles` : `Nouvelle activité de ${who}`]}[l]),
   apa: (l, n) => ({ar: ['اعتُمد نشاطك ✓', n > 1 ? `اعتمد الرائد ${n} من أنشطتك. جزاك الله خيراً.` : 'اعتمد الرائد نشاطك. جزاك الله خيراً.'], en: ['Activity approved ✓', n > 1 ? `The pioneer approved ${n} of your activities. May Allah reward you.` : 'The pioneer approved your activity. May Allah reward you.'], fr: ['Activité approuvée ✓', n > 1 ? `Le pionnier a approuvé ${n} de vos activités. Qu'Allah vous récompense.` : "Le pionnier a approuvé votre activité. Qu'Allah vous récompense."]}[l]),
+  fund: (l, amt) => ({ar: ['قسط مالي في الطريق إليك', `أرسلت المؤسسة ${amt}. أكّد استلامه في «المالية» حين يصلك.`], en: ['Installment on its way', `The foundation sent ${amt}. Confirm receipt in “Finance” when it arrives.`], fr: ['Versement en route', `La fondation a envoyé ${amt}. Confirmez la réception dans « Finances ».`]}[l]),
+  fq: (l, q) => ({ar: ['استفسار عن مصروف', q], en: ['Query about an expense', q], fr: ['Question sur une dépense', q]}[l]),
+  fqa: (l, c, a) => ({ar: [`رد على استفسار مالي — ${cName(c, l)}`, a], en: [`Reply to a finance query — ${cName(c, l)}`, a], fr: [`Réponse à une question financière — ${cName(c, l)}`, a]}[l]),
+  bud: (l, c, p) => ({ar: [`الميزانية: ${cName(c, l)}`, `صُرف ${p}% من ميزانية السنة.`], en: [`Budget: ${cName(c, l)}`, `${p}% of the year’s budget has been spent.`], fr: [`Budget : ${cName(c, l)}`, `${p}% du budget annuel dépensé.`]}[l]),
   lateGS: (l, m, cs) => ({ar: ['دول لم ترفع تقريرها', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join('، ')}`], en: ['Countries without a report', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join(', ')}`], fr: ['Pays sans rapport', `${mName(m, l)} : ${cs.map(c => cName(c, l)).join(', ')}`]}[l])
 };
 
@@ -71,6 +75,17 @@ const MSG = {
   // 5) أنشطة المتطوعين الجديدة → رائد الدولة
   C.forEach(c => { const l = AP.filter(a => a.c === c && !sent.has(`actp_${a.id}`)); if (!l.length) return;
     l.forEach(a => marks.add(`actp_${a.id}`)); cls(c).forEach(u => out.push({to: u, fn: lg => MSG.actp(lg, l.length, l[0].byName || '')})); });
+
+  // 7) المالية: قسط أُرسل → الرائد، استفسار → الرائد، رد → المشرف، بلوغ 80% و100% من الميزانية → المشرف
+  const [FS, FDS] = await Promise.all([db.collection('rw_fin').where('m', '>=', addM(today.slice(0, 7), -13)).get(), db.collection('rw_fund').get()]);
+  FDS.forEach(d => { const x = d.data(); if (!(+x.ramt > 0) && x.d >= addM(today.slice(0, 7), -2)) cls(x.c).forEach(u => push(u, `fund_${d.id}_${u}`, l => MSG.fund(l, `${Number(x.amt).toLocaleString('en-US')} ${x.cur}`))); });
+  const yr = today.slice(0, 4), spentY = {};
+  FS.forEach(d => { const x = d.data(); if (x.del) return;
+    if (x.q && !x.qa && x.qat) cls(x.c).forEach(u => push(u, `fq_${d.id}_${x.qat}_${u}`, l => MSG.fq(l, String(x.q).slice(0, 140))));
+    if (x.q && x.qa && x.qaat) gss.forEach(g => push(g, `fqa_${d.id}_${x.qaat}_${g}`, l => MSG.fqa(l, x.c, String(x.qa).slice(0, 140))));
+    if (x.m.startsWith(yr)) spentY[x.c] = (spentY[x.c] || 0) + (+x.usd || 0); });
+  Object.entries(spentY).forEach(([c, v]) => { const b = +((CD[c] && CD[c].bud) || {})[yr] || 0; if (!b) return; const p = Math.round(v / b * 100);
+    [80, 100].forEach(th => { if (p >= th) gss.forEach(g => push(g, `bud${th}_${c}_${yr}_${g}`, l => MSG.bud(l, c, p))); }); });
 
   // 6) نشاط المتطوع اعتُمد → المتطوع
   const byVol = {};

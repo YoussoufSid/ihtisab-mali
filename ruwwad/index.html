@@ -242,6 +242,18 @@ const TX = {
   wel_cl: ['أهلاً بك رائداً لدولتك. سجّل أنشطتك وأنشطة متطوعيك في «الأنشطة» طوال الشهر، وضع مواعيدك في «الخطة». في آخر الشهر افتح «التقرير» واضغط «املأ الأرقام من الأنشطة»، ثم راجعه وارفعه قبل الموعد.', 'Welcome, country pioneer. Record your and your volunteers’ activities in “Activities” during the month, and set your dates in “Plan”. At month end open “Report”, tap “Fill numbers from activities”, review and submit before the deadline.', 'Bienvenue, pionnier. Enregistrez les activités dans « Activités » pendant le mois et vos dates dans « Plan ». En fin de mois, ouvrez « Rapport », touchez « Remplir depuis les activités », vérifiez et envoyez avant la date limite.'],
   wel_vol: ['أهلاً بك متطوعاً. سجّل كل نشاط تقوم به بزر «＋ سجّل نشاطاً»، ويعتمده رائد دولتك.', 'Welcome, volunteer. Record each activity with “＋ Record an activity”; your country pioneer approves it.', 'Bienvenue, bénévole. Enregistrez chaque activité avec « ＋ Enregistrer une activité » ; le pionnier l’approuve.'],
   wel_gs: ['أهلاً بك مشرفاً عاماً. «اللوحة» تعرض حالة تقارير الدول كل شهر، فافتح التقرير المرفوع واعتمده أو أعده بملاحظة. «السنوي» للتقرير الموحد، و«الإدارة» للدول والمستخدمين وإعدادات كل دولة.', 'Welcome, general supervisor. “Dashboard” shows each country’s report status; open a submitted report to approve or return it. “Annual” holds the unified report, and “Admin” the countries, users and country settings.', 'Bienvenue, superviseur. « Tableau » montre l’état des rapports ; ouvrez un rapport envoyé pour l’approuver ou le renvoyer. « Annuel » : rapport unifié ; « Gestion » : pays, utilisateurs et paramètres.'],
+  sent: ['المرسل', 'Sent', 'Envoyé'], pendConf: ['بانتظار تأكيد الاستلام', 'Awaiting receipt confirmation', 'En attente de confirmation'],
+  confirmRec: ['تأكيد الاستلام', 'Confirm receipt', 'Confirmer la réception'], recAmt: ['المبلغ الذي وصل فعلاً', 'Amount actually received', 'Montant réellement reçu'],
+  arrived: ['وصل', 'Received', 'Reçu'], effRate: ['السعر الفعلي', 'Actual rate', 'Taux réel'],
+  openBal: ['رصيد أول السنة', 'Opening balance', 'Solde d’ouverture'], openBalL: ['رصيد أول السنة بعملة الدولة (فارغ = ما بقي من السنة السابقة)', 'Opening balance in local currency (empty = carried from previous year)', 'Solde d’ouverture en devise locale (vide = report de l’année précédente)'],
+  catBud: ['ميزانيات البنود لسنة', 'Category budgets for', 'Budgets par rubrique pour'],
+  ask: ['استفسار', 'Query', 'Question'], askQ: ['سؤالك للرائد عن هذا المصروف:', 'Your question to the pioneer about this expense:', 'Votre question au pionnier :'],
+  reply: ['رد', 'Reply', 'Répondre'], replyQ: ['ردك على استفسار المشرف:', 'Your reply to the supervisor’s query:', 'Votre réponse :'],
+  qOpen: ['❓ استفسار بانتظار الرد', '❓ Query awaiting reply', '❓ Question en attente'], qDone: ['تم الرد', 'Answered', 'Répondu'],
+  deleted: ['محذوف', 'Deleted', 'Supprimé'], deletedL: ['المصروفات المحذوفة', 'Deleted expenses', 'Dépenses supprimées'], logL: ['سجل التعديل', 'Edit history', 'Historique'],
+  l_c: ['سُجّل', 'Created', 'Créé'], l_e: ['عُدّل', 'Edited', 'Modifié'], l_d: ['حُذف', 'Deleted', 'Supprimé'],
+  stmt: ['🖨 كشف مالي', '🖨 Financial statement', '🖨 Relevé financier'], stmtT: ['الكشف المالي', 'Financial statement', 'Relevé financier'],
+  seeFin: ['يرى المالية', 'Can see finance', 'Voit les finances'], approx: ['تقريبي: يعتمد على سؤال الحضور ويشمل كل المصروفات.', 'Approximate: based on the attendance question and all expenses.', 'Approximatif : fondé sur la question de participation et toutes les dépenses.'],
   tFin: ['المالية', 'Finance', 'Finances'],
   budget: ['الميزانية المعتمدة', 'Approved budget', 'Budget approuvé'], received: ['المستلم', 'Received', 'Reçu'], spent: ['المصروف', 'Spent', 'Dépensé'], balance: ['الرصيد', 'Balance', 'Solde'],
   remain: ['المتبقي من الميزانية', 'Budget remaining', 'Reste du budget'], ofBudget: ['من الميزانية', 'of budget', 'du budget'],
@@ -252,7 +264,7 @@ const TX = {
   byCat: ['حسب البند', 'By category', 'Par rubrique'], expM: ['مصروفات الشهر', 'Expenses this month', 'Dépenses du mois'],
   funds: ['الأقساط المستلمة', 'Installments received', 'Versements reçus'], addFund: ['＋ تسجيل قسط مرسل', '＋ Record an installment sent', '＋ Enregistrer un versement'],
   noFund: ['لا أقساط بعد.', 'No installments yet.', 'Aucun versement.'], note2: ['ملاحظة', 'Note', 'Note'],
-  locked: ['تقرير هذا الشهر مرفوع، فلا تُعدَّل مصروفاته إلا إذا أُعيد.', 'This month’s report is submitted, so its expenses are locked unless it is returned.', 'Le rapport du mois est envoyé : dépenses verrouillées sauf renvoi.'],
+  locked: ['هذا الشهر مقفل: رُفع تقريره أو مضى وقته، فلا تُسجَّل فيه مصروفات ولا تُعدَّل إلا إذا أُعيد التقرير.', 'This month is locked: its report was submitted or its time has passed. Expenses cannot be added or edited unless the report is returned.', 'Mois verrouillé : rapport envoyé ou délai passé. Aucune dépense ne peut être ajoutée ou modifiée sauf renvoi du rapport.'],
   costAct: ['كلفة النشاط', 'Cost per activity', 'Coût par activité'], costBen: ['كلفة المستفيد', 'Cost per beneficiary', 'Coût par bénéficiaire'],
   finYear: ['المالية السنوية', 'Annual finance', 'Finances annuelles'], finRep: ['التقرير المالي', 'Financial report', 'Rapport financier'],
   cCur: ['عملة الدولة', 'Country currency', 'Devise du pays'], cBud: ['الميزانية المعتمدة للسنة بالدولار', 'Approved budget for the year (USD)', 'Budget annuel approuvé (USD)'],
@@ -360,7 +372,7 @@ const CATS0 = ['نقل ومواصلات', 'طباعة ومنشورات', 'ضيا
 
 // --- الحالة ---
 const S = {me: null, u: null, C: {}, R: {}, U: {}, A: {}, P: {}, VL: [], F: {}, FD: {}, fx: {}, set: {due: 5}};
-let V = {fy: THISM.slice(0, 4), exp: null, fund: false, fc: '', cEdit: null, tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
+let V = {frc: null, fy: THISM.slice(0, 4), exp: null, fund: false, fc: '', cEdit: null, tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
 const role = () => S.me === OWNER ? 'dev' : (S.u && S.u.role) || '';
 const isGS = () => ['dev', 'gs'].includes(role());
 const seesAll = () => ['dev', 'gs', 'obs'].includes(role());
@@ -404,7 +416,8 @@ function listen(){
   unsub.push(fs.collection('rw_settings').doc('main').onSnapshot(d => { S.set = Object.assign({due: 5}, d.data() || {}); onData(); }, () => {}));
   if (seesAll()) snap(fs.collection('rw_reports'), 'R');
   else if (S.u && S.u.c) snap(fs.collection('rw_reports').where('c', '==', S.u.c), 'R');
-  if (isGS()) { snap(fs.collection('rw_users'), 'U'); snap(fs.collection('rw_fin'), 'F'); snap(fs.collection('rw_fund'), 'FD'); }
+  if (isGS()) snap(fs.collection('rw_users'), 'U');
+  if (seesAll() && canFin()) { snap(fs.collection('rw_fin'), 'F'); snap(fs.collection('rw_fund'), 'FD'); }
   unsub.push(fs.collection('rw_settings').doc('fx').onSnapshot(d => { S.fx = d.data() || {}; onData(); }, () => {}));
   if (seesAll()) { snap(fs.collection('rw_acts').where('m', '>=', addM(THISM, -13)), 'A'); snap(fs.collection('rw_plan').where('m', '>=', addM(THISM, -13)), 'P'); }
   if (S.u && S.u.c && ['cl', 'vol'].includes(role())) {
@@ -535,9 +548,9 @@ function qHtml(q, v, ed){
 
 // المشرف العام
 function gsView(){
-  const tabs = [['dash', t('tDash')], ['year', t('tYear')]].concat(isGS() ? [['fin', t('tFin')], ['set', t('tSet')]] : []);
+  const tabs = [['dash', t('tDash')], ['year', t('tYear')]].concat(canFin() ? [['fin', t('tFin')]] : [], isGS() ? [['set', t('tSet')]] : []);
   $('#app').innerHTML = `${V.tab === 'dash' ? pushCard() + welcome() : ''}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
-  ({dash: dashView, year: yearView, fin: finGsView, set: setView}[V.tab] || dashView)();
+  ({dash: dashView, year: yearView, fin: canFin() ? finGsView : dashView, set: isGS() ? setView : dashView}[V.tab] || dashView)();
 }
 const monthOpts = sel => { const o = []; for (let i = 0; i < 24; i++) { const x = addM(DEFM, 1 - i); o.push(`<option value="${x}"${x === sel ? ' selected' : ''}>${mName(x)}</option>`); } return o.join(''); };
 const counted = r => r && ['submitted', 'approved'].includes(r.st);
@@ -601,7 +614,10 @@ function cSetHtml(c){
     <label class="hq"><input type="checkbox" id="csOn"${k.on !== false ? ' checked' : ''}> ${t('cOn')}</label>
     ${CLM[c] ? '' : `<label>${t('cNameL')}</label><input dir="auto" id="csName" maxlength="60" value="${esc(k.name || '')}">`}
     <div class="row"><div><label>${t('cCur')}</label><input id="csCur" dir="ltr" maxlength="3" style="text-transform:uppercase" value="${esc(curOf(c))}"></div>
-      <div><label>${t('cBud')} ${THISM.slice(0, 4)}</label><input id="csBud" inputmode="decimal" dir="ltr" value="${esc((k.bud || {})[THISM.slice(0, 4)] || '')}"></div></div>
+</div>
+    ${[-1, 0, 1].map(d => { const y = String(+THISM.slice(0, 4) + d); return `<div class="row"><div><label>${t('cBud')} ${y}</label><input data-bud="${y}" inputmode="decimal" dir="ltr" value="${esc((k.bud || {})[y] || '')}"></div><div><label>${t('openBal')} ${y}</label><input data-ob="${y}" inputmode="decimal" dir="ltr" placeholder="${esc(String(Math.round(openBal(c, y))))}" value="${esc((k.ob || {})[y] != null ? k.ob[y] : '')}"></div></div>`; }).join('')}
+    <p class="mut" style="margin:4px 0">${t('openBalL')}</p>
+    <details style="margin-top:6px"><summary><b>${t('catBud')} ${THISM.slice(0, 4)}</b> (USD)</summary>${catsList().map(x => `<div class="tgr"><span>${esc(x)}</span><input data-bc="${esc(x)}" inputmode="decimal" maxlength="9" value="${esc(((k.bc || {})[THISM.slice(0, 4)] || {})[x] || '')}"></div>`).join('')}</details>
     <label>${t('cRate')}</label><input id="csFx" inputmode="decimal" dir="ltr" style="max-width:160px" value="${esc(k.fxr || '')}">
     <label>${t('cDue')}</label><input id="csDue" inputmode="numeric" maxlength="2" style="max-width:90px" value="${esc(k.due || '')}">
     <label>${t('cRegions')}</label><textarea dir="auto" id="csReg" rows="3">${esc((k.regions || []).join('\n'))}</textarea>
@@ -621,7 +637,7 @@ function setView(){
       <label>${t('email')}</label><input id="uE" type="email" dir="ltr" autocomplete="off">
       <label>${t('name')}</label><input dir="auto" id="uN" maxlength="80">
       <div class="row"><div><label>${t('role')}</label><select id="uR"><option value="cl">${t('r_cl')}</option><option value="obs">${t('r_obs')}</option>${role() === 'dev' ? `<option value="gs">${t('r_gs')}</option>` : ''}</select></div>
-      <div><label>${t('country')}</label><select id="uC"><option value=""></option>${cs.map(c => `<option value="${c}">${esc(cName(c))}</option>`).join('')}</select></div></div>
+      <div style="flex:0 0 100%"><label class="hq" style="display:flex"><input type="checkbox" id="uFin"> ${t('seeFin')} (${t('r_obs')})</label></div><div><label>${t('country')}</label><select id="uC"><option value=""></option>${cs.map(c => `<option value="${c}">${esc(cName(c))}</option>`).join('')}</select></div></div>
       <p></p><div class="row"><button class="b" id="uSave" type="button">${t('save')}</button><button class="b b3" id="uDel" type="button" hidden>${t('del')}</button></div>
     </details></div>
   <div class="card"><h3>${t('countries')}</h3>
@@ -692,47 +708,80 @@ function volsHtml(){
       : `<p></p><button class="b b2 w" id="vAddBtn" type="button">${t('volAdd')}</button>`}</div>`;
 }
 // ===== المالية =====
+// الأساس عملة الدولة: الرصيد = رصيد أول السنة + ما وصل فعلاً − ما صُرف. والدولار للمقارنة فقط.
 const curOf = c => cfg(c).cur || CURC[c] || 'USD';
 const rateOf = (cur, c) => cur === 'USD' ? 1 : (c && cur === curOf(c) && +cfg(c).fxr > 0 ? +cfg(c).fxr : ((S.fx.r || {})[cur] || 0));
-const usdOf = x => x.cur === 'USD' ? +x.amt : (+x.rate > 0 ? +x.amt / +x.rate : (rateOf(x.cur, x.c) ? +x.amt / rateOf(x.cur, x.c) : 0));
+const usdOf = x => +x.usd > 0 ? +x.usd : (x.cur === 'USD' ? +x.amt : (rateOf(x.cur, x.c) ? +x.amt / rateOf(x.cur, x.c) : 0));
+const locOf = x => x.loc != null && x.loc !== '' ? +x.loc : (x.cur === curOf(x.c) ? +x.amt : (rateOf(curOf(x.c), x.c) ? usdOf(x) * rateOf(curOf(x.c), x.c) : 0));
 const money = (v, cur) => `${Number(v || 0).toLocaleString('en-US', {maximumFractionDigits: cur === 'USD' ? 2 : 0})} ${cur}`;
-const usd = v => '$' + Number(v || 0).toLocaleString('en-US', {maximumFractionDigits: 0});
+const usd = v => (v < 0 ? '−$' : '$') + Math.abs(Number(v || 0)).toLocaleString('en-US', {maximumFractionDigits: 0});
 const catsList = () => (S.set.cats && S.set.cats.length ? S.set.cats : CATS0);
-const canFin = () => ['dev', 'gs', 'cl'].includes(role());
-const finOpen = (c, m) => ['none', 'draft', 'returned'].includes(stOf(S.R[rid(c, m)]));
-const expOf = (c, pred) => Object.entries(S.F).map(([id, x]) => Object.assign({id}, x)).filter(x => x.c === c && pred(x)).sort((a, b) => b.d.localeCompare(a.d));
+const canFin = () => ['dev', 'gs', 'cl'].includes(role()) || (role() === 'obs' && !!(S.u && S.u.fin));
+const PREVM = addM(THISM, -1);
+// الشهر مفتوح: تقريره مسودة أو مُعاد، أو لا تقرير له وهو الشهر الحالي أو السابق
+const finOpen = (c, m) => { const r = S.R[rid(c, m)]; return r ? ['draft', 'returned'].includes(r.st || 'draft') : m >= PREVM; };
+const expAll = (c, pred) => Object.entries(S.F).map(([id, x]) => Object.assign({id}, x)).filter(x => x.c === c && pred(x)).sort((a, b) => b.d.localeCompare(a.d));
+const expOf = (c, pred) => expAll(c, x => !x.del && pred(x));
 const fundOf = (c, y) => Object.entries(S.FD).map(([id, x]) => Object.assign({id}, x)).filter(x => (!c || x.c === c) && (!y || x.d.startsWith(y))).sort((a, b) => b.d.localeCompare(a.d));
-function finYear(c, y){
-  const ex = expOf(c, x => x.m.startsWith(y)), fd = fundOf(c, y), bud = +((cfg(c).bud || {})[y]) || 0;
-  const spent = ex.reduce((s, x) => s + usdOf(x), 0), rec = fd.reduce((s, x) => s + usdOf(x), 0), spentL = ex.filter(x => x.cur === curOf(c)).reduce((s, x) => s + +x.amt, 0);
-  const acts = Object.values(S.A).filter(a => a.c === c && a.m.startsWith(y) && a.st === 'approved').length;
-  const ben = Object.values(S.R).filter(r => r.c === c && r.m.startsWith(y) && counted(r)).reduce((s, r) => s + num((r.a || {}).q54), 0);
-  const cats = {}; ex.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
-  return {ex, fd, bud, spent, rec, spentL, bal: rec - spent, acts, ben, cats, pct: bud ? Math.round(spent / bud * 100) : 0};
+function finCore(c, y){
+  const ex = expOf(c, x => x.m.startsWith(y)), fd = fundOf(c, y);
+  return {ex, fd, spent: ex.reduce((s, x) => s + usdOf(x), 0), spentL: ex.reduce((s, x) => s + locOf(x), 0),
+    sent: fd.reduce((s, x) => s + usdOf(x), 0), recL: fd.filter(x => +x.ramt > 0).reduce((s, x) => s + +x.ramt, 0), pend: fd.filter(x => !(+x.ramt > 0)).reduce((s, x) => s + usdOf(x), 0)};
 }
-const catTable = (cats, tot) => `<table><tbody>${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${usd(v)}</td><td class="n mut">${tot ? Math.round(v / tot * 100) : 0}%</td></tr>`).join('')}</tbody></table>`;
-function expRow(x, ed){
-  return `<div class="it"><span class="nm"${ed ? ` data-eed="${x.id}" style="cursor:pointer"` : ''}>${ed ? '✎ ' : ''}${esc(x.cat)}${x.t ? ': ' + esc(x.t) : ''}<br><span class="mut" dir="ltr">${esc(x.d)}</span></span>
+function openBal(c, y, dp){
+  const ob = (cfg(c).ob || {})[y]; if (ob !== undefined && ob !== null && ob !== '') return +ob;
+  if ((dp || 0) > 6) return 0; const py = String(+y - 1);
+  const has = Object.values(S.F).some(x => x.c === c && x.m.startsWith(py)) || Object.values(S.FD).some(x => x.c === c && x.d.startsWith(py)) || (cfg(c).ob || {})[py] != null;
+  if (!has) return 0; const f = finCore(c, py); return openBal(c, py, (dp || 0) + 1) + f.recL - f.spentL;
+}
+function finYear(c, y){
+  const f = finCore(c, y), bud = +((cfg(c).bud || {})[y]) || 0, bc = (cfg(c).bc || {})[y] || {}, open = openBal(c, y), cur = curOf(c), r = rateOf(cur, c);
+  const acts = Object.values(S.A).filter(a => a.c === c && a.m.startsWith(y) && a.st === 'approved').length;
+  const reps = Object.values(S.R).filter(x => x.c === c && x.m.startsWith(y) && counted(x)), ben = reps.reduce((s, x) => s + num((x.a || {}).q54), 0);
+  const cats = {}; f.ex.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
+  const bal = open + f.recL - f.spentL;
+  return Object.assign(f, {bud, bc, open, cur, r, acts, ben, benOk: ben > 0 && reps.filter(x => num((x.a || {}).q54) > 0).length * 2 >= reps.length, cats, bal, balUsd: r ? bal / r : 0, pct: bud ? Math.round(f.spent / bud * 100) : 0});
+}
+const catTable = (cats, tot, bc) => `<table><tbody>${[...new Set(Object.keys(cats).concat(Object.keys(bc || {}).filter(k => +bc[k] > 0)))].map(k => [k, cats[k] || 0]).sort((a, b) => b[1] - a[1]).map(([k, v]) => { const b = +((bc || {})[k]) || 0, p = b ? Math.round(v / b * 100) : 0;
+  return `<tr><td>${esc(k)}</td><td class="n">${usd(v)}</td><td class="n mut">${tot ? Math.round(v / tot * 100) : 0}%</td>${bc ? `<td class="n"${p > 100 ? ' style="color:var(--red)"' : ''}>${b ? `<span dir="ltr">${usd(b)} · ${p}%</span>` : ''}</td>` : ''}</tr>`; }).join('')}</tbody></table>`;
+function expRow(x, ed, gs){
+  const q = x.q ? `<br><span class="${x.qa ? 'mut' : 'late'}">${x.qa ? '✓ ' + t('qDone') : t('qOpen')}: ${esc(x.q)}${x.qa ? ' — ' + esc(x.qa) : ''}</span>` : '';
+  return `<div class="it"${x.del ? ' style="opacity:.55;text-decoration:line-through"' : ''}><span class="nm"${ed ? ` data-eed="${x.id}" style="cursor:pointer"` : ''}>${ed ? '✎ ' : ''}${esc(x.cat)}${x.t ? ': ' + esc(x.t) : ''}${x.del ? ' (' + t('deleted') + ')' : ''}<br><span class="mut" dir="ltr">${esc(x.d)}</span>${q}</span>
     <span style="flex:0 0 auto;text-align:end"><b dir="ltr">${money(x.amt, x.cur)}</b>${x.cur !== 'USD' ? `<br><span class="mut" dir="ltr">≈ ${usd(usdOf(x))}</span>` : ''}</span>
+    ${gs && !x.del && isGS() ? `<button class="b b2" style="flex:0 0 auto;padding:6px 9px;font-size:13px" data-eq="${x.id}" type="button">${t('ask')}</button>` : ''}
+    ${!gs && x.q && !x.qa && role() === 'cl' ? `<button class="b" style="flex:0 0 auto;padding:6px 9px;font-size:13px" data-eqa="${x.id}" type="button">${t('reply')}</button>` : ''}
     ${ed ? `<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-edel="${x.id}" type="button" aria-label="${t('del')}">×</button>` : ''}</div>`;
 }
+function fundRow(x, canConf){
+  const c = x.c, cur = curOf(c), ok = +x.ramt > 0;
+  return `<div class="it"><span class="nm">${canConf ? '' : cFlag(c) + ' ' + esc(cName(c)) + (x.note ? ': ' : '')}${esc(x.note || (canConf ? t('received') : ''))}<br><span class="mut" dir="ltr">${esc(x.d)}</span><br>
+    ${ok ? `<span class="mut">✓ ${t('arrived')} <span dir="ltr">${money(x.ramt, x.rcur || cur)}</span> · ${t('effRate')} <span dir="ltr">${Math.round(x.ramt / (usdOf(x) || 1)).toLocaleString('en-US')}</span></span>` : `<span class="late">⏳ ${t('pendConf')}</span>`}</span>
+    <span style="text-align:end"><b dir="ltr">${money(x.amt, x.cur)}</b>${x.cur !== 'USD' ? `<br><span class="mut">≈ ${usd(usdOf(x))}</span>` : ''}</span>
+    ${canConf && !ok ? `<button class="b" style="flex:0 0 auto;padding:7px 10px;font-size:13px" data-frc="${x.id}" type="button">${t('confirmRec')}</button>` : ''}
+    ${!canConf && isGS() ? `<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-fdel="${x.id}" type="button">×</button>` : ''}</div>`;
+}
 function finSummary(c, y){
-  const f = finYear(c, y), cur = curOf(c), r = rateOf(cur, c);
+  const f = finYear(c, y), cur = f.cur, r = f.r;
   return `<div class="card"><h3>${t('tFin')} ${y}</h3><div class="kp">
-    <div><b>${usd(f.bud)}</b><span>${t('budget')}</span></div><div><b>${usd(f.rec)}</b><span>${t('received')}</span></div>
-    <div><b>${usd(f.spent)}</b><span>${t('spent')}${cur !== 'USD' ? ` · ${money(f.spentL, cur)}` : ''}</span></div><div><b style="color:${f.bal < 0 ? 'var(--red)' : 'inherit'}">${usd(f.bal)}</b><span>${t('balance')}</span></div></div>
+    <div><b>${usd(f.bud)}</b><span>${t('budget')}</span></div><div><b>${usd(f.sent)}</b><span>${t('sent')}${f.pend ? ` · ⏳ ${usd(f.pend)}` : ''}</span></div>
+    <div><b>${usd(f.spent)}</b><span>${t('spent')}${cur !== 'USD' ? ` · <span dir="ltr">${money(f.spentL, cur)}</span>` : ''}</span></div>
+    <div><b style="color:${f.bal < 0 ? 'var(--red)' : 'inherit'}" dir="ltr">${money(f.bal, cur)}</b><span>${t('balance')}${cur !== 'USD' && r ? ` · ≈ ${usd(f.balUsd)}` : ''}</span></div></div>
+    ${f.open ? `<p class="mut" style="margin:8px 0 0">${t('openBal')}: <span dir="ltr">${money(f.open, cur)}</span></p>` : ''}
     ${f.bud ? `<div class="prog" style="margin-top:12px"><i style="width:${Math.min(100, f.pct)}%;${f.pct > 100 ? 'background:var(--red)' : ''}"></i></div><div class="mut">${f.pct}% ${t('ofBudget')} · ${t('remain')}: ${usd(f.bud - f.spent)}</div>` : ''}
     <p class="mut" style="margin:8px 0 0">${r ? `<span dir="ltr">1 USD = ${money(r, cur)}</span>` : (cur !== 'USD' ? t('noRate') : '')}${S.fx.d && cur !== 'USD' && !(+cfg(c).fxr > 0) ? ` · ${t('rateInfo')} ${esc(S.fx.d)}` : ''}</p></div>`;
 }
 function finClHtml(){
-  const c = myC(), m = V.am, y = m.slice(0, 4), l = expOf(c, x => x.m === m), open = finOpen(c, m), tot = l.reduce((s, x) => s + usdOf(x), 0), cats = {};
+  const c = myC(), m = V.am, y = m.slice(0, 4), all = expAll(c, x => x.m === m), l = all.filter(x => !x.del), open = finOpen(c, m), tot = l.reduce((s, x) => s + usdOf(x), 0), cats = {};
   l.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
-  const fd = fundOf(c, y);
+  const fd = fundOf(c, y), bc = (cfg(c).bc || {})[y];
   return `${finSummary(c, y)}${open ? `<button class="b w" id="newExp" type="button">${t('addExp')}</button><p></p>` : `<div class="note">${t('locked')}</div>`}
   <div class="card"><div class="row"><h3 style="margin:0">${t('expM')}</h3><select id="amSel" style="flex:0 0 auto;width:auto">${amOpts(m)}</select></div>
     <div class="clist" style="margin-top:8px">${l.map(x => expRow(x, open)).join('') || `<p class="mut">${t('noExp')}</p>`}</div>
-    ${l.length ? `<p class="mut" style="margin:10px 0 4px">${t('total')}: <b>${usd(tot)}</b></p><h3 style="margin-top:10px">${t('byCat')}</h3><div class="tw">${catTable(cats, tot)}</div>` : ''}</div>
-  <div class="card"><h3>${t('funds')} ${y}</h3><div class="clist">${fd.map(x => `<div class="it"><span class="nm">${esc(x.note || t('received'))}<br><span class="mut" dir="ltr">${esc(x.d)}</span></span><b dir="ltr">${money(x.amt, x.cur)}</b></div>`).join('') || `<p class="mut">${t('noFund')}</p>`}</div></div>`;
+    ${l.length ? `<p class="mut" style="margin:10px 0 4px">${t('total')}: <b dir="ltr">${usd(tot)}</b></p><h3 style="margin-top:10px">${t('byCat')}</h3><div class="tw">${catTable(cats, tot, bc)}</div>` : ''}
+    <p></p><button class="b b2" id="stmtBtn" type="button">${t('stmt')}</button></div>
+  <div class="card"><h3>${t('funds')} ${y}</h3>
+    ${V.frc ? (() => { const x = S.FD[V.frc] || {}; return `<div id="fundForm" class="ok"><b dir="ltr">${money(x.amt, x.cur)}</b> — ${esc(x.d || '')}<div class="row"><div><label>${t('recAmt')} (${curOf(c)})</label><input id="rAmt" inputmode="decimal" dir="ltr" style="text-align:center;font-weight:700"></div><div><label>${t('aDate')}</label><input id="rD" type="date" dir="ltr" value="${today()}" max="${today()}"></div></div><p></p><div class="row"><button class="b b2" id="rCancel" type="button">${t('cancel')}</button><button class="b" id="rSave" type="button">${t('confirmRec')}</button></div></div>`; })() : ''}
+    <div class="clist">${fd.map(x => fundRow(x, true)).join('') || `<p class="mut">${t('noFund')}</p>`}</div></div>`;
 }
 function expView(){
   const x = V.exp, c = myC(), cur = x.cur || curOf(c), acts = Object.entries(S.A).filter(([id, a]) => a.c === c && a.m === (x.d || today()).slice(0, 7));
@@ -753,36 +802,54 @@ function updUsd(){
 }
 function finGsView(){
   const y = V.fy, cs = activeC(), ys = [...new Set([THISM.slice(0, 4), ...Object.values(S.F).map(x => x.m.slice(0, 4)), ...Object.values(S.FD).map(x => x.d.slice(0, 4))])].sort().reverse();
-  const rows = cs.map(c => ({c, f: finYear(c, y)})), T = rows.reduce((o, {f}) => (o.bud += f.bud, o.rec += f.rec, o.spent += f.spent, o), {bud: 0, rec: 0, spent: 0});
+  const rows = cs.map(c => ({c, f: finYear(c, y)})), T = rows.reduce((o, {f}) => (o.bud += f.bud, o.sent += f.sent, o.spent += f.spent, o.pend += f.pend, o), {bud: 0, sent: 0, spent: 0, pend: 0});
   const sel = V.fc && S.C[V.fc] ? V.fc : '';
   $('#tv').innerHTML = `<div class="card"><div class="row"><div><label>${t('year')}</label><select id="fySel">${ys.map(x => `<option${x === y ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
     <div style="flex:0 0 auto;align-self:end" class="row"><button class="b b2" id="fXl" type="button">${t('expExcel')}</button><button class="b b2" id="fPr" type="button">${t('print')}</button></div></div>
     <h3 style="margin-top:14px">${t('finYear')} ${y}</h3>
-    <div class="kp"><div><b>${usd(T.bud)}</b><span>${t('budget')}</span></div><div><b>${usd(T.rec)}</b><span>${t('received')}</span></div><div><b>${usd(T.spent)}</b><span>${t('spent')}</span></div><div><b>${usd(T.rec - T.spent)}</b><span>${t('balance')}</span></div></div>
-    <p></p><div class="tw" id="finTbl"><table><thead><tr><th>${t('country')}</th><th class="n">${t('budget')}</th><th class="n">${t('received')}</th><th class="n">${t('spent')}</th><th class="n">%</th><th class="n">${t('balance')}</th><th class="n">${t('costAct')}</th><th class="n">${t('costBen')}</th></tr></thead><tbody>
-    ${rows.map(({c, f}) => `<tr data-fc="${c}" style="cursor:pointer"><td>${cFlag(c)} ${esc(cName(c))}</td><td class="n">${usd(f.bud)}</td><td class="n">${usd(f.rec)}</td><td class="n">${usd(f.spent)}</td><td class="n"${f.pct > 100 ? ' style="color:var(--red)"' : ''}>${f.bud ? f.pct + '%' : '—'}</td><td class="n"${f.bal < 0 ? ' style="color:var(--red)"' : ''}>${usd(f.bal)}</td><td class="n">${f.acts && f.spent ? usd(f.spent / f.acts) : '—'}</td><td class="n">${f.ben && f.spent ? '$' + (f.spent / f.ben).toFixed(2) : '—'}</td></tr>`).join('')}
-    </tbody></table></div></div>
-  ${sel ? (() => { const f = finYear(sel, y); return `<div class="card"><h3>${cFlag(sel)} ${esc(cName(sel))} — ${y}</h3>${f.spent ? `<h3>${t('byCat')}</h3><div class="tw">${catTable(f.cats, f.spent)}</div>` : ''}
-    <h3 style="margin-top:12px">${t('spent')} (${f.ex.length})</h3><div class="clist">${f.ex.map(x => expRow(x, false)).join('') || `<p class="mut">${t('noExp')}</p>`}</div></div>`; })() : ''}
+    <div class="kp"><div><b>${usd(T.bud)}</b><span>${t('budget')}</span></div><div><b>${usd(T.sent)}</b><span>${t('sent')}${T.pend ? ` · ⏳ ${usd(T.pend)}` : ''}</span></div><div><b>${usd(T.spent)}</b><span>${t('spent')}</span></div><div><b>${usd(T.bud - T.spent)}</b><span>${t('remain')}</span></div></div>
+    <p></p><div class="tw" id="finTbl"><table><thead><tr><th>${t('country')}</th><th class="n">${t('budget')}</th><th class="n">${t('sent')}</th><th class="n">${t('spent')}</th><th class="n">%</th><th class="n">${t('balance')}</th><th class="n">${t('costAct')}</th><th class="n">${t('costBen')}</th></tr></thead><tbody>
+    ${rows.map(({c, f}) => `<tr data-fc="${c}" style="cursor:pointer"><td>${cFlag(c)} ${esc(cName(c))}</td><td class="n">${usd(f.bud)}</td><td class="n">${usd(f.sent)}${f.pend ? ' ⏳' : ''}</td><td class="n">${usd(f.spent)}</td><td class="n"${f.pct > 100 ? ' style="color:var(--red)"' : ''}>${f.bud ? f.pct + '%' : '—'}</td><td class="n"${f.bal < 0 ? ' style="color:var(--red)"' : ''} dir="ltr">${money(f.bal, f.cur)}</td><td class="n">${f.acts && f.spent ? usd(f.spent / f.acts) : '—'}</td><td class="n">${f.benOk && f.spent ? '≈ $' + (f.spent / f.ben).toFixed(2) : '—'}</td></tr>`).join('')}
+    </tbody></table></div><p class="mut">${t('costBen')}: ${t('approx')}</p></div>
+  ${sel ? (() => { const f = finYear(sel, y), dl = expAll(sel, x => x.m.startsWith(y) && x.del); return `<div class="card"><h3>${cFlag(sel)} ${esc(cName(sel))} — ${y}</h3>
+    ${f.open ? `<p class="mut">${t('openBal')}: <span dir="ltr">${money(f.open, f.cur)}</span></p>` : ''}
+    ${f.spent || Object.keys(f.bc).length ? `<h3>${t('byCat')}</h3><div class="tw">${catTable(f.cats, f.spent, f.bc)}</div>` : ''}
+    <h3 style="margin-top:12px">${t('spent')} (${f.ex.length})</h3><div class="clist">${f.ex.map(x => expRow(x, false, true)).join('') || `<p class="mut">${t('noExp')}</p>`}</div>
+    ${dl.length ? `<details style="margin-top:10px"><summary class="mut">${t('deletedL')} (${dl.length})</summary><div class="clist">${dl.map(x => expRow(x, false, true) + ((x.log || []).length ? `<p class="mut" style="margin:0 0 6px">${x.log.map(g => `${t('l_' + g.a)} · ${esc(uName(g.by))} · <span dir="ltr">${esc(String(g.at).slice(0, 10))}</span>${g.p ? ' (' + esc(g.p) + ')' : ''}`).join('<br>')}</p>` : '')).join('')}</div></details>` : ''}
+    ${(() => { const ed = f.ex.filter(x => (x.log || []).some(g => g.a === 'e')); return ed.length ? `<details style="margin-top:10px"><summary class="mut">${t('logL')} (${ed.length})</summary>${ed.map(x => `<p class="mut" style="margin:6px 0">${esc(x.cat)}${x.t ? ': ' + esc(x.t) : ''} — ${x.log.map(g => `${t('l_' + g.a)} · ${esc(uName(g.by))} · <span dir="ltr">${esc(String(g.at).slice(0, 10))}</span>${g.p ? ' (' + esc(g.p) + ')' : ''}`).join(' ← ')}</p>`).join('')}</details>` : ''; })()}</div>`; })() : ''}
   <div class="card"><h3>${t('funds')} ${y}</h3>
     ${isGS() ? (V.fund ? `<div id="fundForm"><div class="row"><div><label>${t('country')}</label><select id="fC">${cs.map(c => `<option value="${c}"${c === sel ? ' selected' : ''}>${esc(cName(c))}</option>`).join('')}</select></div><div><label>${t('aDate')}</label><input id="fD" type="date" dir="ltr" value="${today()}"></div></div>
       <div class="row"><div><label>${t('amount')}</label><input id="fAmt" inputmode="decimal" dir="ltr" maxlength="14" style="text-align:center;font-weight:700"></div><div style="flex:0 0 120px"><label>${t('currency')}</label><select id="fCur"><option>USD</option>${[...new Set(cs.map(curOf))].filter(k => k !== 'USD').map(k => `<option>${k}</option>`).join('')}</select></div></div>
       <label>${t('note2')}</label><input dir="auto" id="fNote" maxlength="200"><p></p><div class="row"><button class="b b2" id="fCancel" type="button">${t('cancel')}</button><button class="b" id="fSave" type="button">${t('save')}</button></div></div>`
       : `<button class="b b2 w" id="newFund" type="button">${t('addFund')}</button>`) : ''}
-    <div class="clist" style="margin-top:8px">${fundOf('', y).map(x => `<div class="it"><span class="nm">${cFlag(x.c)} ${esc(cName(x.c))}${x.note ? ': ' + esc(x.note) : ''}<br><span class="mut" dir="ltr">${esc(x.d)}</span></span><span style="text-align:end"><b dir="ltr">${money(x.amt, x.cur)}</b>${x.cur !== 'USD' ? `<br><span class="mut">≈ ${usd(usdOf(x))}</span>` : ''}</span>${isGS() ? `<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-fdel="${x.id}" type="button">×</button>` : ''}</div>`).join('') || `<p class="mut">${t('noFund')}</p>`}</div></div>`;
+    <div class="clist" style="margin-top:8px">${fundOf('', y).map(x => fundRow(x, false)).join('') || `<p class="mut">${t('noFund')}</p>`}</div></div>`;
+}
+function printStmt(c, m){
+  const y = m.slice(0, 4), f = finYear(c, y), l = expOf(c, x => x.m === m), cur = f.cur, tot = l.reduce((s, x) => s + locOf(x), 0), totU = l.reduce((s, x) => s + usdOf(x), 0), cats = {};
+  l.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
+  $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}">${printHead(`${t('stmtT')} — ${esc(cName(c))}`, `${mName(m)} · ${cur}`)}
+  <h2>${t('tFin')} ${y}</h2><table><tbody><tr><td>${t('budget')}</td><td class="n">${usd(f.bud)}</td></tr><tr><td>${t('openBal')}</td><td class="n" dir="ltr">${money(f.open, cur)}</td></tr>
+    <tr><td>${t('received')}</td><td class="n" dir="ltr">${money(f.recL, cur)}</td></tr><tr><td>${t('spent')}</td><td class="n" dir="ltr">${money(f.spentL, cur)} (≈ ${usd(f.spent)})</td></tr><tr><td><b>${t('balance')}</b></td><td class="n" dir="ltr"><b>${money(f.bal, cur)}</b></td></tr></tbody></table>
+  <h2>${t('expM')}: ${mName(m)}</h2><table><thead><tr><th>${t('aDate')}</th><th>${t('cat')}</th><th>${t('desc')}</th><th>${t('amount')}</th><th>USD</th></tr></thead><tbody>
+    ${l.slice().reverse().map(x => `<tr><td dir="ltr">${esc(x.d)}</td><td>${esc(x.cat)}</td><td>${esc(x.t || '')}</td><td class="n" dir="ltr">${money(x.amt, x.cur)}</td><td class="n">${usd(usdOf(x))}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="3">${t('total')}</td><td class="n" dir="ltr">${money(tot, cur)}</td><td class="n">${usd(totU)}</td></tr></tbody></table>
+  ${l.length ? `<h2>${t('byCat')}</h2>${catTable(cats, totU, (cfg(c).bc || {})[y])}` : ''}
+  <h2>${t('funds')} ${y}</h2><table><tbody>${f.fd.map(x => `<tr><td dir="ltr">${esc(x.d)}</td><td>${esc(x.note || '')}</td><td class="n" dir="ltr">${money(x.amt, x.cur)}</td><td class="n" dir="ltr">${+x.ramt > 0 ? money(x.ramt, x.rcur || cur) : t('pendConf')}</td></tr>`).join('') || `<tr><td>${t('noFund')}</td></tr>`}</tbody></table>
+  <div class="sig"><div>${t('r_cl')}: ${esc((S.u && S.u.name) || '')}<br><br>${t('sign')}: ..................</div><div>${t('r_gs')}<br><br>${t('sign')}: ..................</div></div></div>`;
+  window.print();
 }
 function printFin(){
   const y = V.fy;
   $('#print').innerHTML = `<div dir="${L === 'ar' ? 'rtl' : 'ltr'}">${printHead(`${t('finRep')} ${y}`, `${activeC().length} ${t('ofCountries')} · USD`)}${$('#finTbl').innerHTML}
-  ${activeC().map(c => { const f = finYear(c, y); return f.spent ? `<h2>${esc(cName(c))}</h2>${catTable(f.cats, f.spent)}` : ''; }).join('')}
+  ${activeC().map(c => { const f = finYear(c, y); return f.spent ? `<h2>${esc(cName(c))}</h2><p>${t('openBal')}: <span dir="ltr">${money(f.open, f.cur)}</span> · ${t('received')}: <span dir="ltr">${money(f.recL, f.cur)}</span> · ${t('spent')}: <span dir="ltr">${money(f.spentL, f.cur)}</span> · ${t('balance')}: <b dir="ltr">${money(f.bal, f.cur)}</b></p>${catTable(f.cats, f.spent, f.bc)}` : ''; }).join('')}
   <div class="sig"><div>${t('r_gs')}<br><br>${t('sign')}: ..................</div></div></div>`;
   window.print();
 }
 function exportFin(){
   const y = V.fy, cell = v => { v = String(v == null ? '' : v).replace(/\r?\n/g, ' '); return /[",;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   const rows = [[t('country'), t('aDate'), t('cat'), t('desc'), t('amount'), t('currency'), 'USD']].concat(
-    Object.values(S.F).filter(x => x.m.startsWith(y)).sort((a, b) => cName(a.c).localeCompare(cName(b.c), 'ar') || a.d.localeCompare(b.d)).map(x => [cName(x.c), x.d, x.cat, x.t, x.amt, x.cur, usdOf(x).toFixed(2)]),
-    [[]], [[t('funds')]], ...fundOf('', y).map(x => [[cName(x.c), x.d, x.note || '', '', x.amt, x.cur, usdOf(x).toFixed(2)]]));
+    Object.values(S.F).filter(x => !x.del && x.m.startsWith(y)).sort((a, b) => cName(a.c).localeCompare(cName(b.c), 'ar') || a.d.localeCompare(b.d)).map(x => [cName(x.c), x.d, x.cat, x.t, x.amt, x.cur, usdOf(x).toFixed(2)]),
+    [[]], [[t('funds')]], ...fundOf('', y).map(x => [[cName(x.c), x.d, x.note || '', +x.ramt > 0 ? t('arrived') + ' ' + x.ramt + ' ' + (x.rcur || curOf(x.c)) : t('pendConf'), x.amt, x.cur, usdOf(x).toFixed(2)]]));
   const csv = '\ufeff' + rows.map(l => l.map(cell).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'})); a.download = `ruwwad-finance-${y}.csv`;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -792,7 +859,7 @@ function finBox(c, m){
   if (!canFin()) return '';
   const l = expOf(c, x => x.m === m); if (!l.length) return '';
   const tot = l.reduce((s, x) => s + usdOf(x), 0), cats = {}; l.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
-  return `<details class="sec"><summary><span>${t('expM')}</span><span class="cnt">${usd(tot)}</span></summary><div style="padding:0 16px 12px"><div class="tw">${catTable(cats, tot)}</div><div class="clist">${l.map(x => expRow(x, false)).join('')}</div></div></details>`;
+  return `<details class="sec"><summary><span>${t('expM')}</span><span class="cnt">${usd(tot)}</span></summary><div style="padding:0 16px 12px"><div class="tw">${catTable(cats, tot)}</div><div class="clist">${l.map(x => expRow(x, false, seesAll())).join('')}</div></div></details>`;
 }
 const hAdd = (r, s, note) => ((r && r.h) || []).concat(Object.assign({s, by: S.me, at: new Date().toISOString()}, note ? {note} : {})).slice(-50);
 const uName = e => (S.U[e] && S.U[e].name) || (S.u && e === S.me && S.u.name) || (e ? e.split('@')[0] : '');
@@ -961,13 +1028,29 @@ document.addEventListener('click', async ev => {
     const c = myC(), d = $('#eD').value, amt = parseFloat(latin($('#eAmt').value).replace(/,/g, '')) || 0, cur = $('#eCur').value;
     if (!(amt > 0)) return toast(t('amount')); if (!/^\d{4}-\d\d-\d\d$/.test(d)) return toast(t('aDate'));
     if (!finOpen(c, d.slice(0, 7))) return toast(t('locked'));
-    const r = rateOf(cur, c), o = {c, m: d.slice(0, 7), d, cat: $('#eCat').value, amt, cur, rate: r || 0, usd: r ? Math.round(amt / r * 100) / 100 : 0,
-      t: $('#eT').value.trim().slice(0, 200), aid: ($('#eAid') && $('#eAid').value) || '', by: S.me, byName: (S.u && S.u.name) || S.me, at: new Date().toISOString()};
+    const r = rateOf(cur, c), lc = curOf(c), rl = rateOf(lc, c), old = V.exp.id ? S.F[V.exp.id] : null, now = new Date().toISOString();
+    const o = {c, m: d.slice(0, 7), d, cat: $('#eCat').value, amt, cur, rate: r || 0, usd: r ? Math.round(amt / r * 100) / 100 : 0,
+      loc: cur === lc ? amt : (r && rl ? Math.round(amt / r * rl) : 0),
+      t: $('#eT').value.trim().slice(0, 200), aid: ($('#eAid') && $('#eAid').value) || '', by: old ? old.by : S.me, byName: old ? old.byName : ((S.u && S.u.name) || S.me), at: old ? old.at : now,
+      log: ((old && old.log) || []).concat(old ? {a: 'e', by: S.me, at: now, p: `${old.amt} ${old.cur} · ${old.cat}`} : {a: 'c', by: S.me, at: now}).slice(-20)};
+    if (old) ['q', 'qat', 'qby', 'qa', 'qaat'].forEach(k => { if (old[k] != null) o[k] = old[k]; });
+    if (!old) o.by = S.me;
     try { localStorage.setItem('rw_lastcat', o.cat); } catch(e) {}
     const id = V.exp.id || ('e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5));
     write(DB.set('rw_fin', id, o)); S.F[id] = o; V.exp = null; V.am = o.m; toast(t('saved')); render(); return;
   }
-  const edel = g('[data-edel]'); if (edel) { if (confirm(t('delExpQ'))) { const id = edel.dataset.edel; write(DB.del('rw_fin', id)); delete S.F[id]; render(); } return; }
+  // الحذف يُبقي أثراً: يُعلَّم المصروف محذوفاً ويُسجَّل من حذفه ومتى
+  const edel = g('[data-edel]'); if (edel) { if (confirm(t('delExpQ'))) { const id = edel.dataset.edel, x = S.F[id], o = {del: true, log: ((x.log) || []).concat({a: 'd', by: S.me, at: new Date().toISOString()}).slice(-20)};
+    write(DB.set('rw_fin', id, o, true)); Object.assign(S.F[id], o); render(); } return; }
+  const eq = g('[data-eq]'); if (eq) { const q = (prompt(t('askQ')) || '').trim(); if (!q) return; const id = eq.dataset.eq, o = {q: q.slice(0, 300), qat: new Date().toISOString(), qby: S.me, qa: '', qaat: ''};
+    write(DB.set('rw_fin', id, o, true)); Object.assign(S.F[id], o); toast(t('saved')); render(); return; }
+  const eqa = g('[data-eqa]'); if (eqa) { const a = (prompt(t('replyQ')) || '').trim(); if (!a) return; const id = eqa.dataset.eqa, o = {qa: a.slice(0, 300), qaat: new Date().toISOString()};
+    write(DB.set('rw_fin', id, o, true)); Object.assign(S.F[id], o); toast(t('saved')); render(); return; }
+  const frc = g('[data-frc]'); if (frc) { V.frc = frc.dataset.frc; render(); $('#rAmt') && $('#rAmt').focus(); return; }
+  if (g('#rCancel')) { V.frc = null; render(); return; }
+  if (g('#rSave')) { const v = parseFloat(latin($('#rAmt').value).replace(/,/g, '')) || 0; if (!(v > 0)) return toast(t('recAmt'));
+    const o = {ramt: v, rcur: curOf(myC()), rd: $('#rD').value, rby: S.me}; write(DB.set('rw_fund', V.frc, o, true)); Object.assign(S.FD[V.frc], o); V.frc = null; toast(t('saved')); render(); return; }
+  if (g('#stmtBtn')) return printStmt(myC(), V.am);
   if (g('#newFund')) { V.fund = true; render(); return; }
   if (g('#fCancel')) { V.fund = false; render(); return; }
   if (g('#fSave')) {
@@ -1029,9 +1112,10 @@ document.addEventListener('click', async ev => {
   if (g('#yPr')) return printYear();
   if (g('#yXl')) return exportExcel();
   // الإدارة
-  const ue = g('[data-ue]'); if (ue) { const e = ue.dataset.ue, u = S.U[e], box = $('#uBox'); box.open = true; $('#uE').value = e; $('#uE').readOnly = true; $('#uN').value = u.name || ''; $('#uR').value = u.role; $('#uC').value = u.c || ''; $('#uDel').hidden = u.role === 'gs' && role() !== 'dev'; box.scrollIntoView({block: 'center'}); return; }
+  const ue = g('[data-ue]'); if (ue) { const e = ue.dataset.ue, u = S.U[e], box = $('#uBox'); box.open = true; $('#uE').value = e; $('#uE').readOnly = true; $('#uN').value = u.name || ''; $('#uR').value = u.role; $('#uC').value = u.c || ''; $('#uFin').checked = !!u.fin; $('#uDel').hidden = u.role === 'gs' && role() !== 'dev'; box.scrollIntoView({block: 'center'}); return; }
   if (g('#uSave')) {
     const e = $('#uE').value.trim().toLowerCase(), o = {name: $('#uN').value.trim().slice(0, 80), role: $('#uR').value, c: $('#uC').value};
+    if (o.role === 'obs') o.fin = $('#uFin').checked;
     if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return toast(t('badEmail'));
     if (o.role === 'cl' && !o.c) return toast(t('needC'));
     if (o.role !== 'cl') o.c = o.c || '';
@@ -1047,9 +1131,11 @@ document.addEventListener('click', async ev => {
   if (g('#csSave')) {
     const c = V.cEdit, lines = id => $(id).value.split('\n').map(x => x.trim()).filter(Boolean);
     const tg = {}; document.querySelectorAll('[data-tg]').forEach(i => { const v = num(i.value); if (v) tg[i.dataset.tg] = v; });
-    const cur = ($('#csCur').value.trim().toUpperCase().match(/^[A-Z]{3}$/) || [''])[0], bud = Object.assign({}, cfg(c).bud || {}), bv = parseFloat(latin($('#csBud').value)) || 0;
-    if (bv) bud[THISM.slice(0, 4)] = bv; else delete bud[THISM.slice(0, 4)];
-    const o = {cur: cur || curOf(c), bud, fxr: parseFloat(latin($('#csFx').value)) || 0, on: $('#csOn').checked, due: Math.min(28, num($('#csDue').value)) || 0, regions: lines('#csReg').slice(0, 60).map(x => x.slice(0, 60)),
+    const cur = ($('#csCur').value.trim().toUpperCase().match(/^[A-Z]{3}$/) || [''])[0], bud = Object.assign({}, cfg(c).bud || {}), ob = Object.assign({}, cfg(c).ob || {}), bc = Object.assign({}, cfg(c).bc || {}), by = {};
+    document.querySelectorAll('[data-bud]').forEach(i => { const v = parseFloat(latin(i.value)) || 0; if (v) bud[i.dataset.bud] = v; else delete bud[i.dataset.bud]; });
+    document.querySelectorAll('[data-ob]').forEach(i => { const v = latin(i.value).trim(); if (v !== '' && isFinite(+v)) ob[i.dataset.ob] = +v; else delete ob[i.dataset.ob]; });
+    document.querySelectorAll('[data-bc]').forEach(i => { const v = parseFloat(latin(i.value)) || 0; if (v) by[i.dataset.bc] = v; }); bc[THISM.slice(0, 4)] = by;
+    const o = {cur: cur || curOf(c), bud, ob, bc, fxr: parseFloat(latin($('#csFx').value)) || 0, on: $('#csOn').checked, due: Math.min(28, num($('#csDue').value)) || 0, regions: lines('#csReg').slice(0, 60).map(x => x.slice(0, 60)),
       extra: lines('#csExtra').slice(0, 10).map(x => x.slice(0, 300)), hide: [...document.querySelectorAll('[data-hq]:checked')].map(i => i.dataset.hq), tg, at: new Date().toISOString()};
     if ($('#csName')) o.name = $('#csName').value.trim().slice(0, 60) || cName(c);
     write(DB.set('rw_countries', c, o, true)); Object.assign(S.C[c], o); V.cEdit = null; toast(t('saved')); render(); return;

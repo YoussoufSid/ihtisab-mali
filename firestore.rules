@@ -172,26 +172,37 @@ service cloud.firestore {
       allow read: if rwAll() || rwMem(c);
       allow write: if (rwGS() || rwCL(c)) && request.resource.data.keys().hasOnly(['list', 'at', 'by']) && request.resource.data.list is list && request.resource.data.list.size() <= 500;
     }
-    // المالية: الرائد لدولته ما دام تقرير الشهر لم يُرفع، والمشرف العام لكل شيء
-    function rwOpenM(c, m) { return !exists(/databases/$(database)/documents/rw_reports/$(c + '_' + m))
-      || get(/databases/$(database)/documents/rw_reports/$(c + '_' + m)).data.st in ['draft', 'returned']; }
+    // المالية: الرائد لدولته في الشهر المفتوح (تقرير مسودة أو مُعاد، أو لا تقرير والشهر حالي أو سابق)، والمشرف العام لكل شيء
+    function rwYM(y, mo) { return string(y) + '-' + (mo < 10 ? '0' + string(mo) : string(mo)); }
+    function rwPrevM() { return request.time.month() == 1 ? rwYM(request.time.year() - 1, 12) : rwYM(request.time.year(), request.time.month() - 1); }
+    function rwOpenM(c, m) { return exists(/databases/$(database)/documents/rw_reports/$(c + '_' + m))
+      ? get(/databases/$(database)/documents/rw_reports/$(c + '_' + m)).data.st in ['draft', 'returned'] : m >= rwPrevM(); }
+    function rwFinR() { return rwGS() || (rwIn() && rwU().role == 'obs' && rwU().get('fin', false) == true); }
     function rwExp(x) {
-      return x.keys().hasOnly(['c', 'm', 'd', 'cat', 'amt', 'cur', 'rate', 'usd', 't', 'aid', 'by', 'byName', 'at'])
+      return x.keys().hasOnly(['c', 'm', 'd', 'cat', 'amt', 'cur', 'rate', 'usd', 'loc', 't', 'aid', 'by', 'byName', 'at', 'log', 'del', 'q', 'qat', 'qby', 'qa', 'qaat'])
         && x.c is string && exists(/databases/$(database)/documents/rw_countries/$(x.c))
         && x.m is string && x.m.matches('20[0-9]{2}-(0[1-9]|1[0-2])') && x.d is string && x.d.matches(x.m + '-[0-3][0-9]')
         && x.amt is number && x.amt > 0 && x.amt < 1000000000000 && x.cur is string && x.cur.size() == 3
-        && x.cat is string && x.cat.size() <= 60 && x.get('t', '').size() <= 200;
+        && x.cat is string && x.cat.size() <= 60 && x.get('t', '').size() <= 200 && (!('log' in x) || (x.log is list && x.log.size() <= 20));
     }
     match /rw_fin/{id} {
-      allow read: if rwGS() || (resource != null && rwCL(resource.data.c));
-      allow create: if rwExp(request.resource.data) && (rwGS() || (rwCL(request.resource.data.c) && request.resource.data.by == me() && rwOpenM(request.resource.data.c, request.resource.data.m)));
+      allow read: if rwFinR() || (resource != null && rwCL(resource.data.c));
+      allow create: if rwExp(request.resource.data) && (rwGS() || (rwCL(request.resource.data.c) && request.resource.data.by == me()
+        && !('q' in request.resource.data) && rwOpenM(request.resource.data.c, request.resource.data.m)));
+      // الرائد: يعدّل أو يعلّم الحذف في الشهر المفتوح، ولا يمس الاستفسار؛ ويردّ على الاستفسار في أي وقت
       allow update: if rwExp(request.resource.data) && request.resource.data.c == resource.data.c
-        && (rwGS() || (rwCL(resource.data.c) && rwOpenM(resource.data.c, resource.data.m) && rwOpenM(request.resource.data.c, request.resource.data.m)));
-      allow delete: if rwGS() || (rwCL(resource.data.c) && rwOpenM(resource.data.c, resource.data.m));
+        && (rwGS() || (rwCL(resource.data.c) && (
+             (rwOpenM(resource.data.c, resource.data.m) && rwOpenM(request.resource.data.c, request.resource.data.m)
+               && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['q', 'qat', 'qby', 'by']))
+             || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qa', 'qaat']))));
+      allow delete: if rwGS();
     }
     match /rw_fund/{id} {
-      allow read: if rwGS() || (resource != null && rwCL(resource.data.c));
-      allow write: if rwGS();
+      allow read: if rwFinR() || (resource != null && rwCL(resource.data.c));
+      allow create, delete: if rwGS();
+      // الرائد يؤكد الاستلام فقط: المبلغ الذي وصل وتاريخه
+      allow update: if rwGS() || (rwCL(resource.data.c) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ramt', 'rcur', 'rd', 'rby'])
+        && request.resource.data.ramt is number && request.resource.data.ramt > 0 && request.resource.data.rby == me());
     }
     match /rw_tokens/{t} {
       allow create, update: if (owner() || rwIn()) && request.resource.data.email == me() && request.resource.data.keys().hasOnly(['email', 'lang', 'at']);
