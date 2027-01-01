@@ -122,7 +122,8 @@ const OWNER = 'sidibey487@gmail.com';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const LANGS = ['ar', 'en', 'fr'];
-let L = localStorage.getItem('rw_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : (navigator.language || '').startsWith('en') ? 'en' : 'ar');
+// العربية هي اللغة الأساسية، ويغيّرها كل مستخدم بالزر فتُحفظ على جهازه
+let L = localStorage.getItem('rw_lang') || 'ar';
 
 // --- النصوص بثلاث لغات ---
 const TX = {
