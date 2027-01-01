@@ -122,7 +122,8 @@ service cloud.firestore {
     function rwAll() { return rwGS() || (rwIn() && rwU().role == 'obs'); }
     function rwCL(c) { return rwIn() && rwU().role == 'cl' && rwU().c == c; }
     function rwRep(id, x) {
-      return x.c is string && x.m is string && x.m.matches('20[0-9]{2}-(0[1-9]|1[0-2])')
+      return x.keys().hasOnly(['c', 'm', 'y', 'a', 'st', 'by', 'byName', 'at', 'sub', 'subBy', 'note', 'rev', 'revBy', 'src'])
+        && x.c is string && x.m is string && x.m.matches('20[0-9]{2}-(0[1-9]|1[0-2])')
         && id == x.c + '_' + x.m && x.y is string && x.m.matches(x.y + '-[0-9]{2}')
         && exists(/databases/$(database)/documents/rw_countries/$(x.c))
         && x.a is map && x.a.size() <= 60
@@ -148,13 +149,15 @@ service cloud.firestore {
       allow create, update: if (owner() || rwIn()) && request.resource.data.email == me() && request.resource.data.keys().hasOnly(['email', 'lang', 'at']);
       allow delete: if request.auth != null && resource.data.email == me();
     }
+    // الرائد لا يغيّر ملاحظة المشرف ولا بيانات الاعتماد
+    function rwKeep(x, o) { return x.get('note', '') == o.get('note', '') && x.get('rev', '') == o.get('rev', '') && x.get('revBy', '') == o.get('revBy', ''); }
     match /rw_reports/{id} {
       allow read: if rwAll() || (resource == null && rwCL(id.split('_')[0])) || (resource != null && rwCL(resource.data.c));
       // المشرف العام: كل شيء. الرائد: دولته فقط، ولا يعتمد، ولا يعدّل بعد الرفع إلا إذا أُعيد إليه
       allow create: if rwRep(id, request.resource.data)
-        && (rwGS() || (rwCL(request.resource.data.c) && request.resource.data.st in ['draft', 'submitted']));
+        && (rwGS() || (rwCL(request.resource.data.c) && request.resource.data.st in ['draft', 'submitted'] && rwKeep(request.resource.data, {})));
       allow update: if rwRep(id, request.resource.data) && request.resource.data.c == resource.data.c && request.resource.data.m == resource.data.m
-        && (rwGS() || (rwCL(resource.data.c) && resource.data.st in ['draft', 'returned']
+        && (rwGS() || (rwCL(resource.data.c) && resource.data.st in ['draft', 'returned'] && rwKeep(request.resource.data, resource.data)
              && (request.resource.data.st in ['draft', 'submitted'] || (request.resource.data.st == 'returned' && resource.data.st == 'returned'))));
       allow delete: if owner();
     }

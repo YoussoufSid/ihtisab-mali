@@ -92,11 +92,11 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 #print{display:none}
 @media print{
   body>*:not(#print){display:none!important}
-  #print{display:block;color:#000;font-size:12.5pt}
-  #print h1{font-size:18pt;margin:0 0 4px;text-align:center}
+  #print{display:block;color:#000;font-size:15pt;line-height:1.6}
+  #print h1{font-size:22pt;margin:0 0 4px;text-align:center}
   #print .pq{break-inside:avoid;margin:0 0 8px;border-bottom:1px solid #ccc;padding-bottom:6px}
   #print .pq div{white-space:pre-wrap}
-  #print table{font-size:10.5pt}#print th,#print td{border:1px solid #999;padding:4px 6px;white-space:normal}
+  #print table{font-size:12pt}#print th,#print td{border:1px solid #999;padding:4px 6px;white-space:normal}
   #print th{background:#eee;position:static;color:#000}
   @page{margin:14mm}
 }
@@ -153,7 +153,7 @@ const TX = {
   submit: ['رفع التقرير', 'Submit report', 'Envoyer le rapport'],
   submitQ: ['رفع التقرير للاعتماد؟ لن تستطيع تعديله إلا إذا أعاده المشرف.', 'Submit the report for approval? You cannot edit it unless the supervisor returns it.', "Envoyer le rapport ? Vous ne pourrez plus le modifier sauf s'il est renvoyé."],
   submitted: ['رُفع التقرير ✓', 'Report submitted ✓', 'Rapport envoyé ✓'],
-  emptyQ: ['بقيت أسئلة رقمية فارغة. ستُحسب صفراً. هل تتابع؟', 'Some number questions are empty and will count as zero. Continue?', 'Des questions numériques sont vides et compteront zéro. Continuer ?'],
+  emptyQ: ['بقيت أسئلة رقمية فارغة وستُحسب صفراً.', 'Some number questions are empty and will count as zero.', 'Des questions numériques sont vides et compteront zéro.'],
   saved: ['محفوظ ✓', 'Saved ✓', 'Enregistré ✓'],
   saving: ['يُحفظ…', 'Saving…', 'Enregistrement…'],
   savedLocal: ['⏳ محفوظ على الهاتف، يُرسل عند عودة الإنترنت', '⏳ Saved on the phone, will sync when online', '⏳ Enregistré sur le téléphone, envoi au retour du réseau'],
@@ -305,7 +305,7 @@ function onData(){
 function render(){
   document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
   $('#hT').textContent = t('app'); $('#hS').textContent = t('org'); document.title = t('app');
-  $('#langBtn').textContent = {ar: 'EN', en: 'FR', fr: 'ع'}[L];
+  $('#langBtn').textContent = '🌐 ' + {ar: 'EN', en: 'FR', fr: 'ع'}[L];
   $('#outBtn').hidden = !S.me; $('#outBtn').textContent = t('out');
   if (!S.me) return loginView();
   if (!role()) return notRegView();
@@ -524,10 +524,10 @@ document.addEventListener('click', async ev => {
   const yn = g('#form [data-yn]'); if (yn) { const box = yn.parentElement; box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === yn)); DRAFT = DRAFT || Object.assign({}, (S.R[rid(V.open.c, V.open.m)] || {}).a || {}); DRAFT[box.dataset.q] = yn.dataset.yn; queueSave(); return; }
   if (g('#subBtn')) {
     queueSave(); const a = DRAFT || {};
-    if (NUMQ.some(q => String(a[q.id] || '').trim() === '') && !confirm(t('emptyQ'))) return;
-    if (!confirm(t('submitQ'))) return;
+    const empty = NUMQ.some(q => String(a[q.id] || '').trim() === '');
+    if (!confirm((empty ? t('emptyQ').replace(/[؟?]\s*$/, '.') + '\n\n' : '') + t('submitQ'))) return;
     NUMQ.forEach(q => { if (String(a[q.id] || '').trim() === '') a[q.id] = '0'; }); DRAFT = a;
-    await flush({st: 'submitted', sub: new Date().toISOString(), subBy: S.me, note: ''}).catch(() => {});
+    await flush({st: 'submitted', sub: new Date().toISOString(), subBy: S.me}).catch(() => {});
     toast(t('submitted')); V.open = null; DRAFT = null; render(); scrollTo(0, 0); return;
   }
   if (g('#apBtn') || g('#retBtn') || g('#unBtn')) {
