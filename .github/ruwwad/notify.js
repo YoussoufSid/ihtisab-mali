@@ -31,6 +31,7 @@ const MSG = {
   fq: (l, q) => ({ar: ['استفسار عن مصروف', q], en: ['Query about an expense', q], fr: ['Question sur une dépense', q]}[l]),
   fqa: (l, c, a) => ({ar: [`رد على استفسار مالي — ${cName(c, l)}`, a], en: [`Reply to a finance query — ${cName(c, l)}`, a], fr: [`Réponse à une question financière — ${cName(c, l)}`, a]}[l]),
   bud: (l, c, p) => ({ar: [`الميزانية: ${cName(c, l)}`, `صُرف ${p}% من ميزانية السنة.`], en: [`Budget: ${cName(c, l)}`, `${p}% of the year’s budget has been spent.`], fr: [`Budget : ${cName(c, l)}`, `${p}% du budget annuel dépensé.`]}[l]),
+  bk: l => ({ar: ['النسخة الاحتياطية الأسبوعية', 'افتح «الإدارة» واضغط «نسخة احتياطية كاملة»، واحفظ الملف في مكان آمن.'], en: ['Weekly backup', 'Open “Admin”, tap “Full backup” and keep the file somewhere safe.'], fr: ['Sauvegarde hebdomadaire', 'Ouvrez « Gestion », touchez « Sauvegarde complète » et conservez le fichier.']}[l]),
   lateGS: (l, m, cs) => ({ar: ['دول لم ترفع تقريرها', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join('، ')}`], en: ['Countries without a report', `${mName(m, l)}: ${cs.map(c => cName(c, l)).join(', ')}`], fr: ['Pays sans rapport', `${mName(m, l)} : ${cs.map(c => cName(c, l)).join(', ')}`]}[l])
 };
 
@@ -86,6 +87,9 @@ const MSG = {
     if (x.m.startsWith(yr)) spentY[x.c] = (spentY[x.c] || 0) + (+x.usd || 0); });
   Object.entries(spentY).forEach(([c, v]) => { const b = +((CD[c] && CD[c].bud) || {})[yr] || 0; if (!b) return; const p = Math.round(v / b * 100);
     [80, 100].forEach(th => { if (p >= th) gss.forEach(g => push(g, `bud${th}_${c}_${yr}_${g}`, l => MSG.bud(l, c, p))); }); });
+
+  // 8) تذكير أسبوعي بالنسخة الاحتياطية (كل جمعة) → المشرف العام والمطوّر
+  if (new Date().getUTCDay() === 5) gss.forEach(g => push(g, `bk_${today}_${g}`, l => MSG.bk(l)));
 
   // 6) نشاط المتطوع اعتُمد → المتطوع
   const byVol = {};
