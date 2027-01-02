@@ -174,9 +174,10 @@ service cloud.firestore {
     }
     // المالية: الرائد لدولته في الشهر المفتوح (تقرير مسودة أو مُعاد، أو لا تقرير والشهر حالي أو سابق)، والمشرف العام لكل شيء
     function rwYM(y, mo) { return string(y) + '-' + (mo < 10 ? '0' + string(mo) : string(mo)); }
-    function rwPrevM() { return request.time.month() == 1 ? rwYM(request.time.year() - 1, 12) : rwYM(request.time.year(), request.time.month() - 1); }
+    // أقدم شهر يبقى مفتوحاً بلا تقرير: قبل ثلاثة أشهر
+    function rwOpenFrom() { return request.time.month() > 3 ? rwYM(request.time.year(), request.time.month() - 3) : rwYM(request.time.year() - 1, request.time.month() + 9); }
     function rwOpenM(c, m) { return exists(/databases/$(database)/documents/rw_reports/$(c + '_' + m))
-      ? get(/databases/$(database)/documents/rw_reports/$(c + '_' + m)).data.st in ['draft', 'returned'] : m >= rwPrevM(); }
+      ? get(/databases/$(database)/documents/rw_reports/$(c + '_' + m)).data.st in ['draft', 'returned'] : m >= rwOpenFrom(); }
     function rwFinR() { return rwGS() || (rwIn() && rwU().role == 'obs' && rwU().get('fin', false) == true); }
     function rwExp(x) {
       return x.keys().hasOnly(['c', 'm', 'd', 'cat', 'amt', 'cur', 'rate', 'usd', 'loc', 't', 'aid', 'by', 'byName', 'at', 'log', 'del', 'q', 'qat', 'qby', 'qa', 'qaat'])

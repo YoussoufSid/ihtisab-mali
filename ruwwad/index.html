@@ -182,7 +182,8 @@ const TX = {
   tYear: ['السنوي', 'Annual', 'Annuel'],
   tSet: ['الإدارة', 'Admin', 'Gestion'],
   statusM: ['حالة تقارير الشهر', "This month's reports", 'Rapports du mois'],
-  totals: ['المجموع من التقارير المرفوعة والمعتمدة', 'Totals from submitted and approved reports', 'Totaux des rapports envoyés et approuvés'],
+  totals: ['المجموع من التقارير المعتمدة', 'Totals from approved reports', 'Totaux des rapports approuvés'],
+  notCounted: ['تقارير مرفوعة بانتظار الاعتماد لا تدخل في الأرقام حتى تُعتمد:', 'Submitted reports awaiting approval are not counted until approved:', 'Rapports envoyés non comptés avant approbation :'],
   compare: ['المقارنة بين الدول', 'Country comparison', 'Comparaison des pays'],
   trend: ['تطور المؤشر شهراً بشهر', 'Indicator month by month', 'Indicateur mois par mois'],
   all: ['كل الدول', 'All countries', 'Tous les pays'],
@@ -264,7 +265,7 @@ const TX = {
   byCat: ['حسب البند', 'By category', 'Par rubrique'], expM: ['مصروفات الشهر', 'Expenses this month', 'Dépenses du mois'],
   funds: ['الأقساط المستلمة', 'Installments received', 'Versements reçus'], addFund: ['＋ تسجيل قسط مرسل', '＋ Record an installment sent', '＋ Enregistrer un versement'],
   noFund: ['لا أقساط بعد.', 'No installments yet.', 'Aucun versement.'], note2: ['ملاحظة', 'Note', 'Note'],
-  locked: ['هذا الشهر مقفل: رُفع تقريره أو مضى وقته، فلا تُسجَّل فيه مصروفات ولا تُعدَّل إلا إذا أُعيد التقرير.', 'This month is locked: its report was submitted or its time has passed. Expenses cannot be added or edited unless the report is returned.', 'Mois verrouillé : rapport envoyé ou délai passé. Aucune dépense ne peut être ajoutée ou modifiée sauf renvoi du rapport.'],
+  locked: ['هذا الشهر مقفل: رُفع تقريره، أو مضت عليه أكثر من ثلاثة أشهر دون تقرير. لا تُسجَّل فيه مصروفات ولا تُعدَّل إلا إذا أُعيد التقرير.', 'This month is locked: its report was submitted, or over three months passed without a report. Expenses cannot be added or edited unless the report is returned.', 'Mois verrouillé : rapport envoyé, ou plus de trois mois sans rapport. Aucune modification sauf renvoi du rapport.'],
   costAct: ['كلفة النشاط', 'Cost per activity', 'Coût par activité'], costBen: ['كلفة المستفيد', 'Cost per beneficiary', 'Coût par bénéficiaire'],
   finYear: ['المالية السنوية', 'Annual finance', 'Finances annuelles'], finRep: ['التقرير المالي', 'Financial report', 'Rapport financier'],
   cCur: ['عملة الدولة', 'Country currency', 'Devise du pays'], cBud: ['الميزانية المعتمدة للسنة بالدولار', 'Approved budget for the year (USD)', 'Budget annuel approuvé (USD)'],
@@ -276,6 +277,9 @@ const TX = {
   legacy: ['إجابات من الاستمارة السابقة', 'Answers from the previous form', 'Réponses de l’ancien formulaire'],
   addQ: ['سؤال إضافي', 'Additional', 'Supplémentaire'],
   writeAr: ['✍️ اكتب بالعربية، والأرقام باللاتينية (0-9).', '✍️ Please write in Arabic, with Latin digits (0-9).', '✍️ Écrivez en arabe, avec des chiffres latins (0-9).'],
+  keptHigher: ['أُبقيت أرقام يدوية أكبر من الأنشطة:', 'Hand-typed numbers higher than activities kept:', 'Chiffres saisis plus élevés conservés :'],
+  h_corrected: ['صحّحه المشرف', 'Corrected by supervisor', 'Corrigé par le superviseur'], correct: ['✎ تصحيح', '✎ Correct', '✎ Corriger'],
+  backup: ['⬇ نسخة احتياطية كاملة', '⬇ Full backup', '⬇ Sauvegarde complète'], backupHint: ['ملف فيه كل بيانات التطبيق (التقارير والأنشطة والخطط والمتطوعين والمالية والمستخدمين والدول). احفظه في مكان آمن كل أسبوع.', 'A file with all app data (reports, activities, plans, volunteers, finance, users, countries). Keep it somewhere safe every week.', 'Fichier avec toutes les données. Conservez-le en lieu sûr chaque semaine.'],
   notStarted: ['لم يبدأ هذا التقرير بعد.', 'This report has not been started yet.', "Ce rapport n'est pas encore commencé."],
   delPlanQ: ['حذف هذا الموعد من الخطة؟', 'Delete this plan item?', 'Supprimer cet élément du plan ?'],
   editAct: ['تعديل النشاط', 'Edit activity', "Modifier l'activité"],
@@ -363,7 +367,9 @@ const ATY = [['field',1,62,'نزول ميداني','Field outing','Sortie terrai
   ['wom',55,49,'نشاط الحسبة النسائية','Women’s hisba activity','Activité de hisba féminine'],['oth',0,51,'نشاط آخر','Other activity','Autre activité']];
 const ATM = Object.fromEntries(ATY.map(x => [x[0], x]));
 const aName = k => { const x = ATM[k]; return x ? x[3 + LANGS.indexOf(L)] : k; };
-const today = () => new Date().toISOString().slice(0, 10);
+// التاريخ بتوقيت جهاز المستخدم (توقيت دولته)، لا بتوقيت غرينتش
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => ymd(new Date());
 
 // --- العملات ---
 const CURC = {NG:'NGN',ML:'XOF',NE:'XOF',SN:'XOF',BF:'XOF',CI:'XOF',BJ:'XOF',TG:'XOF',GW:'XOF',GN:'GNF',GH:'GHS',TD:'XAF',CM:'XAF',CF:'XAF',CG:'XAF',GA:'XAF',
@@ -372,7 +378,7 @@ const CATS0 = ['نقل ومواصلات', 'طباعة ومنشورات', 'ضيا
 
 // --- الحالة ---
 const S = {me: null, u: null, C: {}, R: {}, U: {}, A: {}, P: {}, VL: [], F: {}, FD: {}, fx: {}, set: {due: 5}};
-let V = {frc: null, fy: THISM.slice(0, 4), exp: null, fund: false, fc: '', cEdit: null, tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
+let V = {gsEdit: null, gsOrig: null, frc: null, fy: THISM.slice(0, 4), exp: null, fund: false, fc: '', cEdit: null, tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
 const role = () => S.me === OWNER ? 'dev' : (S.u && S.u.role) || '';
 const isGS = () => ['dev', 'gs'].includes(role());
 const seesAll = () => ['dev', 'gs', 'obs'].includes(role());
@@ -380,7 +386,7 @@ const rid = (c, m) => `${c}_${m}`;
 const stOf = r => r ? (r.st || 'draft') : 'none';
 const cfg = c => (c && S.C[c]) || {};
 const dueOf = (m, c) => `${addM(m, 1)}-${String(cfg(c).due || S.set.due || 5).padStart(2, '0')}`;
-const isLate = (r, m, c) => !['submitted', 'approved'].includes(stOf(r)) && new Date().toISOString().slice(0, 10) > dueOf(m, c || (r && r.c));
+const isLate = (r, m, c) => !['submitted', 'approved'].includes(stOf(r)) && today() > dueOf(m, c || (r && r.c));
 // أسئلة دولة: الأساسية ناقص ما لا ينطبق، زائد أسئلتها الخاصة (قسم 9)
 const QSof = (c, m) => QA.filter(q => !(cfg(c).hide || []).includes(q.id) && !(q.yearly && m && !m.endsWith('-12'))).concat((cfg(c).extra || []).map((x, i) => ({id: 'x' + (i + 1), t: 't', s: SECS.length, ar: x, en: x, fr: x, custom: true})));
 const SECSof = c => (cfg(c).extra || []).length ? SECS.concat({ar: TX.secX[0], en: TX.secX[1], fr: TX.secX[2]}) : SECS;
@@ -479,7 +485,7 @@ async function pushToken(ask){
 }
 function clView(){
   const tabs = [['rep', t('tRep')], ['act', t('tAct') + (pendN() ? ` (${pendN()})` : '')], ['plan', t('tPlan')], ['vol', t('tVol')], ['fin', t('tFin')]];
-  const head = `${pushCard()}${welcome()}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-ctab="${k}" class="${V.ctab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const head = `${welcome()}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-ctab="${k}" class="${V.ctab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   if (V.ctab === 'act') return $('#app').innerHTML = head + actsHtml(true);
   if (V.ctab === 'plan') return $('#app').innerHTML = head + planHtml();
   if (V.ctab === 'vol') return $('#app').innerHTML = head + volsHtml();
@@ -488,7 +494,7 @@ function clView(){
 }
 function clRep(head){
   const c = S.u.c, m = V.m, r = S.R[rid(c, m)], st = stOf(r), n = answeredN(r || {c, m}), NQ = QSof(c, m).length;
-  const months = []; for (let i = 0; i < 12; i++) months.push(addM(DEFM, -i));
+  const months = []; for (let i = 0; i < 13; i++) months.push(addM(THISM, -i));
   const past = Object.values(S.R).filter(x => x.c === c && x.m !== m).sort((a, b) => b.m.localeCompare(a.m));
   $('#app').innerHTML = `${head}
   <div class="card">
@@ -508,7 +514,8 @@ function clRep(head){
 function reportView(c, m){
   const r = S.R[rid(c, m)], st = stOf(r), a = Object.assign({}, (r && r.a) || {}, DRAFT || {});
   render.key = rid(c, m) + st.replace('none', 'draft');
-  const canEdit = role() === 'cl' && S.u.c === c && ['none', 'draft', 'returned'].includes(st);
+  const gsFix = isGS() && st === 'submitted' && V.gsEdit === rid(c, m);
+  const canEdit = gsFix || (role() === 'cl' && S.u.c === c && ['none', 'draft', 'returned'].includes(st));
   const n = answeredN(r || {c, m}), QC = QSof(c, m);
   const secs = SECSof(c).map((s, si) => { const qs = QC.filter(q => q.s === si); if (!qs.length) return ''; const done = qs.filter(q => String(a[q.id] == null ? '' : a[q.id]).trim() !== '').length;
     return `<details class="sec" data-si="${si}"${si === 0 || !canEdit ? ' open' : ''}><summary><span>${si + 1}. ${esc(tq(s))}</span><span class="cnt">${done}/${qs.length}</span></summary>
@@ -531,8 +538,8 @@ function reportView(c, m){
   ${gsCountryBox(c, m)}
   ${st === 'none' && !canEdit ? `<div class="card"><p class="mut" style="margin:0">${t('notStarted')}</p></div>` : `<div id="form">${secs}</div>`}
   ${canEdit || gsAct ? `<div class="bar"><div class="in">
-    ${canEdit ? `<span class="sv" id="sv">${t('saved')}</span><button class="b" id="subBtn" type="button">${t('submit')}</button>` : ''}
-    ${gsAct && st === 'submitted' ? `<span class="sv"></span><button class="b b3" id="retBtn" type="button">${t('ret')}</button><button class="b" id="apBtn" type="button">${t('approve')}</button>` : ''}
+    ${canEdit && !gsFix ? `<span class="sv" id="sv">${t('saved')}</span><button class="b" id="subBtn" type="button">${t('submit')}</button>` : ''}
+    ${gsAct && st === 'submitted' ? `<span class="sv" id="sv"></span>${gsFix ? '' : `<button class="b b2" id="fixBtn" type="button">${t('correct')}</button>`}<button class="b b3" id="retBtn" type="button">${t('ret')}</button><button class="b" id="apBtn" type="button">${t('approve')}</button>` : ''}
     ${gsAct && st === 'approved' && isGS() ? `<span class="sv"></span><button class="b b2" id="unBtn" type="button">${t('reopen')}</button>` : ''}
   </div></div>` : ''}`;
 }
@@ -549,11 +556,13 @@ function qHtml(q, v, ed){
 // المشرف العام
 function gsView(){
   const tabs = [['dash', t('tDash')], ['year', t('tYear')]].concat(canFin() ? [['fin', t('tFin')]] : [], isGS() ? [['set', t('tSet')]] : []);
-  $('#app').innerHTML = `${V.tab === 'dash' ? pushCard() + welcome() : ''}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
+  $('#app').innerHTML = `${V.tab === 'dash' ? welcome() : ''}<div class="tabs">${tabs.map(([k, l]) => `<button type="button" data-tab="${k}" class="${V.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="tv"></div>`;
   ({dash: dashView, year: yearView, fin: canFin() ? finGsView : dashView, set: isGS() ? setView : dashView}[V.tab] || dashView)();
 }
 const monthOpts = sel => { const o = []; for (let i = 0; i < 24; i++) { const x = addM(DEFM, 1 - i); o.push(`<option value="${x}"${x === sel ? ' selected' : ''}>${mName(x)}</option>`); } return o.join(''); };
-const counted = r => r && ['submitted', 'approved'].includes(r.st);
+// الأرقام تُحسب من التقارير المعتمدة فقط؛ المرفوعة تُعدّ في الحالة لا في الأرقام
+const counted = r => r && r.st === 'approved';
+const submittedOrApproved = r => r && ['submitted', 'approved'].includes(r.st);
 function sumQ(qid, reps){ return reps.reduce((s, r) => s + num((r.a || {})[qid]), 0); }
 function dashView(){
   const m = V.m, cs = activeC();
@@ -561,14 +570,14 @@ function dashView(){
   const reps = cs.map(c => S.R[rid(c, m)]), cnt = {}; reps.forEach(r => cnt[stOf(r)] = (cnt[stOf(r)] || 0) + 1);
   const ok = reps.filter(counted);
   const top = NUMQ.map(q => ({q, v: sumQ(q.id, ok)}));
-  const sub = cs.filter(c => counted(S.R[rid(c, m)]));
+  const sub = cs.filter(c => counted(S.R[rid(c, m)])), waiting = cs.filter(c => (S.R[rid(c, m)] || {}).st === 'submitted').length;
   $('#tv').innerHTML = `
   <div class="card"><label>${t('month')}</label><select id="mSel">${monthOpts(m)}</select>
     <h3 style="margin-top:14px">${t('statusM')}</h3>
     <div class="sum">${['approved', 'submitted', 'returned', 'draft', 'none'].filter(s => cnt[s]).map(s => `<span><b>${cnt[s]}</b> <span class="pill st-${s}">${t('st_' + s)}</span></span>`).join('')}</div>
     <div class="clist">${cs.map(c => { const r = S.R[rid(c, m)]; return `<div class="it" data-open="${c}|${m}"><span class="flag">${cFlag(c)}</span><span class="nm">${esc(cName(c))}</span>${isLate(r, m, c) ? `<span class="late">${t('late')}</span>` : ''}${pill(r)}</div>`; }).join('')}</div>
     <p class="mut">${t('due')} ${dueOf(m)}</p></div>
-  <div class="card"><h3>${t('totals')} (${ok.length}/${cs.length})</h3>
+  <div class="card"><h3>${t('totals')} (${ok.length}/${cs.length})</h3>${waiting ? `<p class="mut">${t('notCounted')} ${waiting}</p>` : ''}
     ${top.some(x => x.v) ? `<div class="kp">${top.filter(x => x.v).map(x => `<div><b>${fmt(x.v)}</b><span>${esc(tq(x.q.k))}</span></div>`).join('')}</div>` : `<p class="mut">${t('noData')}</p>`}</div>
   ${sub.length > 1 ? `<div class="card"><h3>${t('compare')}</h3><div class="tw">${cmpTable(sub, c => [S.R[rid(c, m)]])}</div></div>` : ''}
   <div class="card chart"><h3>${t('trend')}</h3>
@@ -602,7 +611,7 @@ function yearView(){
     <div style="flex:0 0 auto;align-self:end" class="row"><button class="b b2" id="yXl" type="button">${t('excel')}</button><button class="b b2" id="yPr" type="button">${t('print')}</button></div></div>
     <h3 style="margin-top:14px">${t('annual')} ${y}</h3>
     <div class="tw"><table><thead><tr><th>${t('country')}</th><th class="n">${t('reportsN')}</th></tr></thead><tbody>
-    ${cs.map(c => `<tr><td>${cFlag(c)} ${esc(cName(c))}</td><td class="n">${(() => { const n = repsOf(c).filter(counted).length, d = y < THISM.slice(0, 4) ? 12 : y > THISM.slice(0, 4) ? 0 : +THISM.slice(5); return `${n} / ${Math.max(n, d)}`; })()}</td></tr>`).join('')}</tbody></table></div>
+    ${cs.map(c => `<tr><td>${cFlag(c)} ${esc(cName(c))}</td><td class="n">${(() => { const n = repsOf(c).filter(submittedOrApproved).length, d = y < THISM.slice(0, 4) ? 12 : y > THISM.slice(0, 4) ? 0 : +THISM.slice(5); return `${n} / ${Math.max(n, d)}`; })()}</td></tr>`).join('')}</tbody></table></div>
     ${cs.length ? `<h3 style="margin-top:16px">${t('chartBy')}</h3><select id="indSel">${NUMQ.map(q => `<option value="${q.id}"${q.id === V.ind ? ' selected' : ''}>${esc(tq(q.k))}</option>`).join('')}</select><div class="chart" id="yChart">${yearChart(cs, y)}</div>` : ''}
     ${(() => { const tc = cs.filter(c => tgRows(c, y).length); if (!tc.length) return ''; const qs = NUMQ.filter(q => tc.some(c => +((cfg(c).tg || {})[q.id]) > 0));
       return `<h3 style="margin-top:16px">${t('tgTbl')}</h3><div class="tw" id="yTg"><table><thead><tr><th></th>${tc.map(c => `<th class="n">${cFlag(c)} ${esc(cName(c))}</th>`).join('')}</tr></thead><tbody>${qs.map(q => `<tr><td>${esc(tq(q.k))}</td>${tc.map(c => { const x = tgRows(c, y).find(z => z.q.id === q.id); return `<td class="n">${x ? `${fmt(x.v)} / ${fmt(x.tg)} <b>${x.p}%</b>` : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`; })()}
@@ -643,6 +652,7 @@ function setView(){
   <div class="card"><h3>${t('countries')}</h3>
     <div class="clist">${cs.map(c => `<div class="it" data-ct="${c}"><span class="flag">${cFlag(c)}</span><span class="nm">✎ ${esc(cName(c))}</span><span class="pill ${S.C[c].on !== false ? 'st-approved' : 'st-none'}">${S.C[c].on !== false ? t('active') : t('stopped')}</span></div>${V.cEdit === c ? cSetHtml(c) : ''}`).join('')}</div>
     <div class="row" style="margin-top:10px"><select id="cAdd">${avail.map(x => `<option value="${x[0]}">${x[1]} ${esc(cName(x[0]))}</option>`).join('')}<option value="__new">${t('otherC')}</option></select><button class="b" style="flex:0 0 auto" id="cAddBtn" type="button">＋ ${t('addCountry')}</button></div></div>
+  <div class="card"><button class="b b2 w" id="bkBtn" type="button">${t('backup')}</button><p class="mut" style="margin:8px 0 0">${t('backupHint')}</p></div>
   <div class="card"><label>${t('cats')}</label><textarea dir="auto" id="catsIn" rows="5">${esc(catsList().join('\n'))}</textarea><p></p><button class="b b2" id="catsSave" type="button">${t('save')}</button></div>
   <div class="card"><label>${t('dueDay')}</label><div class="row"><input id="dueIn" inputmode="numeric" value="${S.set.due || 5}" maxlength="2" style="max-width:90px"><button class="b b2" style="flex:0 0 auto" id="dueSave" type="button">${t('save')}</button></div></div>`;
 }
@@ -660,7 +670,7 @@ function actRow(a, canAp){
     ${canDel ? `<button class="b b3" style="flex:0 0 auto;padding:7px 10px" data-adel="${a.id}" type="button" aria-label="${t('del')}">×</button>` : ''}</div>`;
 }
 function actsHtml(isCl){
-  const m = V.am, l = actsOf(m), pend = isCl ? Object.entries(S.A).map(([id, a]) => Object.assign({id}, a)).filter(a => a.c === myC() && a.st === 'pending') : [];
+  const m = V.m, l = actsOf(m), pend = isCl ? Object.entries(S.A).map(([id, a]) => Object.assign({id}, a)).filter(a => a.c === myC() && a.st === 'pending') : [];
   const rest = isCl ? l.filter(a => a.st !== 'pending') : l.filter(a => a.by === S.me);
   return `<button class="b w" id="newAct" type="button">${t('addAct')}</button><p></p>
   ${pend.length ? `<div class="card"><h3>${t('toApprove')} (${pend.length})</h3><div class="clist">${pend.map(a => actRow(a, true)).join('')}</div></div>` : ''}
@@ -668,7 +678,7 @@ function actsHtml(isCl){
   <div class="clist" style="margin-top:8px">${rest.map(a => actRow(a, false)).join('') || `<p class="mut">${t('noActs')}</p>`}</div></div>`;
 }
 function volView(){
-  $('#app').innerHTML = `${pushCard()}${welcome()}<div class="card"><div class="row"><div style="flex:0 0 auto" class="flag">${cFlag(myC())}</div><h2 style="margin:0">${esc(cName(myC()))}</h2></div><p class="mut" style="margin:4px 0 0">${esc((S.u && S.u.name) || S.me)} · ${t('r_vol')}</p></div>${actsHtml(false)}`;
+  $('#app').innerHTML = `${welcome()}<div class="card"><div class="row"><div style="flex:0 0 auto" class="flag">${cFlag(myC())}</div><h2 style="margin:0">${esc(cName(myC()))}</h2></div><p class="mut" style="margin:4px 0 0">${esc((S.u && S.u.name) || S.me)} · ${t('r_vol')}</p></div>${actsHtml(false)}`;
 }
 function actView(){
   const a = V.act, m = (a.d || today()).slice(0, 7), plan = ((S.P[rid(myC(), m)] || {}).items || []);
@@ -683,7 +693,7 @@ function actView(){
     <p></p><div class="row"><button class="b b2" id="aCancel" type="button">${t('cancel')}</button><button class="b" id="aSave" type="button">${t('save')}</button></div></div>`;
 }
 function planHtml(){
-  const c = myC(), m = V.am, pl = S.P[rid(c, m)] || {}, items = (pl.items || []).slice().sort((a, b) => a.d.localeCompare(b.d));
+  const c = myC(), m = V.m, pl = S.P[rid(c, m)] || {}, items = (pl.items || []).slice().sort((a, b) => a.d.localeCompare(b.d));
   const done = id => Object.values(S.A).some(a => a.pid === id && a.c === c);
   const st = p => done(p.id) ? 'done' : p.d < today() ? 'late' : 'todo', pc = {done: 'st-approved', late: 'st-returned', todo: 'st-none'};
   const dn = items.filter(p => done(p.id)).length;
@@ -717,9 +727,9 @@ const money = (v, cur) => `${Number(v || 0).toLocaleString('en-US', {maximumFrac
 const usd = v => (v < 0 ? '−$' : '$') + Math.abs(Number(v || 0)).toLocaleString('en-US', {maximumFractionDigits: 0});
 const catsList = () => (S.set.cats && S.set.cats.length ? S.set.cats : CATS0);
 const canFin = () => ['dev', 'gs', 'cl'].includes(role()) || (role() === 'obs' && !!(S.u && S.u.fin));
-const PREVM = addM(THISM, -1);
+const OPENFROM = addM(THISM, -3);
 // الشهر مفتوح: تقريره مسودة أو مُعاد، أو لا تقرير له وهو الشهر الحالي أو السابق
-const finOpen = (c, m) => { const r = S.R[rid(c, m)]; return r ? ['draft', 'returned'].includes(r.st || 'draft') : m >= PREVM; };
+const finOpen = (c, m) => { const r = S.R[rid(c, m)]; return r ? ['draft', 'returned'].includes(r.st || 'draft') : m >= OPENFROM; };
 const expAll = (c, pred) => Object.entries(S.F).map(([id, x]) => Object.assign({id}, x)).filter(x => x.c === c && pred(x)).sort((a, b) => b.d.localeCompare(a.d));
 const expOf = (c, pred) => expAll(c, x => !x.del && pred(x));
 const fundOf = (c, y) => Object.entries(S.FD).map(([id, x]) => Object.assign({id}, x)).filter(x => (!c || x.c === c) && (!y || x.d.startsWith(y))).sort((a, b) => b.d.localeCompare(a.d));
@@ -771,9 +781,10 @@ function finSummary(c, y){
     <p class="mut" style="margin:8px 0 0">${r ? `<span dir="ltr">1 USD = ${money(r, cur)}</span>` : (cur !== 'USD' ? t('noRate') : '')}${S.fx.d && cur !== 'USD' && !(+cfg(c).fxr > 0) ? ` · ${t('rateInfo')} ${esc(S.fx.d)}` : ''}</p></div>`;
 }
 function finClHtml(){
-  const c = myC(), m = V.am, y = m.slice(0, 4), all = expAll(c, x => x.m === m), l = all.filter(x => !x.del), open = finOpen(c, m), tot = l.reduce((s, x) => s + usdOf(x), 0), cats = {};
+  const c = myC(), m = V.m, y = m.slice(0, 4), all = expAll(c, x => x.m === m), l = all.filter(x => !x.del), open = finOpen(c, m), tot = l.reduce((s, x) => s + usdOf(x), 0), cats = {};
   l.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
-  const fd = fundOf(c, y), bc = (cfg(c).bc || {})[y];
+  // أقساط السنة، وكل قسط لم يُؤكَّد استلامه بعد أياً كانت سنته
+  const fd = fundOf(c, '').filter(x => x.d.startsWith(y) || !(+x.ramt > 0)), bc = (cfg(c).bc || {})[y];
   return `${finSummary(c, y)}${open ? `<button class="b w" id="newExp" type="button">${t('addExp')}</button><p></p>` : `<div class="note">${t('locked')}</div>`}
   <div class="card"><div class="row"><h3 style="margin:0">${t('expM')}</h3><select id="amSel" style="flex:0 0 auto;width:auto">${amOpts(m)}</select></div>
     <div class="clist" style="margin-top:8px">${l.map(x => expRow(x, open)).join('') || `<p class="mut">${t('noExp')}</p>`}</div>
@@ -861,6 +872,11 @@ function finBox(c, m){
   const tot = l.reduce((s, x) => s + usdOf(x), 0), cats = {}; l.forEach(x => cats[x.cat] = (cats[x.cat] || 0) + usdOf(x));
   return `<details class="sec"><summary><span>${t('expM')}</span><span class="cnt">${usd(tot)}</span></summary><div style="padding:0 16px 12px"><div class="tw">${catTable(cats, tot)}</div><div class="clist">${l.map(x => expRow(x, false, seesAll())).join('')}</div></div></details>`;
 }
+// ما غيّره المشرف: «رقم السؤال: القديم ← الجديد»
+function gsDiff(id){
+  const a = (S.R[id] || {}).a || {}, o = V.gsOrig || {};
+  return QA.filter(q => String(o[q.id] || '') !== String(a[q.id] || '')).map(q => `${qNo(q)}: ${String(o[q.id] || '—').slice(0, 20)} ← ${String(a[q.id] || '—').slice(0, 20)}`).join(' · ').slice(0, 290);
+}
 const hAdd = (r, s, note) => ((r && r.h) || []).concat(Object.assign({s, by: S.me, at: new Date().toISOString()}, note ? {note} : {})).slice(-50);
 const uName = e => (S.U[e] && S.U[e].name) || (S.u && e === S.me && S.u.name) || (e ? e.split('@')[0] : '');
 // إجابات أسئلة أُلغيت بالدمج (تقارير قديمة أو مرسلة من تطبيق مالي)
@@ -883,10 +899,21 @@ function tgCard(c, y){
   const rows = tgRows(c, y); if (!rows.length) return '';
   return `<div class="card"><h3>${t('targets')} ${y}</h3>${rows.map(x => `<div style="margin:8px 0"><div class="row" style="font-size:14px"><span>${esc(tq(x.q.k))}</span><span style="flex:0 0 auto" dir="ltr">${fmt(x.v)} / ${fmt(x.tg)} · ${x.p}%</span></div><div class="prog"><i style="width:${Math.min(100, x.p)}%"></i></div></div>`).join('')}</div>`;
 }
+// بطاقة واحدة في أعلى الشاشة: الترحيب أولاً (ومعه زر التذكيرات)، ثم زر التذكيرات وحده سطراً صغيراً
 function welcome(){
   const k = {cl: 'wel_cl', vol: 'wel_vol', gs: 'wel_gs', dev: 'wel_gs'}[role()]; if (!k) return '';
-  try { if (localStorage.getItem('rw_' + k)) return ''; } catch(e) {}
-  return `<div class="card ok" style="border-inline-start-width:4px"><p style="margin:0 0 10px">${t(k)}</p><button class="b b2" id="welBtn" data-k="${k}" type="button">${t('gotIt')}</button></div>`;
+  let seen = false; try { seen = !!localStorage.getItem('rw_' + k); } catch(e) {}
+  if (seen) return pushNeed() ? `<p style="margin:0 0 10px"><button class="b b2 w" id="pushBtn" type="button" style="padding:9px">${t('pushOn')}</button></p>` : '';
+  return `<div class="card ok" style="border-inline-start-width:4px"><p style="margin:0 0 10px">${t(k)}</p><div class="row"><button class="b" id="welBtn" data-k="${k}" type="button" style="flex:0 0 auto">${t('gotIt')}</button>${pushNeed() ? `<button class="b b2" id="pushBtn" type="button">${t('pushOn')}</button>` : ''}</div></div>`;
+}
+async function backupAll(){
+  const cols = ['rw_countries', 'rw_users', 'rw_reports', 'rw_acts', 'rw_plan', 'rw_vols', 'rw_fin', 'rw_fund', 'rw_settings'], out = {app: 'ruwwad-africa', at: new Date().toISOString(), by: S.me, data: {}};
+  try {
+    for (const k of cols) { if (TEST) { out.data[k] = TESTDB[k] || {}; continue; } const snap = await fs.collection(k).get(); out.data[k] = {}; snap.forEach(d => out.data[k][d.id] = d.data()); }
+  } catch(x) { return toast(t('err') + ' ' + (x.code || '')); }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], {type: 'application/json'})); a.download = `ruwwad-africa-backup-${today()}.json`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  try { localStorage.setItem('rw_lastbk', today()); } catch(e) {}
 }
 function exportExcel(){
   const y = V.y, reps = Object.values(S.R).filter(r => r.m.startsWith(y)).sort((a, b) => cName(a.c).localeCompare(cName(b.c), 'ar') || a.m.localeCompare(b.m));
@@ -929,11 +956,12 @@ function fillFromActs(){
   const nums = {}, txt = {};
   l.forEach(a => { const x = ATM[a.k]; if (!x) return; if (x[1]) nums[x[1]] = (nums[x[1]] || 0) + (+a.n || 1);
     if (x[2]) (txt[x[2]] = txt[x[2]] || []).push(`${[62, 66].includes(x[2]) ? aName(a.k) + ': ' : ''}${a.t || aName(a.k)}${a.p ? ' – ' + a.p : ''}${a.note && [20, 23, 47, 49, 51, 62].includes(x[2]) ? ' (' + a.note + ')' : ''}`); });
-  // نكتب فقط الأرقام التي لها أنشطة، ولا نمس ما كتبه الرائد بيده لغيرها
-  Object.entries(nums).forEach(([q, v]) => { DRAFT['q' + q] = String(v); });
+  // نكتب أرقام الأسئلة التي لها أنشطة، ولا ننقص رقماً كتبه الرائد بيده أكبر منها
+  let kept = 0; Object.entries(nums).forEach(([q, v]) => { const cur = num(DRAFT['q' + q]); if (cur > v) kept++; else DRAFT['q' + q] = String(v); });
+  fillFromActs.kept = kept;
   Object.entries(txt).forEach(([q, v]) => { if (!String(DRAFT['q' + q] || '').trim()) DRAFT['q' + q] = [...new Set(v)].join('\n'); });
   if (S.VL.length && !num(DRAFT.q48)) DRAFT.q48 = String(S.VL.length);
-  render.key = ''; render(); flush(); toast(t('filled'));
+  render.key = ''; render(); flush(); toast(t('filled') + (fillFromActs.kept ? ` · ${t('keptHigher')} ${fillFromActs.kept}` : ''));
 }
 
 // --- الطباعة ---
@@ -970,7 +998,8 @@ function queueSave(){
 function flush(extra){
   clearTimeout(svT); if (!V.open) return Promise.resolve();
   const {c, m} = V.open, id = rid(c, m), r = S.R[id];
-  const o = Object.assign({c, m, y: m.slice(0, 4), a: DRAFT || (r && r.a) || {}, at: new Date().toISOString(), by: S.me, byName: (S.u && S.u.name) || S.me}, r ? {} : {st: 'draft'}, extra || {});
+  const keepAuthor = r && isGS() && r.by && r.by !== S.me;  // تصحيح المشرف لا يغيّر صاحب التقرير
+  const o = Object.assign({c, m, y: m.slice(0, 4), a: DRAFT || (r && r.a) || {}, at: new Date().toISOString(), by: keepAuthor ? r.by : S.me, byName: keepAuthor ? r.byName : ((S.u && S.u.name) || S.me)}, r ? {} : {st: 'draft'}, extra || {});
   if (r && r.st && !extra) o.st = r.st;
   if (TEST || !S.R[id]) S.R[id] = Object.assign({}, r, o); else Object.assign(S.R[id], o);
   return write(DB.set('rw_reports', id, o, true));
@@ -999,7 +1028,8 @@ document.addEventListener('click', async ev => {
   if (g('#loginBtn')) { const au = firebase.auth(), p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt: 'select_account'});
     au.signInWithPopup(p).catch(x => { if (/popup/.test(x.code || '')) au.signInWithRedirect(p); else $('#loginErr').textContent = x.code || ''; }); return; }
   const op = g('[data-open]'); if (op) { const [c, m] = op.dataset.open.split('|'); V.open = {c, m}; DRAFT = null; render(); scrollTo(0, 0); return; }
-  if (g('#backBtn')) { if (DRAFT) await flush(); V.open = null; DRAFT = null; render(); scrollTo(0, 0); return; }
+  if (g('#backBtn')) { if (DRAFT) await flush();
+    if (V.gsEdit && V.open && V.gsEdit === rid(V.open.c, V.open.m)) { const id = V.gsEdit, ch = gsDiff(id); if (ch) { const o = {h: hAdd(S.R[id], 'corrected', ch)}; write(DB.set('rw_reports', id, o, true)); Object.assign(S.R[id], o); } V.gsEdit = null; } V.open = null; DRAFT = null; render(); scrollTo(0, 0); return; }
   if (g('#prBtn')) { if (DRAFT) flush(); return printReport(V.open.c, V.open.m); }
   const yn = g('#form [data-yn]'); if (yn) { const box = yn.parentElement; box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === yn)); DRAFT = DRAFT || Object.assign({}, (S.R[rid(V.open.c, V.open.m)] || {}).a || {}); DRAFT[box.dataset.q] = yn.dataset.yn; queueSave(); return; }
   if (g('#subBtn')) {
@@ -1010,11 +1040,14 @@ document.addEventListener('click', async ev => {
     await flush({st: 'submitted', sub: new Date().toISOString(), subBy: S.me, h: hAdd(S.R[rid(V.open.c, V.open.m)], 'submitted')}).catch(() => {});
     toast(t('submitted')); V.open = null; DRAFT = null; render(); scrollTo(0, 0); return;
   }
+  if (g('#fixBtn')) { const r = S.R[rid(V.open.c, V.open.m)]; V.gsEdit = rid(V.open.c, V.open.m); V.gsOrig = Object.assign({}, r.a || {}); DRAFT = null; render.key = ''; render(); return; }
   if (g('#apBtn') || g('#retBtn') || g('#unBtn')) {
     const {c, m} = V.open, id = rid(c, m); let o;
+    if (V.gsEdit === id && DRAFT) { await flush(); }
     if (g('#apBtn')) o = {st: 'approved', rev: new Date().toISOString(), revBy: S.me, note: '', h: hAdd(S.R[id], 'approved')};
     else if (g('#unBtn')) o = {st: 'submitted', h: hAdd(S.R[id], 'reopened')};
     else { const n = prompt(t('retQ')); if (!n || !n.trim()) return; o = {st: 'returned', rev: new Date().toISOString(), revBy: S.me, note: n.trim().slice(0, 1000), h: hAdd(S.R[id], 'returned', n.trim().slice(0, 300))}; }
+    if (V.gsEdit === id) { const ch = gsDiff(id); if (ch) { const hh = o.h || (S.R[id].h || []), last = o.h ? hh[hh.length - 1] : null; o.h = hAdd({h: last ? hh.slice(0, -1) : hh}, 'corrected', ch).concat(last ? [last] : []); } V.gsEdit = null; }
     if (DRAFT) { o.a = DRAFT; }
     write(DB.set('rw_reports', id, o, true)); Object.assign(S.R[id], o); DRAFT = null;
     if (!g('#unBtn')) V.open = null; render(); scrollTo(0, 0); return;
@@ -1037,7 +1070,7 @@ document.addEventListener('click', async ev => {
     if (!old) o.by = S.me;
     try { localStorage.setItem('rw_lastcat', o.cat); } catch(e) {}
     const id = V.exp.id || ('e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5));
-    write(DB.set('rw_fin', id, o)); S.F[id] = o; V.exp = null; V.am = o.m; toast(t('saved')); render(); return;
+    write(DB.set('rw_fin', id, o)); S.F[id] = o; V.exp = null; V.m = o.m; toast(t('saved')); render(); return;
   }
   // الحذف يُبقي أثراً: يُعلَّم المصروف محذوفاً ويُسجَّل من حذفه ومتى
   const edel = g('[data-edel]'); if (edel) { if (confirm(t('delExpQ'))) { const id = edel.dataset.edel, x = S.F[id], o = {del: true, log: ((x.log) || []).concat({a: 'd', by: S.me, at: new Date().toISOString()}).slice(-20)};
@@ -1050,7 +1083,7 @@ document.addEventListener('click', async ev => {
   if (g('#rCancel')) { V.frc = null; render(); return; }
   if (g('#rSave')) { const v = parseFloat(latin($('#rAmt').value).replace(/,/g, '')) || 0; if (!(v > 0)) return toast(t('recAmt'));
     const o = {ramt: v, rcur: curOf(myC()), rd: $('#rD').value, rby: S.me}; write(DB.set('rw_fund', V.frc, o, true)); Object.assign(S.FD[V.frc], o); V.frc = null; toast(t('saved')); render(); return; }
-  if (g('#stmtBtn')) return printStmt(myC(), V.am);
+  if (g('#stmtBtn')) return printStmt(myC(), V.m);
   if (g('#newFund')) { V.fund = true; render(); return; }
   if (g('#fCancel')) { V.fund = false; render(); return; }
   if (g('#fSave')) {
@@ -1069,7 +1102,7 @@ document.addEventListener('click', async ev => {
   // الأنشطة
   if (g('#newAct')) { let k = 'lec'; try { k = localStorage.getItem('rw_lastk') || 'lec'; } catch(e) {} V.act = {k, d: today(), n: 1}; render(); scrollTo(0, 0); return; }
   if (g('#welBtn')) { try { localStorage.setItem('rw_' + g('#welBtn').dataset.k, '1'); } catch(e) {} render(); return; }
-  const pdo = g('[data-pdo]'); if (pdo) { const p = ((S.P[rid(myC(), V.am)] || {}).items || []).find(x => x.id === pdo.dataset.pdo); if (p) { V.act = {k: p.k, t: p.t, d: p.d <= today() ? p.d : today(), n: 1, pid: p.id}; render(); scrollTo(0, 0); } return; }
+  const pdo = g('[data-pdo]'); if (pdo) { const p = ((S.P[rid(myC(), V.m)] || {}).items || []).find(x => x.id === pdo.dataset.pdo); if (p) { V.act = {k: p.k, t: p.t, d: p.d <= today() ? p.d : today(), n: 1, pid: p.id}; render(); scrollTo(0, 0); } return; }
   if (g('#aCancel')) { V.act = null; render(); return; }
   const aed = g('[data-aed]'); if (aed) { const a = S.A[aed.dataset.aed]; if (a) { V.act = Object.assign({}, a, {id: aed.dataset.aed}); render(); scrollTo(0, 0); } return; }
   if (g('#aSave')) {
@@ -1082,7 +1115,7 @@ document.addEventListener('click', async ev => {
     Object.assign(o, old ? {by: old.by, byName: old.byName, st: old.st, at: old.at || o.at} : {by: S.me, byName: (S.u && S.u.name) || S.me, st: role() === 'cl' ? 'approved' : 'pending'});
     if (o.st === 'approved' && role() === 'cl') o.ap = (old && old.ap) || S.me;
     const id = V.act.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
-    write(DB.set('rw_acts', id, o)); S.A[id] = o; V.act = null; V.am = o.m; toast(t('saved')); render(); return;
+    write(DB.set('rw_acts', id, o)); S.A[id] = o; V.act = null; V.m = o.m; toast(t('saved')); render(); return;
   }
   const aap = g('[data-aap]'); if (aap) { const id = aap.dataset.aap; write(DB.set('rw_acts', id, {st: 'approved', ap: S.me}, true)); S.A[id].st = 'approved'; render(); return; }
   const adel = g('[data-adel]'); if (adel) { if (confirm(t('delActQ'))) { const id = adel.dataset.adel; write(DB.del('rw_acts', id)); delete S.A[id]; render(); } return; }
@@ -1090,11 +1123,11 @@ document.addEventListener('click', async ev => {
   if (g('#pAddBtn')) { V.pAdd = true; render(); $('#pT') && $('#pT').focus(); return; }
   if (g('#pCancel')) { V.pAdd = false; render(); return; }
   if (g('#pSave')) {
-    const c = myC(), m = V.am, d = $('#pD').value; if (!d.startsWith(m)) return toast(t('aDate'));
+    const c = myC(), m = V.m, d = $('#pD').value; if (!d.startsWith(m)) return toast(t('aDate'));
     const pl = S.P[rid(c, m)] || {}, items = (pl.items || []).concat({id: Date.now().toString(36), k: $('#pK').value, t: $('#pT').value.trim().slice(0, 200), d});
     const o = {c, m, items, at: new Date().toISOString(), by: S.me}; write(DB.set('rw_plan', rid(c, m), o)); S.P[rid(c, m)] = o; V.pAdd = false; render(); return;
   }
-  const pdel = g('[data-pdel]'); if (pdel) { if (!confirm(t('delPlanQ'))) return; const c = myC(), m = V.am, pl = S.P[rid(c, m)] || {}, items = (pl.items || []).filter(x => x.id !== pdel.dataset.pdel);
+  const pdel = g('[data-pdel]'); if (pdel) { if (!confirm(t('delPlanQ'))) return; const c = myC(), m = V.m, pl = S.P[rid(c, m)] || {}, items = (pl.items || []).filter(x => x.id !== pdel.dataset.pdel);
     const o = {c, m, items, at: new Date().toISOString(), by: S.me}; write(DB.set('rw_plan', rid(c, m), o)); S.P[rid(c, m)] = o; render(); return; }
   // المتطوعون
   if (g('#vAddBtn')) { V.vEdit = S.VL.length; render(); $('#vN') && $('#vN').focus(); return; }
@@ -1111,6 +1144,7 @@ document.addEventListener('click', async ev => {
   }
   if (g('#yPr')) return printYear();
   if (g('#yXl')) return exportExcel();
+  if (g('#bkBtn')) return backupAll();
   // الإدارة
   const ue = g('[data-ue]'); if (ue) { const e = ue.dataset.ue, u = S.U[e], box = $('#uBox'); box.open = true; $('#uE').value = e; $('#uE').readOnly = true; $('#uN').value = u.name || ''; $('#uR').value = u.role; $('#uC').value = u.c || ''; $('#uFin').checked = !!u.fin; $('#uDel').hidden = u.role === 'gs' && role() !== 'dev'; box.scrollIntoView({block: 'center'}); return; }
   if (g('#uSave')) {
@@ -1145,7 +1179,7 @@ document.addEventListener('click', async ev => {
 document.addEventListener('change', ev => {
   const el = ev.target;
   if (el.id === 'mSel') { V.m = el.value; render(); }
-  else if (el.id === 'amSel') { V.am = el.value; render(); }
+  else if (el.id === 'amSel') { V.m = el.value; render(); }
   else if (el.id === 'fySel') { V.fy = el.value; render(); }
   else if (el.id === 'eCur') updUsd();
   else if (el.id === 'aPid') { const p = ((S.P[rid(myC(), ($('#aD').value || today()).slice(0, 7))] || {}).items || []).find(x => x.id === el.value); if (p) { $('#aK').value = p.k; if (!$('#aT').value) $('#aT').value = p.t || ''; } }
