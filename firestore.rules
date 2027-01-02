@@ -1,7 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function me() { return request.auth.token.email; }
+    // الهوية: بريد مؤكَّد فقط (Google مؤكَّد دائماً). حساب البريد وكلمة المرور لا يُعترف به قبل تأكيد بريده،
+    // وحسابات الهاتف الداخلية (@phone.ruwwad.app) ينشئها المشرف ويُتحقَّق من معرّفها في rwOk
+    function me() { return request.auth == null ? '' : ((request.auth.token.get('email_verified', false) == true || request.auth.token.get('email', '').matches('.*@phone[.]ruwwad[.]app$')) ? request.auth.token.get('email', '') : '_unverified_'); }
     function owner() { return request.auth != null && me() == 'sidibey487@gmail.com'; }
     function member() {
       return owner() || (request.auth != null && exists(/databases/$(database)/documents/users/$(me())));
@@ -116,7 +118,9 @@ service cloud.firestore {
       allow delete: if manager() || (member() && resource.data.by_user == me());
     }
     // ===== تطبيق رواد إفريقيا (مستقل: مجموعات rw_ فقط) =====
-    function rwIn() { return request.auth != null && exists(/databases/$(database)/documents/rw_users/$(me())); }
+    function rwPh() { return me().matches('.*@phone[.]ruwwad[.]app$'); }
+    function rwIn() { return request.auth != null && exists(/databases/$(database)/documents/rw_users/$(me()))
+      && (!rwPh() || get(/databases/$(database)/documents/rw_users/$(me())).data.get('uid', '') == request.auth.uid); }
     function rwU() { return get(/databases/$(database)/documents/rw_users/$(me())).data; }
     function rwGS() { return owner() || (rwIn() && rwU().role == 'gs'); }
     function rwAll() { return rwGS() || (rwIn() && rwU().role == 'obs'); }
@@ -204,6 +208,14 @@ service cloud.firestore {
       // الرائد يؤكد الاستلام فقط: المبلغ الذي وصل وتاريخه
       allow update: if rwGS() || (rwCL(resource.data.c) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ramt', 'rcur', 'rd', 'rby'])
         && request.resource.data.ramt is number && request.resource.data.ramt > 0 && request.resource.data.rby == me());
+    }
+    // كلمة مرور جديدة لحساب هاتف: يكتبها المشرف (أو الرائد لمتطوعه)، وتطبّقها خدمة الإشعارات ثم تحذفها
+    match /rw_pwreset/{e} {
+      allow create, update: if (rwGS() || (exists(/databases/$(database)/documents/rw_users/$(e))
+          && get(/databases/$(database)/documents/rw_users/$(e)).data.role == 'vol' && rwCL(get(/databases/$(database)/documents/rw_users/$(e)).data.c)))
+        && e.matches('.*@phone[.]ruwwad[.]app$') && request.resource.data.keys().hasOnly(['pw', 'by', 'at'])
+        && request.resource.data.pw is string && request.resource.data.pw.size() >= 6 && request.resource.data.pw.size() <= 40;
+      allow read, delete: if false;
     }
     match /rw_tokens/{t} {
       allow create, update: if (owner() || rwIn()) && request.resource.data.email == me() && request.resource.data.keys().hasOnly(['email', 'lang', 'at']);

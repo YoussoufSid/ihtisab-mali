@@ -38,6 +38,11 @@ const MSG = {
 (async () => {
   const [us, cs, rs, ts, ss, ns] = await Promise.all([db.collection('rw_users').get(), db.collection('rw_countries').get(), db.collection('rw_reports').get(),
     db.collection('rw_tokens').get(), db.collection('rw_settings').doc('main').get(), db.collection('rw_notif').where('at', '>=', addM(today.slice(0, 7), -3)).get()]);
+  // كلمات مرور جديدة لحسابات الهاتف: تُطبَّق ثم تُحذف فوراً
+  try { const pr = await db.collection('rw_pwreset').get();
+    for (const d of pr.docs) { try { const u = await app.auth().getUserByEmail(d.id); await app.auth().updateUser(u.uid, {password: d.data().pw}); console.log('pw reset ✓'); }
+      catch (e) { console.error('pw reset:', e.code || e.message); } await d.ref.delete(); } }
+  catch (e) { console.error('pwreset:', e.message); }
   // أسعار التحويل مقابل الدولار، مرة في اليوم (لتطبيق المالية)
   try { const fx = await db.collection('rw_settings').doc('fx').get();
     if (!fx.exists || fx.data().d !== today) { const r = await (await fetch('https://open.er-api.com/v6/latest/USD')).json();

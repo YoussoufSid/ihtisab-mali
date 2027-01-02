@@ -141,7 +141,7 @@ const TX = {
   org: ['مؤسسة النصيحة', 'Al-Nasiha Foundation', 'Fondation Al-Nasiha'],
   noData: ['لا أرقام بعد لهذا الشهر.', 'No figures yet for this month.', 'Pas encore de chiffres ce mois-ci.'],
   login: ['الدخول بحساب Google', 'Sign in with Google', 'Se connecter avec Google'],
-  loginHint: ['يدخل كل رائد بحسابه في Google الذي سجّله المشرف العام.', 'Each pioneer signs in with the Google account registered by the general supervisor.', 'Chaque pionnier se connecte avec le compte Google enregistré par le superviseur général.'],
+  loginHint: ['يدخل كل مستخدم بالطريقة التي سجّله بها المشرف: حساب Google، أو بريد آخر بكلمة مرور، أو رقم هاتف بكلمة مرور.', 'Each user signs in the way the supervisor registered them: a Google account, another email with a password, or a phone number with a password.', 'Chacun se connecte comme le superviseur l’a enregistré : compte Google, autre e-mail avec mot de passe, ou téléphone avec mot de passe.'],
   notReg: ['حسابك غير مسجّل بعد', 'Your account is not registered yet', "Votre compte n'est pas encore enregistré"],
   notRegHint: ['أرسل هذا البريد إلى المشرف العام ليضيفك:', 'Send this email to the general supervisor to be added:', 'Envoyez cet e-mail au superviseur général pour être ajouté :'],
   out: ['خروج', 'Sign out', 'Déconnexion'],
@@ -277,6 +277,26 @@ const TX = {
   legacy: ['إجابات من الاستمارة السابقة', 'Answers from the previous form', 'Réponses de l’ancien formulaire'],
   addQ: ['سؤال إضافي', 'Additional', 'Supplémentaire'],
   writeAr: ['✍️ اكتب بالعربية، والأرقام باللاتينية (0-9).', '✍️ Please write in Arabic, with Latin digits (0-9).', '✍️ Écrivez en arabe, avec des chiffres latins (0-9).'],
+  orPw: ['أو', 'or', 'ou'], loginPw: ['الدخول بالبريد أو رقم الهاتف', 'Sign in with email or phone number', 'Se connecter avec e-mail ou téléphone'],
+  ident: ['البريد الإلكتروني أو رقم الهاتف', 'Email or phone number', 'E-mail ou numéro de téléphone'], identHint: ['رقم الهاتف برمز الدولة، مثل 2348031234567', 'Phone with country code, e.g. 2348031234567', 'Téléphone avec indicatif, ex. 2348031234567'],
+  password: ['كلمة المرور', 'Password', 'Mot de passe'], signIn: ['دخول', 'Sign in', 'Connexion'],
+  firstTime: ['أول مرة بالبريد؟ أنشئ كلمة مرور', 'First time with email? Create a password', 'Première fois ? Créer un mot de passe'],
+  forgot: ['نسيت كلمة المرور', 'Forgot password', 'Mot de passe oublié'], resetSent: ['أُرسل رابط تغيير كلمة المرور إلى بريدك.', 'A password reset link was sent to your email.', 'Lien de réinitialisation envoyé.'],
+  phoneForgot: ['لمن يدخل برقم الهاتف: اطلب من المشرف كلمة مرور جديدة.', 'Phone sign-in: ask your supervisor for a new password.', 'Connexion par téléphone : demandez un nouveau mot de passe au superviseur.'],
+  pw6: ['كلمة المرور 6 أحرف على الأقل', 'Password must be at least 6 characters', 'Mot de passe : 6 caractères minimum'],
+  badIdent: ['اكتب بريداً صحيحاً أو رقم هاتف برمز الدولة', 'Enter a valid email or a phone number with country code', 'E-mail valide ou téléphone avec indicatif'],
+  verifyT: ['أكّد بريدك الإلكتروني', 'Confirm your email', 'Confirmez votre e-mail'], verifyHint: ['أرسلنا رابط تأكيد إلى بريدك. افتحه ثم عد إلى هنا واضغط «تحقّقت».', 'We sent a confirmation link to your email. Open it, then come back and tap “I confirmed”.', 'Un lien de confirmation a été envoyé. Ouvrez-le puis touchez « J’ai confirmé ».'],
+  verified: ['تحقّقت ✓', 'I confirmed ✓', 'J’ai confirmé ✓'], resend: ['أعد إرسال الرابط', 'Resend the link', 'Renvoyer le lien'],
+  authErr: ['تعذّر الدخول: البيانات غير صحيحة.', 'Could not sign in: wrong details.', 'Connexion impossible : identifiants incorrects.'],
+  exists: ['لهذا البريد حساب مسبقاً؛ ادخل بكلمة المرور أو اضغط «نسيت كلمة المرور».', 'This email already has an account; sign in or tap “Forgot password”.', 'Ce compte existe ; connectez-vous ou « Mot de passe oublié ».'],
+  phoneTaken: ['هذا الرقم له حساب مسبقاً. اطلب من المطوّر مراجعته.', 'This number already has an account. Ask the developer to check it.', 'Ce numéro a déjà un compte. Contactez le développeur.'],
+  userId: ['البريد (Gmail أو غيره) أو رقم الهاتف برمز الدولة', 'Email (Gmail or other) or phone with country code', 'E-mail (Gmail ou autre) ou téléphone avec indicatif'],
+  initPw: ['كلمة مرور أولية (لمن يدخل برقم الهاتف) — أبلغه بها', 'Initial password (for phone sign-in) — share it with them', 'Mot de passe initial (connexion par téléphone) — à lui communiquer'],
+  newPw: ['كلمة مرور جديدة (لمن يدخل برقم الهاتف)', 'New password (phone sign-in)', 'Nouveau mot de passe (téléphone)'],
+  pwQueued: ['سُجّلت كلمة المرور الجديدة، وتُفعَّل خلال ساعات.', 'New password recorded; it becomes active within hours.', 'Nouveau mot de passe enregistré ; actif sous quelques heures.'],
+  chPw: ['🔑 كلمة المرور', '🔑 Password', '🔑 Mot de passe'], chPwQ: ['كلمة المرور الجديدة (6 أحرف على الأقل):', 'New password (at least 6 characters):', 'Nouveau mot de passe (6 caractères min.) :'],
+  chPwOk: ['غُيّرت كلمة المرور ✓', 'Password changed ✓', 'Mot de passe modifié ✓'], reLogin: ['لأمانك: اخرج ثم ادخل من جديد، ثم غيّر كلمة المرور.', 'For security, sign out and in again, then change the password.', 'Par sécurité, reconnectez-vous puis changez le mot de passe.'],
+  volId: ['بريد أو رقم هاتف ليسجّل أنشطته بنفسه (اختياري)', 'Email or phone so they can record activities (optional)', 'E-mail ou téléphone pour enregistrer ses activités (facultatif)'],
   keptHigher: ['أُبقيت أرقام يدوية أكبر من الأنشطة:', 'Hand-typed numbers higher than activities kept:', 'Chiffres saisis plus élevés conservés :'],
   h_corrected: ['صحّحه المشرف', 'Corrected by supervisor', 'Corrigé par le superviseur'], correct: ['✎ تصحيح', '✎ Correct', '✎ Corriger'],
   backup: ['⬇ نسخة احتياطية كاملة', '⬇ Full backup', '⬇ Sauvegarde complète'], backupHint: ['ملف فيه كل بيانات التطبيق (التقارير والأنشطة والخطط والمتطوعين والمالية والمستخدمين والدول). احفظه في مكان آمن كل أسبوع.', 'A file with all app data (reports, activities, plans, volunteers, finance, users, countries). Keep it somewhere safe every week.', 'Fichier avec toutes les données. Conservez-le en lieu sûr chaque semaine.'],
@@ -376,8 +396,20 @@ const CURC = {NG:'NGN',ML:'XOF',NE:'XOF',SN:'XOF',BF:'XOF',CI:'XOF',BJ:'XOF',TG:
   MR:'MRU',GM:'GMD',SL:'SLE',LR:'LRD',SD:'SDG',ET:'ETB',SO:'SOS',DJ:'DJF',KE:'KES',TZ:'TZS',UG:'UGX',MZ:'MZN',MG:'MGA',KM:'KMF',CD:'CDF',ZA:'ZAR',MW:'MWK',RW:'RWF',BI:'BIF'};
 const CATS0 = ['نقل ومواصلات', 'طباعة ومنشورات', 'ضيافة وإطعام', 'قاعات وتجهيزات', 'إعلام وإعلانات', 'مكافآت ومحفزات', 'اتصالات وإنترنت', 'أخرى'];
 
+// --- هوية الدخول: بريد حقيقي، أو رقم هاتف يُحوَّل إلى بريد داخلي ---
+const PHD = '@phone.ruwwad.app';
+function toIdent(v){ v = latin(String(v || '')).trim().toLowerCase(); if (v.includes('@')) return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v) ? v : '';
+  const d = v.replace(/[^0-9]/g, '').replace(/^00/, ''); return d.length >= 8 && d.length <= 15 ? d + PHD : ''; }
+const isPhoneId = e => String(e || '').endsWith(PHD);
+const showId = e => isPhoneId(e) ? '+' + e.slice(0, -PHD.length) : e;
+async function makePhoneAccount(em, pw){
+  if (TEST) return 'test-uid-' + em;
+  const sec = firebase.apps.find(a => a.name === 'sec') || firebase.initializeApp(window.FIREBASE_CONFIG, 'sec');
+  const cr = await sec.auth().createUserWithEmailAndPassword(em, pw); const uid = cr.user.uid; await sec.auth().signOut(); return uid;
+}
+
 // --- الحالة ---
-const S = {me: null, u: null, C: {}, R: {}, U: {}, A: {}, P: {}, VL: [], F: {}, FD: {}, fx: {}, set: {due: 5}};
+const S = {verify: null, me: null, u: null, C: {}, R: {}, U: {}, A: {}, P: {}, VL: [], F: {}, FD: {}, fx: {}, set: {due: 5}};
 let V = {gsEdit: null, gsOrig: null, frc: null, fy: THISM.slice(0, 4), exp: null, fund: false, fc: '', cEdit: null, tab: 'dash', ctab: 'rep', m: DEFM, am: THISM, y: DEFM.slice(0, 4), ind: 'q1', open: null, c: '', act: null, pAdd: false, vEdit: null};
 const role = () => S.me === OWNER ? 'dev' : (S.u && S.u.role) || '';
 const isGS = () => ['dev', 'gs'].includes(role());
@@ -402,7 +434,7 @@ const DB = {
     return fs.collection(col).doc(id).set(o, {merge: !!merge}); },
   del(col, id){ if (TEST) { delete TESTDB[col][id]; setTimeout(onData); return Promise.resolve(); } return fs.collection(col).doc(id).delete(); }
 };
-const TESTDB = {rw_countries: {}, rw_reports: {}, rw_users: {}, rw_settings: {}, rw_acts: {}, rw_plan: {}, rw_vols: {}, rw_fin: {}, rw_fund: {}};
+const TESTDB = {rw_countries: {}, rw_reports: {}, rw_users: {}, rw_settings: {}, rw_acts: {}, rw_plan: {}, rw_vols: {}, rw_fin: {}, rw_fund: {}, rw_pwreset: {}};
 function write(p){
   // لا ننتظر الخادم حين يكون الهاتف بلا إنترنت: الحفظ على الهاتف فوري ويُرسل لاحقاً
   PEND++; showSave();
@@ -451,6 +483,8 @@ function render(){
   $('#hS').textContent = S.me && role() ? `${(S.u && S.u.name) || S.me.split('@')[0]} · ${t('r_' + role())}${S.u && S.u.c && ['cl', 'vol'].includes(role()) ? ' · ' + cName(S.u.c) : ''}` : t('org');
   $('#langBtn').textContent = '🌐 ' + {ar: 'EN', en: 'FR', fr: 'ع'}[L];
   $('#outBtn').hidden = !S.me; $('#outBtn').textContent = t('out');
+  const pwU = !TEST && S.me && firebase.auth().currentUser && firebase.auth().currentUser.providerData.some(p => p.providerId === 'password');
+  let cb = $('#pwBtn'); if (!cb) { cb = document.createElement('button'); cb.id = 'pwBtn'; cb.type = 'button'; $('#outBtn').before(cb); } cb.hidden = !pwU; cb.textContent = t('chPw');
   if (!S.me) return loginView();
   if (!role()) return notRegView();
   if (V.open) return reportView(V.open.c, V.open.m);
@@ -461,11 +495,20 @@ function render(){
   return clView();
 }
 function loginView(){
+  if (S.verify) return $('#app').innerHTML = `<div class="login card"><h2>${t('verifyT')}</h2><p class="mut">${t('verifyHint')}</p><p dir="ltr"><b>${esc(S.verify)}</b></p>
+    <button class="b w" id="vfDone" type="button">${t('verified')}</button><p></p><button class="b b2" id="vfResend" type="button">${t('resend')}</button> <button class="b b2" id="outBtn2" type="button">${t('out')}</button><p id="loginErr" class="late"></p></div>`;
   $('#app').innerHTML = `<div class="login"><img src="logo.png" alt=""><h2>${t('app')}</h2><p class="mut">${t('org')}</p>
-    <button class="b w" id="loginBtn" type="button">${t('login')}</button><p class="mut">${t('loginHint')}</p><p id="loginErr" class="late"></p></div>`;
+    <button class="b w" id="loginBtn" type="button">${t('login')}</button>
+    <p class="mut" style="margin:14px 0 8px">— ${t('orPw')} —</p>
+    <div class="card" style="text-align:start"><b>${t('loginPw')}</b>
+      <label>${t('ident')}</label><input id="lgId" dir="ltr" autocomplete="username" inputmode="email"><p class="mut" style="margin:4px 0 0;font-size:12.5px">${t('identHint')}</p>
+      <label>${t('password')}</label><input id="lgPw" type="password" dir="ltr" autocomplete="current-password">
+      <p></p><button class="b w" id="pwLogin" type="button">${t('signIn')}</button>
+      <div class="row" style="margin-top:10px;font-size:14px"><a href="#" id="pwSignup" style="color:var(--g)">${t('firstTime')}</a><a href="#" id="pwReset" style="color:var(--g);text-align:end">${t('forgot')}</a></div></div>
+    <p class="mut">${t('loginHint')}</p><p id="loginErr" class="late"></p></div>`;
 }
 function notRegView(){
-  $('#app').innerHTML = `<div class="login card"><h2>${t('notReg')}</h2><p class="mut">${t('notRegHint')}</p><p dir="ltr"><b>${esc(S.me)}</b></p></div>`;
+  $('#app').innerHTML = `<div class="login card"><h2>${t('notReg')}</h2><p class="mut">${t('notRegHint')}</p><p dir="ltr"><b>${esc(showId(S.me))}</b></p><button class="b b2" id="outBtn2" type="button">${t('out')}</button></div>`;
 }
 
 // رائد الدولة: شاشة واحدة
@@ -641,9 +684,10 @@ function setView(){
   const avail = CL.filter(x => !S.C[x[0]]);
   $('#tv').innerHTML = `
   <div class="card"><h3>${t('users')}</h3>
-    <div class="clist">${us.map(([e, u]) => `<div class="it" data-ue="${esc(e)}"><span class="nm">${esc(u.name || e)}<br><span class="mut" dir="ltr">${esc(e)}</span></span><span class="mut">${t('r_' + u.role)}${u.c ? ' · ' + cFlag(u.c) : ''}</span></div>`).join('') || `<p class="mut">${t('none')}</p>`}</div>
+    <div class="clist">${us.map(([e, u]) => `<div class="it" data-ue="${esc(e)}"><span class="nm">${esc(u.name || e)}<br><span class="mut" dir="ltr">${esc(showId(e))}</span></span><span class="mut">${t('r_' + u.role)}${u.c ? ' · ' + cFlag(u.c) : ''}</span></div>`).join('') || `<p class="mut">${t('none')}</p>`}</div>
     <details style="margin-top:10px" id="uBox"><summary class="b b2" style="display:inline-block">＋ ${t('addUser')}</summary>
-      <label>${t('email')}</label><input id="uE" type="email" dir="ltr" autocomplete="off">
+      <label>${t('userId')}</label><input id="uE" dir="ltr" autocomplete="off">
+      <label id="uPwL">${t('initPw')}</label><input id="uPw" dir="ltr" autocomplete="new-password" maxlength="40">
       <label>${t('name')}</label><input dir="auto" id="uN" maxlength="80">
       <div class="row"><div><label>${t('role')}</label><select id="uR"><option value="cl">${t('r_cl')}</option><option value="obs">${t('r_obs')}</option>${role() === 'dev' ? `<option value="gs">${t('r_gs')}</option>` : ''}</select></div>
       <div style="flex:0 0 100%"><label class="hq" style="display:flex"><input type="checkbox" id="uFin"> ${t('seeFin')} (${t('r_obs')})</label></div><div><label>${t('country')}</label><select id="uC"><option value=""></option>${cs.map(c => `<option value="${c}">${esc(cName(c))}</option>`).join('')}</select></div></div>
@@ -713,7 +757,8 @@ function volsHtml(){
     ${f ? `<div id="volForm" style="margin-top:12px"><label>${t('name')}</label><input dir="auto" id="vN" maxlength="80" value="${esc(f.n || '')}">
       <div class="row"><div><label>${t('phone')}</label><input id="vPh" maxlength="30" dir="ltr" inputmode="tel" value="${esc(f.ph || '')}"></div><div><label>${t('city')}</label><input dir="auto" id="vC" maxlength="60" value="${esc(f.city || '')}"></div></div>
       ${(cfg(myC()).regions || []).length ? `<label>${t('region')}</label><select id="vR"><option value=""></option>${cfg(myC()).regions.map(x => `<option${x === f.r ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
-      <label>${t('volEmail')}</label><input id="vE" type="email" dir="ltr" maxlength="120" value="${esc(f.e || '')}"${f.e ? ' readonly' : ''}>
+      <label>${t('volId')}</label><input id="vE" dir="ltr" maxlength="120" value="${esc(showId(f.e || ''))}"${f.e ? ' readonly' : ''}>
+      <label>${f.e && isPhoneId(f.e) ? t('newPw') : t('initPw')}</label><input id="vPw" dir="ltr" autocomplete="new-password" maxlength="40">
       <p></p><div class="row"><button class="b b2" id="vCancel" type="button">${t('cancel')}</button>${e < L2.length ? `<button class="b b3" id="vDel" type="button">${t('del')}</button>` : ''}<button class="b" id="vSave" type="button">${t('save')}</button></div></div>`
       : `<p></p><button class="b b2 w" id="vAddBtn" type="button">${t('volAdd')}</button>`}</div>`;
 }
@@ -1025,6 +1070,21 @@ document.addEventListener('click', async ev => {
   if (g('#langBtn')) { L = LANGS[(LANGS.indexOf(L) + 1) % 3]; localStorage.setItem('rw_lang', L); pushToken(false).catch(() => {}); return render(); }
   if (g('#pushBtn')) { let ok = false; try { ok = await pushToken(true); } catch(x) {} toast(ok ? t('pushOk') : t('pushNo')); render(); return; }
   if (g('#outBtn')) { if (confirm(t('out') + (L === 'ar' ? '؟' : ' ?'))) { TEST ? location.reload() : firebase.auth().signOut(); } return; }
+  const errL = x => { const e = $('#loginErr'); if (e) e.textContent = x; };
+  if (g('#pwLogin') || g('#pwSignup')) { ev.preventDefault();
+    const em = toIdent($('#lgId').value), pw = $('#lgPw').value; if (!em) return errL(t('badIdent')); if (pw.length < 6) return errL(t('pw6'));
+    const au = firebase.auth();
+    try { if (g('#pwSignup')) { if (isPhoneId(em)) return errL(t('phoneForgot')); const cr = await au.createUserWithEmailAndPassword(em, pw); await cr.user.sendEmailVerification(); }
+      else await au.signInWithEmailAndPassword(em, pw); }
+    catch(x) { errL(x.code === 'auth/email-already-in-use' ? t('exists') : /wrong-password|user-not-found|invalid-credential|invalid-login/.test(x.code || '') ? t('authErr') : (x.code || '')); }
+    return; }
+  if (g('#pwReset')) { ev.preventDefault(); const em = toIdent($('#lgId').value); if (!em) return errL(t('badIdent')); if (isPhoneId(em)) return errL(t('phoneForgot'));
+    try { await firebase.auth().sendPasswordResetEmail(em); errL(t('resetSent')); } catch(x) { errL(t('resetSent')); } return; }
+  if (g('#vfDone')) { const u = firebase.auth().currentUser; if (u) { await u.reload(); await u.getIdToken(true); authChanged(firebase.auth().currentUser); } return; }
+  if (g('#vfResend')) { const u = firebase.auth().currentUser; if (u) { try { await u.sendEmailVerification(); errL(t('resetSent').replace(/.*/, '✓')); } catch(x) { errL(x.code || ''); } } return; }
+  if (g('#outBtn2')) { TEST ? location.reload() : firebase.auth().signOut(); return; }
+  if (g('#pwBtn')) { const np = prompt(t('chPwQ')) || ''; if (!np) return; if (np.length < 6) return toast(t('pw6'));
+    try { await firebase.auth().currentUser.updatePassword(np); toast(t('chPwOk')); } catch(x) { toast(x.code === 'auth/requires-recent-login' ? t('reLogin') : (x.code || '')); } return; }
   if (g('#loginBtn')) { const au = firebase.auth(), p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt: 'select_account'});
     au.signInWithPopup(p).catch(x => { if (/popup/.test(x.code || '')) au.signInWithRedirect(p); else $('#loginErr').textContent = x.code || ''; }); return; }
   const op = g('[data-open]'); if (op) { const [c, m] = op.dataset.open.split('|'); V.open = {c, m}; DRAFT = null; render(); scrollTo(0, 0); return; }
@@ -1136,27 +1196,35 @@ document.addEventListener('click', async ev => {
   if (g('#vSave') || g('#vDel')) {
     const c = myC(), L2 = S.VL.slice(), i = V.vEdit, old = L2[i] || {};
     if (g('#vDel')) { if (!confirm(t('delVolQ'))) return; L2.splice(i, 1); if (old.e) write(DB.del('rw_users', old.e)); }
-    else { const v = {n: $('#vN').value.trim().slice(0, 80), ph: $('#vPh').value.trim().slice(0, 30), city: $('#vC').value.trim().slice(0, 60), e: $('#vE').value.trim().toLowerCase(), r: ($('#vR') && $('#vR').value) || ''};
-      if (!v.n) return toast(t('name')); if (v.e && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v.e)) return toast(t('badEmail'));
+    else { const raw = $('#vE').value.trim(), pw = $('#vPw').value.trim(), v = {n: $('#vN').value.trim().slice(0, 80), ph: $('#vPh').value.trim().slice(0, 30), city: $('#vC').value.trim().slice(0, 60), e: old.e || (raw ? toIdent(raw) : ''), r: ($('#vR') && $('#vR').value) || ''};
+      if (!v.n) return toast(t('name')); if (raw && !v.e) return toast(t('badIdent'));
       if (v.e && S.U[v.e] && S.U[v.e].role !== 'vol') return toast(t('noPerm'));
-      L2[i] = v; if (v.e && !old.e) write(DB.set('rw_users', v.e, {name: v.n, role: 'vol', c, at: new Date().toISOString(), by: S.me})); }
+      const uo = {name: v.n, role: 'vol', c, at: new Date().toISOString(), by: S.me};
+      if (v.e && isPhoneId(v.e)) { uo.ph = showId(v.e);
+        if (!old.e) { if (pw.length < 6) return toast(t('pw6')); try { uo.uid = await makePhoneAccount(v.e, pw); } catch(x) { return toast(x.code === 'auth/email-already-in-use' ? t('phoneTaken') : (x.code || '')); } }
+        else if (pw) { if (pw.length < 6) return toast(t('pw6')); write(DB.set('rw_pwreset', v.e, {pw, by: S.me, at: new Date().toISOString()})); toast(t('pwQueued')); } }
+      L2[i] = v; if (v.e && (!old.e || isPhoneId(v.e))) write(DB.set('rw_users', v.e, uo, true)); }
     write(DB.set('rw_vols', c, {list: L2, at: new Date().toISOString(), by: S.me})); S.VL = L2; if (TEST) TESTDB.rw_vols[c] = {list: L2}; V.vEdit = null; render(); return;
   }
   if (g('#yPr')) return printYear();
   if (g('#yXl')) return exportExcel();
   if (g('#bkBtn')) return backupAll();
   // الإدارة
-  const ue = g('[data-ue]'); if (ue) { const e = ue.dataset.ue, u = S.U[e], box = $('#uBox'); box.open = true; $('#uE').value = e; $('#uE').readOnly = true; $('#uN').value = u.name || ''; $('#uR').value = u.role; $('#uC').value = u.c || ''; $('#uFin').checked = !!u.fin; $('#uDel').hidden = u.role === 'gs' && role() !== 'dev'; box.scrollIntoView({block: 'center'}); return; }
+  const ue = g('[data-ue]'); if (ue) { const e = ue.dataset.ue, u = S.U[e], box = $('#uBox'); box.open = true; $('#uE').value = showId(e); $('#uE').readOnly = true; $('#uPwL').textContent = t('newPw'); $('#uPw').value = ''; $('#uN').value = u.name || ''; $('#uR').value = u.role; $('#uC').value = u.c || ''; $('#uFin').checked = !!u.fin; $('#uDel').hidden = u.role === 'gs' && role() !== 'dev'; box.scrollIntoView({block: 'center'}); return; }
   if (g('#uSave')) {
-    const e = $('#uE').value.trim().toLowerCase(), o = {name: $('#uN').value.trim().slice(0, 80), role: $('#uR').value, c: $('#uC').value};
+    const e = toIdent($('#uE').value), pw = $('#uPw').value.trim(), o = {name: $('#uN').value.trim().slice(0, 80), role: $('#uR').value, c: $('#uC').value};
     if (o.role === 'obs') o.fin = $('#uFin').checked;
-    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return toast(t('badEmail'));
+    if (!e) return toast(t('badIdent'));
+    if (isPhoneId(e)) { const ex = S.U[e];
+      if (!ex || !ex.uid) { if (pw.length < 6) return toast(t('pw6')); try { o.uid = await makePhoneAccount(e, pw); } catch(x) { return toast(x.code === 'auth/email-already-in-use' ? t('phoneTaken') : (x.code || '')); } }
+      else if (pw) { if (pw.length < 6) return toast(t('pw6')); write(DB.set('rw_pwreset', e, {pw, by: S.me, at: new Date().toISOString()})); toast(t('pwQueued')); }
+      o.ph = showId(e); }
     if (o.role === 'cl' && !o.c) return toast(t('needC'));
     if (o.role !== 'cl') o.c = o.c || '';
     o.at = new Date().toISOString(); o.by = S.me;
-    write(DB.set('rw_users', e, o)); toast(t('saved')); V.tab = 'set'; return render();
+    write(DB.set('rw_users', e, o, true)); toast(t('saved')); V.tab = 'set'; return render();
   }
-  if (g('#uDel')) { const e = $('#uE').value.trim().toLowerCase(); if (confirm(t('delQ'))) { write(DB.del('rw_users', e)); render(); } return; }
+  if (g('#uDel')) { const e = toIdent($('#uE').value); if (confirm(t('delQ'))) { write(DB.del('rw_users', e)); render(); } return; }
   if (g('#cAddBtn')) { let c = $('#cAdd').value, o = {on: true, at: new Date().toISOString()};
     if (c === '__new') { const n = (prompt(t('otherCQ')) || '').trim().slice(0, 60); if (!n) return; c = 'X' + Date.now().toString(36).toUpperCase().slice(-5); o.name = n; }
     if (c) write(DB.set('rw_countries', c, o)); return; }
@@ -1194,6 +1262,13 @@ addEventListener('pagehide', () => { if (DRAFT) flush(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && DRAFT) flush(); });
 
 // --- التشغيل ---
+// حساب بالبريد وكلمة المرور لا يدخل حتى يؤكد بريده (حسابات الهاتف ينشئها المشرف، فلا تحتاج تأكيداً)
+function authChanged(u){
+  const em = u ? String(u.email || '').toLowerCase() : null;
+  S.verify = u && u.providerData.some(p => p.providerId === 'password') && !u.emailVerified && !isPhoneId(em) ? em : null;
+  if (S.verify) { S.me = null; return render(); }
+  setUser(em);
+}
 function setUser(email){
   S.me = email;
   if (email && !TEST) setTimeout(() => pushToken(false).catch(() => {}), 3000);
@@ -1204,16 +1279,16 @@ function setUser(email){
 }
 if (TEST) {
   window.TESTDB = TESTDB;
-  const who = {dev: OWNER, gs: 'gs@test.ng', cl: 'cl@test.ng', obs: 'obs@test.org', vol: 'vol@test.ng', none: 'x@test.org'}[TEST] || OWNER;
+  let who = {dev: OWNER, gs: 'gs@test.ng', cl: 'cl@test.ng', obs: 'obs@test.org', vol: 'vol@test.ng', none: 'x@test.org', login: null}[TEST]; if (who === undefined) who = OWNER;
   Object.assign(TESTDB.rw_users, {'gs@test.ng': {name: 'المشرف العام', role: 'gs', c: 'NG'}, 'cl@test.ng': {name: 'Abdullahi Musa', role: 'cl', c: 'NG'}, 'cl2@test.ml': {name: 'Oumar', role: 'cl', c: 'ML'}, 'obs@test.org': {name: 'مطلع', role: 'obs', c: ''}, 'vol@test.ng': {name: 'Musa Bala', role: 'vol', c: 'NG'}});
   Object.assign(TESTDB.rw_countries, {NG: {on: true}, ML: {on: true}, NE: {on: true}});
-  window.__S = S; window.__V = V; window.__setUser = setUser; setUser(who);
+  window.__S = S; window.__V = V; window.__setUser = setUser; if (who) setUser(who); else { S.me = null; render(); }
 } else {
   firebase.initializeApp(window.FIREBASE_CONFIG);
   fs = firebase.firestore();
   fs.enablePersistence({synchronizeTabs: true}).catch(() => {});
   firebase.auth().getRedirectResult().catch(x => { const e = $('#loginErr'); if (e) e.textContent = x.code || ''; });
-  firebase.auth().onAuthStateChanged(u => setUser(u ? String(u.email || '').toLowerCase() : null));
+  firebase.auth().onAuthStateChanged(authChanged);
 }
 render();
 if ('serviceWorker' in navigator && !TEST) navigator.serviceWorker.register('sw.js').then(reg => {
